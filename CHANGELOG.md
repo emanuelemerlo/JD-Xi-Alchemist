@@ -11,6 +11,8 @@ waves by family, take sections from an A/B photo) and text that is easier to rea
 in Preferences, larger LCD displays).
 
 ### Changes
+- macOS: the MIDI Player, Pattern and other views no longer fail when PySide hands back a
+  stale object for a widget's style («'QWidgetItem' object has no attribute 'unpolish'»).
 - **Preferences › Text size**: Normal, Large (112%) or Larger (125%), from the next start. The
   text grows, the knobs, graphs and spacing keep their size; text is never smaller than 12 px and
   the grey secondary text is lighter. The preset card follows: its lists and search field grow
