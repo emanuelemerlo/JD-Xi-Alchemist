@@ -38,7 +38,7 @@ _TEXT = {
         "format": "Answer with the recipe only, as a CSV with ; as separator, in a code block. First these "
                   "lines, then the header and one row per parameter:",
         "rules": [
-            "Part, Group and Parameter only as in the list below: those are the names JD-Xi Studio knows.",
+            "Part, Group and Parameter only as in the list below: those are the names JD-Xi Alchemist knows.",
             "Value: a number between Min and Max, or one of the Allowed choices, as written in the list.",
             "Value type: «value» for a value; «range» when the right value depends on taste, with From and "
             "To (Value empty); «by ear» for what can only be judged by listening (Value empty, say what to "
@@ -66,7 +66,7 @@ _TEXT = {
         "format": "Rispondi solo con la ricetta, in CSV con ; come separatore, in un blocco di codice. Prima "
                   "queste righe, poi l'intestazione e una riga per parametro:",
         "rules": [
-            "Parte, Gruppo e Parametro solo come nell'elenco qui sotto: sono i nomi che JD-Xi Studio conosce.",
+            "Parte, Gruppo e Parametro solo come nell'elenco qui sotto: sono i nomi che JD-Xi Alchemist conosce.",
             "Valore: un numero tra Min e Max, oppure una delle Scelte ammesse, scritta com'è nell'elenco.",
             "Tipo di valore: «valore» per un valore; «intervallo» quando il valore giusto dipende dal gusto, "
             "con Da e A (Valore vuoto); «a orecchio» per ciò che si giudica solo ascoltando (Valore vuoto, "

@@ -52,7 +52,7 @@ def spin_arrow(direction: str) -> str:
               else [QPointF(4, 2), QPointF(16, 2), QPointF(10, 10)])
     painter.drawPolygon(QPolygonF(points))
     painter.end()
-    folder = Path(tempfile.gettempdir()) / "jdxi_studio_ui"
+    folder = Path(tempfile.gettempdir()) / "jdxi_alchemist_ui"
     folder.mkdir(exist_ok=True)
     path = folder / f"spin_{direction}.png"
     image.save(str(path))

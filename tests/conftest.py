@@ -47,7 +47,7 @@ os.environ.setdefault("JDXI_SILENCE_CHECK", "0")
 if sys.platform == "darwin":
     from jdxi_editor.utils import macos_activity
 
-    _MAC_ACTIVITY = macos_activity.begin("JD-Xi Studio tests: timing measured")
+    _MAC_ACTIVITY = macos_activity.begin("JD-Xi Alchemist tests: timing measured")
 
 import rtmidi
 

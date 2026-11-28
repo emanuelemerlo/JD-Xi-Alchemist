@@ -4,7 +4,7 @@ UI audit: finds interface problems without clicking every control by hand.
     python scripts/ui_audit.py                 # this screen's scale and fonts
     QT_SCALE_FACTOR=1.5 QT_FONT_DPI=120 python scripts/ui_audit.py
 
-It opens JD-Xi Studio (without a JD-Xi: MIDI is faked) and checks
+It opens JD-Xi Alchemist (without a JD-Xi: MIDI is faked) and checks
   - navigation: every panel button and every menu entry that opens an editor
     opens the right tab, brings the editors window up and lights the right
     button on the panel (and only that one); how long showing each takes;

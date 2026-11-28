@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# JD-Xi Studio installer for Linux and macOS.
+# JD-Xi Alchemist installer for Linux and macOS.
 #
 # Works with the bash 3.2 of macOS (no negative indexes, no mapfile).
 #
@@ -15,12 +15,12 @@
 #   ./install.sh --uninstall          remove the app (settings and patches stay)
 #
 # Or without cloning:
-#   curl -fsSL https://raw.githubusercontent.com/emanuelemerlo/JD-Xi-Studio/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/emanuelemerlo/JD-Xi-Alchemist/main/install.sh | bash
 
 set -euo pipefail
 
-REPO="emanuelemerlo/JD-Xi-Studio"
-APP="JD-Xi Studio"
+REPO="emanuelemerlo/JD-Xi-Alchemist"
+APP="JD-Xi Alchemist"
 
 say() { printf '\033[1m%s\033[0m\n' "$*"; }
 fail() { printf '\033[31m%s\033[0m\n' "$*" >&2; exit 1; }
@@ -39,14 +39,14 @@ done
 case "$(uname -s)" in
     Linux)
         OS=linux
-        HOME_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/jdxi-studio"
-        BIN_LINK="$HOME/.local/bin/jdxi-studio"
-        DESKTOP="${XDG_DATA_HOME:-$HOME/.local/share}/applications/jdxi-studio.desktop"
+        HOME_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/jdxi-alchemist"
+        BIN_LINK="$HOME/.local/bin/jdxi-alchemist"
+        DESKTOP="${XDG_DATA_HOME:-$HOME/.local/share}/applications/jdxi-alchemist.desktop"
         ;;
     Darwin)
         OS=macos
-        HOME_DIR="$HOME/Library/Application Support/JD-Xi-Studio"
-        BIN_LINK="$HOME/.local/bin/jdxi-studio"
+        HOME_DIR="$HOME/Library/Application Support/JD-Xi-Alchemist"
+        BIN_LINK="$HOME/.local/bin/jdxi-alchemist"
         APP_BUNDLE="$HOME/Applications/$APP.app"
         ;;
     *) fail "This script is for Linux and macOS; on Windows use the installer of the release." ;;
@@ -181,24 +181,24 @@ else
     # no quarantine flag and opens without Gatekeeper's warning.
     rm -rf "$APP_BUNDLE"
     mkdir -p "$APP_BUNDLE/Contents/MacOS" "$APP_BUNDLE/Contents/Resources"
-    cat > "$APP_BUNDLE/Contents/MacOS/JD-Xi-Studio" <<EOF
+    cat > "$APP_BUNDLE/Contents/MacOS/JD-Xi-Alchemist" <<EOF
 #!/bin/bash
 exec "$VENV/bin/jdxi-editor" "\$@"
 EOF
-    chmod +x "$APP_BUNDLE/Contents/MacOS/JD-Xi-Studio"
+    chmod +x "$APP_BUNDLE/Contents/MacOS/JD-Xi-Alchemist"
     icns=$(icon icns)
-    [ -n "$icns" ] && cp "$icns" "$APP_BUNDLE/Contents/Resources/JD-Xi-Studio.icns"
+    [ -n "$icns" ] && cp "$icns" "$APP_BUNDLE/Contents/Resources/JD-Xi-Alchemist.icns"
     cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>CFBundleName</key><string>$APP</string>
   <key>CFBundleDisplayName</key><string>$APP</string>
-  <key>CFBundleIdentifier</key><string>io.github.emanuelemerlo.jdxi-studio</string>
+  <key>CFBundleIdentifier</key><string>io.github.emanuelemerlo.jdxi-alchemist</string>
   <key>CFBundleVersion</key><string>$version_installed</string>
   <key>CFBundleShortVersionString</key><string>$version_installed</string>
-  <key>CFBundleExecutable</key><string>JD-Xi-Studio</string>
-  <key>CFBundleIconFile</key><string>JD-Xi-Studio</string>
+  <key>CFBundleExecutable</key><string>JD-Xi-Alchemist</string>
+  <key>CFBundleIconFile</key><string>JD-Xi-Alchemist</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
@@ -206,7 +206,7 @@ EOF
     where="~/Applications"
 fi
 
-say "$APP $version_installed installed: open it from $where, or run: jdxi-studio"
-case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) say "(add ~/.local/bin to PATH to use the jdxi-studio command)";; esac
+say "$APP $version_installed installed: open it from $where, or run: jdxi-alchemist"
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) say "(add ~/.local/bin to PATH to use the jdxi-alchemist command)";; esac
 if [ -f "$0" ]; then self="$0"; else self="curl -fsSL https://raw.githubusercontent.com/$REPO/main/install.sh | bash -s --"; fi
 say "Update: run this script again. Remove: $self --uninstall"

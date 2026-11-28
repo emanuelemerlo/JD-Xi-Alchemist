@@ -1,5 +1,5 @@
 """
-About JD-Xi Studio: the logo, the version, who made it (this edition and the
+About JD-Xi Alchemist: the logo, the version, who made it (this edition and the
 original project it is based on), the libraries and the trademark notice.
 """
 
@@ -83,7 +83,7 @@ class UiAboutDialog(QDialog):
 
         # left: the logo
         logo = QLabel()
-        pixmap = QPixmap(resource_path("resources/jdxi_studio_logo.png"))
+        pixmap = QPixmap(resource_path("resources/jdxi_alchemist_logo.png"))
         if pixmap.isNull():  # the drawn mark when the picture is missing
             from jdxi_editor.ui.v2.brand import draw_mark
 
@@ -112,7 +112,7 @@ class UiAboutDialog(QDialog):
             _card(
                 tr("Authors"),
                 _text(
-                    tr("{name} — this edition (JD-Xi Studio)").format(
+                    tr("{name} — this edition (JD-Xi Alchemist)").format(
                         name=_link(__home_url__, __maintainer__)
                     )
                 ),

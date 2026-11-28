@@ -79,12 +79,12 @@ def main() -> None:
     """Main entry point for the JD-Xi Editor application."""
     try:
         # --- Set up logging first
-        # JD-Xi Studio's own settings and folder: the original program's copied once
+        # JD-Xi Alchemist's own settings and folder: the original program's copied once
         from jdxi_editor.migrate import migrate
 
         moved = migrate()
         settings = QSettings(__organization_name__, __program__)
-        # the logs go to ~/.jdxi_studio/logs/jdxi_studio-<date>-<time>.log, kept two weeks
+        # the logs go to ~/.jdxi_alchemist/logs/jdxi_alchemist-<date>-<time>.log, kept two weeks
         from jdxi_editor.log_files import LOG_KEEP_DAYS, apply_log_level, prune_logs, saved_level
 
         pruned = prune_logs()
@@ -159,7 +159,7 @@ def main() -> None:
                 app.setWindowIcon(icon)
                 log_message("Using fallback icon")
 
-        # --- JD-Xi Studio's own mark on the windows (the exe keeps its icon)
+        # --- JD-Xi Alchemist's own mark on the windows (the exe keeps its icon)
         try:
             from jdxi_editor.ui.v2.brand import icon as studio_icon
 
@@ -252,7 +252,7 @@ def setup_splash_screen(
     content_layout.setContentsMargins(28, 24, 28, 18)
     content_layout.setSpacing(14)
 
-    # --- JD-Xi Studio's mark on the left; name, origin and trademark notice on the right
+    # --- JD-Xi Alchemist's mark on the left; name, origin and trademark notice on the right
     # (its own mark and name: an independent edition of JDXI-Editor, not to be confused with it)
     from jdxi_editor.project import __display_name__
     from jdxi_editor.ui.v2.brand import draw_mark, origin_line, title_font
@@ -291,7 +291,9 @@ def setup_splash_screen(
     side_layout.setContentsMargins(0, 0, 0, 0)
     side_layout.setSpacing(6)
     side_layout.addStretch()
-    side_layout.addWidget(title)
+    from jdxi_editor.ui.v2.brand import with_flask
+
+    side_layout.addWidget(with_flask(title, 62))  # the alchemist's flask, animated
     side_layout.addWidget(tagline)
     side_layout.addWidget(origin)
     side_layout.addSpacing(6)

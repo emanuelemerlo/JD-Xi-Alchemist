@@ -1,12 +1,12 @@
 """
-Draws JD-Xi Studio's pictures and icons: one family of clean illustrations in
+Draws JD-Xi Alchemist's pictures and icons: one family of clean illustrations in
 the JD-Xi's look (a black body, a red LED display, the part colours), in code,
 so they can be redrawn at any size and stay consistent.
 
     python building/art/make_art.py          # writes into resources/
 
 What it writes
-  - the project's logo (jdxi_studio_logo.png: README, GitHub), which replaces
+  - the project's logo (jdxi_alchemist_logo.png: README, GitHub), which replaces
     the original JDXI-Editor logo;
   - the program icon (jdxi_icon.png / _512.png / .ico / .icns) and the
     Windows installer side image, from the mark in jdxi_editor/ui/v2/brand.py.
@@ -265,7 +265,7 @@ def panel_top(w: int = 1000, h: int = 560) -> QImage:
 
 
 def logo(size: int = 640) -> QImage:
-    """JD-Xi Studio's logo: the instrument in a gentle perspective, its microphone, the name."""
+    """JD-Xi Alchemist's logo: the instrument in a gentle perspective, its microphone, the name."""
     from PySide6.QtGui import QPolygonF, QTransform
 
     image, p = canvas(size, size)
@@ -337,7 +337,7 @@ def logo(size: int = 640) -> QImage:
     f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 16 * s)
     p.setFont(f)
     p.setPen(QColor("#d9d9d9"))
-    p.drawText(QRectF(8 * s, 512 * s, size, 50 * s), Qt.AlignmentFlag.AlignHCenter, "STUDIO")
+    p.drawText(QRectF(8 * s, 512 * s, size, 50 * s), Qt.AlignmentFlag.AlignHCenter, "ALCHEMIST")
     # the step row under the name, red as on the instrument
     for i in range(16):
         r = QRectF(size / 2 - 8 * 26 * s + i * 26 * s + 3 * s, 578 * s, 20 * s, 10 * s)
@@ -395,7 +395,7 @@ def write_installer_image() -> None:
     p.setFont(font(40))
     p.drawText(QRectF(0, 350, 328, 50), Qt.AlignmentFlag.AlignCenter, "JD-Xi")
     p.setPen(QColor(LED))
-    p.drawText(QRectF(0, 398, 328, 50), Qt.AlignmentFlag.AlignCenter, "Studio")
+    p.drawText(QRectF(0, 398, 328, 50), Qt.AlignmentFlag.AlignCenter, "Alchemist")
     for i in range(4):
         p.fillPath(rounded(QRectF(76 + i * 46, 520, 36, 22), 4), QColor("#ff2a1a") if i == 0 else QColor("#5a140d"))
     p.end()
@@ -407,7 +407,7 @@ def write_installer_image() -> None:
 
 def main() -> None:
     _app = QGuiApplication.instance() or QGuiApplication([])  # fonts need it
-    logo().save(str(RES / "jdxi_studio_logo.png"))
+    logo().save(str(RES / "jdxi_alchemist_logo.png"))
     write_icons()
     write_installer_image()
     print("pictures and icons written to", RES)

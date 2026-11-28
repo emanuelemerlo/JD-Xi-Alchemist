@@ -2,9 +2,9 @@ Troubleshooting
 ===============
 
 Common problems and how to solve them. When reporting an issue on
-`GitHub <https://github.com/emanuelemerlo/JD-Xi-Studio/issues>`_, include the operating system,
-the JD-Xi Studio version (**Help › About**), the steps that lead to the problem and the session
-log: **Log Viewer** (Ctrl+Shift+L) shows it; the files are in ``~/.jdxi_studio/logs``.
+`GitHub <https://github.com/emanuelemerlo/JD-Xi-Alchemist/issues>`_, include the operating system,
+the JD-Xi Alchemist version (**Help › About**), the steps that lead to the problem and the session
+log: **Log Viewer** (Ctrl+Shift+L) shows it; the files are in ``~/.jdxi_alchemist/logs``.
 
 Installing and starting
 -----------------------
@@ -12,20 +12,20 @@ Installing and starting
 **Windows**
    - **"Windows protected your PC"**: the build is not signed; choose "More info" → "Run anyway".
    - **Missing DLLs**: install the Microsoft Visual C++ Redistributable (x64).
-   - **Antivirus blocking**: add JD-Xi Studio to your antivirus exceptions.
+   - **Antivirus blocking**: add JD-Xi Alchemist to your antivirus exceptions.
 
 **macOS**
    - **Cannot be opened** (the developer cannot be verified): the app is not signed with a
      Developer ID yet. Open it once, then choose **Open Anyway** in System Settings › Privacy &
      Security.
-   - **"JD-Xi Studio is damaged and can't be opened"**: remove the download's quarantine flag,
-     ``xattr -dr com.apple.quarantine "/Applications/JD-Xi Studio.app"``, and open it again.
-   - **Recordings are silent** (USB recorder): allow JD-Xi Studio in System Settings › Privacy &
+   - **"JD-Xi Alchemist is damaged and can't be opened"**: remove the download's quarantine flag,
+     ``xattr -dr com.apple.quarantine "/Applications/JD-Xi Alchemist.app"``, and open it again.
+   - **Recordings are silent** (USB recorder): allow JD-Xi Alchemist in System Settings › Privacy &
      Security › Microphone.
 
 **Linux**
    - **The .deb does not install** (missing dependencies): install it with ``sudo apt install
-     ./jd-xi-studio_<version>_amd64.deb`` (``apt``, not ``dpkg -i``: apt brings what it needs).
+     ./jd-xi-alchemist_<version>_amd64.deb`` (``apt``, not ``dpkg -i``: apt brings what it needs).
      It needs Ubuntu 22.04 / Debian 12 or later.
    - **MIDI permissions**: add your user to the audio group
      (``sudo usermod -a -G audio $USER``), then log in again.

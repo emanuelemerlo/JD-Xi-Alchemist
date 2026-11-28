@@ -3,6 +3,15 @@ What's New in 1.1.0
 
 Deeper editing of the SuperNATURAL synth tones, and text that is easier to read.
 
+A new name
+----------
+
+JD-Xi Studio is now **JD-Xi Alchemist**: an alchemist of sounds, for an instrument whose
+SuperNATURAL engine mixes three partials into one tone. Nothing is lost: at the first start the
+settings, programs and recipes of JD-Xi Studio are copied over. On Windows the new installer
+replaces JD-Xi Studio; on Linux the new package replaces the old one; on macOS move the old
+*JD-Xi Studio* app to the Trash.
+
 Digital Synth
 -------------
 
@@ -78,7 +87,7 @@ Installing
 
 * Next to the Windows installer and portable app, the releases now have a **macOS disk image**
   (Apple silicon and Intel; drag the app to Applications) and a **Linux .deb** (Ubuntu 22.04,
-  Debian 12 or later: ``sudo apt install ./jd-xi-studio_1.0.0_amd64.deb``). See
+  Debian 12 or later: ``sudo apt install ./jd-xi-alchemist_1.0.0_amd64.deb``). See
   :doc:`installation`; the first opening on macOS is explained in :doc:`troubleshooting`.
 
 Fixes

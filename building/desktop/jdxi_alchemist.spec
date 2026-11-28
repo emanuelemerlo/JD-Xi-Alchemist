@@ -3,8 +3,8 @@
 PyInstaller spec for the macOS and Linux builds (the Windows one is
 building/windows/jdxi_editor.spec, with its installer).
 
-- macOS: dist/JD-Xi Studio.app (then a disk image: building/desktop/package.py dmg)
-- Linux: dist/JD-Xi-Studio/ with the JD-Xi-Studio executable (then a .deb:
+- macOS: dist/JD-Xi Alchemist.app (then a disk image: building/desktop/package.py dmg)
+- Linux: dist/JD-Xi-Alchemist/ with the JD-Xi-Alchemist executable (then a .deb:
   building/desktop/package.py deb)
 
 Build from outside the checkout after installing the package (not editable), so
@@ -12,7 +12,7 @@ that the resources come from the installed package (jdxi_editor/_bundle/resource
 already scaled down by hatch_build.py):
 
     python -m pip install . pyinstaller
-    cd /tmp && pyinstaller --noconfirm <checkout>/building/desktop/jdxi_studio.spec
+    cd /tmp && pyinstaller --noconfirm <checkout>/building/desktop/jdxi_alchemist.spec
 """
 
 import os
@@ -32,7 +32,7 @@ if not BUNDLED_RESOURCES.is_dir():
         "'pip install .' (not -e) before running PyInstaller"
     )
 MACOS = sys.platform == "darwin"
-NAME = "JD-Xi-Studio"
+NAME = "JD-Xi-Alchemist"
 
 datas = [(str(BUNDLED_RESOURCES), "resources")]
 datas += collect_data_files("jdxi_editor", excludes=["_bundle/**"])
@@ -96,13 +96,13 @@ coll = COLLECT(
 if MACOS:
     app = BUNDLE(
         coll,
-        name="JD-Xi Studio.app",
+        name="JD-Xi Alchemist.app",
         icon=str(ROOT / "resources" / "jdxi_icon.icns"),
-        bundle_identifier="io.github.emanuelemerlo.jdxistudio",
+        bundle_identifier="io.github.emanuelemerlo.jdxialchemist",
         version=__version__,
         info_plist={
-            "CFBundleName": "JD-Xi Studio",
-            "CFBundleDisplayName": "JD-Xi Studio",
+            "CFBundleName": "JD-Xi Alchemist",
+            "CFBundleDisplayName": "JD-Xi Alchemist",
             "CFBundleShortVersionString": __version__,
             "CFBundleVersion": __version__,
             "NSHighResolutionCapable": True,
@@ -113,7 +113,7 @@ if MACOS:
             # no question and no error (seen by the original project with its
             # 1.0.0 disk image: markxbrooks/JDXI-Editor 1917cdbd)
             "NSMicrophoneUsageDescription": (
-                "JD-Xi Studio records the JD-Xi's audio over USB (USB recorder)."
+                "JD-Xi Alchemist records the JD-Xi's audio over USB (USB recorder)."
             ),
         },
     )

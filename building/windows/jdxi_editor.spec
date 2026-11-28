@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 """
-PyInstaller spec for the Windows build (one folder: dist/JD-Xi-Studio/, with JD-Xi-Studio.exe).
+PyInstaller spec for the Windows build (one folder: dist/JD-Xi-Alchemist/, with JD-Xi-Alchemist.exe).
 
 Build from the repository root after installing the package (not editable):
 
@@ -66,7 +66,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="JD-Xi-Studio",
+    name="JD-Xi-Alchemist",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -82,5 +82,5 @@ coll = COLLECT(
     a.datas,
     strip=False,
     upx=False,
-    name="JD-Xi-Studio",
+    name="JD-Xi-Alchemist",
 )

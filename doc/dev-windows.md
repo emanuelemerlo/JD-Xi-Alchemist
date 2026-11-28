@@ -1,10 +1,10 @@
-# Working on JD-Xi Studio on Windows (Visual Studio 2026, VS Code)
+# Working on JD-Xi Alchemist on Windows (Visual Studio 2026, VS Code)
 
 ## Once
 
 1. Install **Python 3.11 or 3.12 (64-bit)** from python.org (tick "Add python.exe to PATH" and the `py` launcher).
    The same steps work on macOS and Linux with `python3 -m venv .venv` and `.venv/bin/python`.
-2. Install **Git** (or GitHub Desktop) and clone `emanuelemerlo/JD-Xi-Studio`.
+2. Install **Git** (or GitHub Desktop) and clone `emanuelemerlo/JD-Xi-Alchemist`.
 3. In the repository folder create the environment and install the editor with the test tools:
 
    ```powershell
@@ -20,27 +20,27 @@
 
 Open the repository folder. The settings in `.vscode/` use `.venv`:
 
-- **Run and Debug** (F5): *JD-Xi Studio*, *JD-Xi Studio (Italian)*, *JD-Xi Studio (English)*,
+- **Run and Debug** (F5): *JD-Xi Alchemist*, *JD-Xi Alchemist (Italian)*, *JD-Xi Alchemist (English)*,
   *Tests: current file*.
 - **Testing** panel: every pytest test, run or debug one at a time.
-- **Terminal → Run Task**: *Run JD-Xi Studio*, *Tests: all*, *Translations: update, compile, check*,
+- **Terminal → Run Task**: *Run JD-Xi Alchemist*, *Tests: all*, *Translations: update, compile, check*,
   *Build: Windows exe (PyInstaller)*, *Build: installer (Inno Setup)*.
 - Suggested extensions: Python, Python Debugger, Pylance, Black Formatter.
 
 ## Visual Studio 2026
 
-Install the **Python development** workload, then open `JD-Xi-Studio.sln`.
+Install the **Python development** workload, then open `JD-Xi-Alchemist.sln`.
 
 - The project uses the `.venv` environment (Solution Explorer → Python Environments); create it
   first as above.
-- **F5** starts JD-Xi Studio (`run_editor.py`); **Test Explorer** lists the pytest tests.
+- **F5** starts JD-Xi Alchemist (`run_editor.py`); **Test Explorer** lists the pytest tests.
 - For the exe or the installer use the PowerShell script below (Tools → Command Line →
   Developer PowerShell).
 
 ## The Windows exe and the installer on your PC
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File building\windows\local_build.ps1             # exe in dist\JD-Xi-Studio
+powershell -ExecutionPolicy Bypass -File building\windows\local_build.ps1             # exe in dist\JD-Xi-Alchemist
 powershell -ExecutionPolicy Bypass -File building\windows\local_build.ps1 -Installer  # and dist\installer
 ```
 

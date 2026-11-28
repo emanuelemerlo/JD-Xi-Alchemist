@@ -28,7 +28,7 @@ script e, se ci sono KO, il log (Strumenti › Visualizzatore log, Ctrl+Maiusc+L
 
 ## 1. Parte automatica — script (5 minuti) ★
 
-Con **JD-Xi Studio chiuso** (su Windows una porta MIDI può essere aperta da un solo programma):
+Con **JD-Xi Alchemist chiuso** (su Windows una porta MIDI può essere aperta da un solo programma):
 
 ```
 python scripts/hardware_check.py
@@ -46,17 +46,17 @@ poi ti guida, aspettando le tue risposte:
 5. abbassa e rialza il livello di Digital 1 e sposta il cutoff (CC 74): chiede se hai sentito la differenza;
 6. **solo se rispondi sì**, cambia programma (A01, poi A02) e verifica che i nomi letti cambino.
 
-Il resoconto va in `~/.jdxi_studio/hardware-checks/<data>-<versione>.md`.
+Il resoconto va in `~/.jdxi_alchemist/hardware-checks/<data>-<versione>.md`.
 Senza domande (solo i punti 1–3): `--auto`. Solo le porte: `--list`.
 
 **Se fallisce il punto 1**: cavo, driver, un altro programma che tiene aperta la porta
-(DAW, un'altra copia di JD-Xi Studio). Inutile proseguire finché non passa.
+(DAW, un'altra copia di JD-Xi Alchemist). Inutile proseguire finché non passa.
 
 ---
 
 ## 1a. Prove automatiche sul JD-Xi (5 minuti) ★
 
-Sempre con JD-Xi Studio chiuso, dalla cartella del progetto:
+Sempre con JD-Xi Alchemist chiuso, dalla cartella del progetto:
 
 ```
 pytest -m hardware tests/test_jdxi_checks.py
@@ -83,7 +83,7 @@ Copia nel resoconto la riga finale di pytest (es. «7 passed, 1 skipped»).
 JD-Xi › **Autotest…** › Avvia. L'app carica un programma e dei toni, modifica e
 annulla un valore, cambia ottava e suona una nota, verificando ogni risultato sul JD-Xi; poi ti
 chiede di agire sul JD-Xi (TONE, OCTAVE, qualche nota) e controlla che la finestra segua. Alla
-fine ricarica il programma iniziale e salva un resoconto in `~/.jdxi_studio/reports`: allegalo
+fine ricarica il programma iniziale e salva un resoconto in `~/.jdxi_alchemist/reports`: allegalo
 al tuo resoconto.
 
 ---
@@ -92,7 +92,7 @@ al tuo resoconto.
 
 | | Fai | Deve succedere |
 |---|---|---|
-| 2.1 | Avvia JD-Xi Studio | Splash con il logo, la versione (es. «Versione 1.1.0») uguale a quella installata; nessun messaggio d'errore |
+| 2.1 | Avvia JD-Xi Alchemist | Splash con il logo, la versione (es. «Versione 1.1.0») uguale a quella installata; nessun messaggio d'errore |
 | 2.2 | Finestra MIDI all'avvio (o JD-Xi › Configurazione MIDI) | Ingresso e uscita **JD-Xi** già scelti; la finestra è davanti alle altre, anche con la tastiera fissata in primo piano |
 | 2.3 | Guarda la barra in alto a destra dell'editor | «JD-Xi collegato» in verde; il nome del programma corrente del JD-Xi nel display |
 | 2.4 | Strumenti › Visualizzatore log | Il log di questa sessione (con data e ora nel nome); scheda *Avvisi ed errori* vuota o quasi; **nessuna** riga «MIDI output port is not open» o «No reply to RQ1» |
@@ -189,7 +189,7 @@ TC-xx della proposta; gli stessi casi girano in automatico con un JD-Xi simulato
 | 5b.7 | Richiama B e stacca il cavo USB durante il richiamo; poi lascia il cavo staccato | Avviso «Tone incerto», nessuno slot pieno; ⇄ spento; ricollegato, B si richiama (TC-14) |
 | 5b.8 | Cambia programma sul JD-Xi, poi premi A | Prima di inviare chiede conferma (TC-15) |
 | 5b.9 | Scegli A (già piena, mai salvata) e premi la fotocamera | Chiede: Salva prima… / Sostituisci / Annulla (TC-16) |
-| 5b.10 | Chiudi e riapri JD-Xi Studio | A e B ci sono ancora per ogni parte; non viene inviato nulla finché non premi A o B (TC-17) |
+| 5b.10 | Chiudi e riapri JD-Xi Alchemist | A e B ci sono ancora per ogni parte; non viene inviato nulla finché non premi A o B (TC-17) |
 | 5b.11 | Dopo un richiamo: cambia un valore, Annulla, Ripeti, Reload | Funzionano come sempre (TC-18) |
 | 5b.12 ★ | Con A e B piene e diverse, B attiva: il pulsante **Prendi** (due frecce che si uniscono), da A spunta solo *FILTER P1* | Il filtro del partial 1 diventa quello di A, il resto resta B; un Annulla lo toglie |
 

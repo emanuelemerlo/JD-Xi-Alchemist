@@ -3,7 +3,7 @@ Recipes
 
 A recipe says, step by step, which parameters of the JD-Xi to set and to what value to get a
 sound. Recipes are meant to be **written by an AI** from a description of the sound, then
-**fine-tuned by ear**: JD-Xi Studio prepares the request for the AI, reads its answer, checks
+**fine-tuned by ear**: JD-Xi Alchemist prepares the request for the AI, reads its answer, checks
 every row against the JD-Xi's real parameters and guides you through the steps on the instrument.
 
 Everything happens in the **Recipes** tab, in three areas: the library on the left, the work in
@@ -37,7 +37,7 @@ With an AI
    Analog, Drums — or let the AI choose.
 2. **Copy the request** and paste it into an AI's chat (Claude, ChatGPT…), or **Save the
    request…** to attach it. The request carries the sound, the exact format (the template's
-   columns, a CSV), the rules — only the parameter names JD-Xi Studio knows, values within their
+   columns, a CSV), the rules — only the parameter names JD-Xi Alchemist knows, values within their
    range or among their choices, *value* / *range* / *by ear*, starting from the part's Init
    Tone, steps in the order they are set on the instrument, a reason per row — an example and
    the list of the part's parameters with their ranges and choices.

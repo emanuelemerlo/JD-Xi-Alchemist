@@ -2,7 +2,7 @@ name: Desktop packages
 
 # The macOS disk image and the Linux .deb (the Windows installer is
 # windows-build.yml). Each is built on its own platform with PyInstaller
-# (building/desktop/jdxi_studio.spec), started to check it runs, packaged
+# (building/desktop/jdxi_alchemist.spec), started to check it runs, packaged
 # (building/desktop/package.py) and uploaded as an artifact.
 #
 # The Release workflow calls it and attaches the files; Actions › Desktop
@@ -62,7 +62,7 @@ jobs:
           # from outside the checkout: the spec imports the installed package
           cd "$RUNNER_TEMP"
           pyinstaller --noconfirm --clean --distpath "$GITHUB_WORKSPACE/dist" \
-            --workpath "$RUNNER_TEMP/pyi-build" "$GITHUB_WORKSPACE/building/desktop/jdxi_studio.spec"
+            --workpath "$RUNNER_TEMP/pyi-build" "$GITHUB_WORKSPACE/building/desktop/jdxi_alchemist.spec"
 
       - name: Package
         run: python -m building.desktop.package deb
@@ -72,24 +72,24 @@ jobs:
       - name: Install the .deb and start it
         run: |
           set -euo pipefail
-          sudo apt-get install -y ./dist/jd-xi-studio_*_amd64.deb
-          test -x /usr/bin/jd-xi-studio
-          test -f /usr/share/applications/jd-xi-studio.desktop
+          sudo apt-get install -y ./dist/jd-xi-alchemist_*_amd64.deb
+          test -x /usr/bin/jd-xi-alchemist
+          test -f /usr/share/applications/jd-xi-alchemist.desktop
           set +e
-          QT_QPA_PLATFORM=offscreen timeout 30 jd-xi-studio > smoke.log 2>&1
+          QT_QPA_PLATFORM=offscreen timeout 30 jd-xi-alchemist > smoke.log 2>&1
           code=$?
           set -e
           if [ "$code" -ne 124 ]; then
-            echo "::error title=Linux smoke test::jd-xi-studio exited with code $code"
+            echo "::error title=Linux smoke test::jd-xi-alchemist exited with code $code"
             tail -n 60 smoke.log
             exit 1
           fi
-          echo "jd-xi-studio started and kept running"
+          echo "jd-xi-alchemist started and kept running"
 
       - uses: actions/upload-artifact@v6
         with:
           name: linux-deb
-          path: dist/jd-xi-studio_*_amd64.deb
+          path: dist/jd-xi-alchemist_*_amd64.deb
           compression-level: 0
           if-no-files-found: error
 
@@ -126,20 +126,20 @@ jobs:
         run: |
           cd "$RUNNER_TEMP"
           pyinstaller --noconfirm --clean --distpath "$GITHUB_WORKSPACE/dist" \
-            --workpath "$RUNNER_TEMP/pyi-build" "$GITHUB_WORKSPACE/building/desktop/jdxi_studio.spec"
+            --workpath "$RUNNER_TEMP/pyi-build" "$GITHUB_WORKSPACE/building/desktop/jdxi_alchemist.spec"
 
       - name: Start the app
         run: |
           set +e
-          QT_QPA_PLATFORM=offscreen "dist/JD-Xi Studio.app/Contents/MacOS/JD-Xi-Studio" > smoke.log 2>&1 &
+          QT_QPA_PLATFORM=offscreen "dist/JD-Xi Alchemist.app/Contents/MacOS/JD-Xi-Alchemist" > smoke.log 2>&1 &
           pid=$!
           sleep 30
           if kill -0 "$pid" 2>/dev/null; then
             kill "$pid"
-            echo "JD-Xi Studio started and kept running"
+            echo "JD-Xi Alchemist started and kept running"
           else
             wait "$pid"; code=$?
-            echo "::error title=macOS smoke test::JD-Xi Studio exited with code $code"
+            echo "::error title=macOS smoke test::JD-Xi Alchemist exited with code $code"
             tail -n 60 smoke.log
             exit 1
           fi

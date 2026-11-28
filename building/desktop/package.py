@@ -1,9 +1,9 @@
 """
 The packages for macOS and Linux, from what PyInstaller built with
-building/desktop/jdxi_studio.spec:
+building/desktop/jdxi_alchemist.spec:
 
-    python -m building.desktop.package dmg   # dist/JD-Xi Studio.app -> dist/JD-Xi-Studio-<v>-macos-<arch>.dmg
-    python -m building.desktop.package deb   # dist/JD-Xi-Studio/    -> dist/jd-xi-studio_<v>_amd64.deb
+    python -m building.desktop.package dmg   # dist/JD-Xi Alchemist.app -> dist/JD-Xi-Alchemist-<v>-macos-<arch>.dmg
+    python -m building.desktop.package deb   # dist/JD-Xi-Alchemist/    -> dist/jd-xi-alchemist_<v>_amd64.deb
 
 Options: --dist (default: dist), --out (default: the same folder).
 """
@@ -24,10 +24,10 @@ sys.path.insert(0, str(ROOT))
 
 from jdxi_editor.project import __program__, __version__, package_version  # noqa: E402
 
-DEB_NAME = "jd-xi-studio"
-APP_FOLDER = "JD-Xi-Studio"
+DEB_NAME = "jd-xi-alchemist"
+APP_FOLDER = "JD-Xi-Alchemist"
 SUMMARY = "Editor and librarian for the Roland JD-Xi synthesizer"
-HOMEPAGE = "https://github.com/emanuelemerlo/JD-Xi-Studio"
+HOMEPAGE = "https://github.com/emanuelemerlo/JD-Xi-Alchemist"
 MAINTAINER = "Emanuele Merlo <emanuelemerlo@users.noreply.github.com>"
 # What the bundle does not carry: ALSA (MIDI), and the libraries Qt's xcb
 # platform plugin and OpenGL take from the system. libasound2 was renamed
@@ -46,13 +46,13 @@ def run(*cmd: str) -> None:
 
 def make_dmg(dist: Path, out: Path) -> Path:
     """A disk image with the app and a link to Applications (drag to install)."""
-    app = dist / "JD-Xi Studio.app"
+    app = dist / "JD-Xi Alchemist.app"
     if not app.is_dir():
-        raise SystemExit(f"{app} not found: build it first with building/desktop/jdxi_studio.spec")
+        raise SystemExit(f"{app} not found: build it first with building/desktop/jdxi_alchemist.spec")
     arch = platform.machine() or "arm64"
     image = out / f"{APP_FOLDER}-{__version__}-macos-{arch}.dmg"
     with tempfile.TemporaryDirectory() as tmp:
-        stage = Path(tmp) / "JD-Xi Studio"
+        stage = Path(tmp) / "JD-Xi Alchemist"
         stage.mkdir()
         # ditto keeps the bundle's symlinks, permissions and signature
         run("ditto", str(app), str(stage / app.name))
@@ -80,11 +80,11 @@ def _desktop_entry() -> str:
 
 
 def make_deb(dist: Path, out: Path) -> Path:
-    """A .deb that installs the app in /opt/jd-xi-studio, with a launcher in
+    """A .deb that installs the app in /opt/jd-xi-alchemist, with a launcher in
     /usr/bin, a menu entry and its icon."""
     folder = dist / APP_FOLDER
     if not (folder / APP_FOLDER).is_file():
-        raise SystemExit(f"{folder}/{APP_FOLDER} not found: build it first with building/desktop/jdxi_studio.spec")
+        raise SystemExit(f"{folder}/{APP_FOLDER} not found: build it first with building/desktop/jdxi_alchemist.spec")
     from PIL import Image
 
     version = package_version(__version__)
@@ -114,10 +114,12 @@ def make_deb(dist: Path, out: Path) -> Path:
             "Architecture: amd64\n"
             f"Installed-Size: {size_kb}\n"
             f"Depends: {DEB_DEPENDS}\n"
+            # JD-Xi Studio was this program's name up to 1.1.0: replaced, not kept beside
+            "Replaces: jd-xi-studio\nConflicts: jd-xi-studio\nProvides: jd-xi-studio\n"
             f"Maintainer: {MAINTAINER}\n"
             f"Homepage: {HOMEPAGE}\n"
             f"Description: {SUMMARY}\n"
-            " JD-Xi Studio edits the sounds of the Roland JD-Xi (Digital, Analog,\n"
+            " JD-Xi Alchemist edits the sounds of the Roland JD-Xi (Digital, Analog,\n"
             " Drums, effects, arpeggio, vocal effects), its programs and patterns,\n"
             " and plays MIDI files on it.\n",
             encoding="utf-8",

@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "JD-Xi Studio",
+      "name": "JD-Xi Alchemist",
       "type": "debugpy",
       "request": "launch",
       "module": "jdxi_editor.main",
@@ -10,7 +10,7 @@
       "justMyCode": true
     },
     {
-      "name": "JD-Xi Studio (English)",
+      "name": "JD-Xi Alchemist (English)",
       "type": "debugpy",
       "request": "launch",
       "module": "jdxi_editor.main",
@@ -21,7 +21,7 @@
       "justMyCode": true
     },
     {
-      "name": "JD-Xi Studio (Italian)",
+      "name": "JD-Xi Alchemist (Italian)",
       "type": "debugpy",
       "request": "launch",
       "module": "jdxi_editor.main",
@@ -32,7 +32,7 @@
       "justMyCode": true
     },
     {
-      "name": "JD-Xi Studio (profile on close)",
+      "name": "JD-Xi Alchemist (profile on close)",
       "type": "debugpy",
       "request": "launch",
       "module": "jdxi_editor.main",

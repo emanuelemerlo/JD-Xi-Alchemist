@@ -1,21 +1,21 @@
-# JD-Xi Studio
+# JD-Xi Alchemist
 
 <p align="center">
-  <img src="resources/jdxi_studio_logo.png" alt="JD-Xi Studio" width="320" />
+  <img src="resources/jdxi_alchemist_logo.png" alt="JD-Xi Alchemist" width="320" />
 </p>
 
-**JD-Xi Studio — Visual Sound Design, Editing & Librarian for the Roland JD-Xi.**
+**JD-Xi Alchemist — Visual Sound Design, Editing & Librarian for the Roland JD-Xi.**
 
 See the sound you are shaping, edit every parameter of the **Roland JD-Xi** synthesizer — every
 tone, the pattern sequencer, the effects and the vocoder — and keep your programs organised, on the
 computer screen instead of the JD-Xi's menus.
 
-> JD-Xi Studio is developed by **Emanuele Merlo**. It is an independent edition of
+> JD-Xi Alchemist is developed by **Emanuele Merlo**. It is an independent edition of
 > [JDXI-Editor](https://github.com/markxbrooks/JDXI-Editor) by **Mark Brooks**, on which it is based
 > (MIT licence). It goes its own way: a new interface for desktop screens with every parameter of
 > Roland's manuals, presets and SysEx addresses checked against those manuals, offline mode (no JD-Xi
 > needed), English and Italian, a Windows installer, a macOS disk image and a Linux .deb built by CI. Releases, issues and the app's update
-> check use [this repository](https://github.com/emanuelemerlo/JD-Xi-Studio).
+> check use [this repository](https://github.com/emanuelemerlo/JD-Xi-Alchemist).
 
 <p align="center">
   <a href="resources/keyboard_window.png"><img src="resources/keyboard_window_900.png" alt="The keyboard window" /></a>
@@ -48,7 +48,7 @@ computer screen instead of the JD-Xi's menus.
 - **MIDI Player**: says which tracks the JD-Xi plays and fits them to its four parts; plays on the
   JD-Xi, records its USB audio on every Play; a ruler in the file's own bars and time signatures,
   and one part's notes lit on the keyboard window.
-- **Recipes**: describe a sound, let an AI write the recipe (JD-Xi Studio prepares the request
+- **Recipes**: describe a sound, let an AI write the recipe (JD-Xi Alchemist prepares the request
   with the parameters it may set), import its answer — every row checked — and follow it step by
   step on the JD-Xi, then fine-tune by ear. A library with search and categories, an editor by
   steps; also from the template (.xlsx/.csv), Markdown, text or PDF.
@@ -83,39 +83,39 @@ computer screen instead of the JD-Xi's menus.
 
 ## 🚀 Download and install
 
-The builds are on the [releases page](https://github.com/emanuelemerlo/JD-Xi-Studio/releases).
+The builds are on the [releases page](https://github.com/emanuelemerlo/JD-Xi-Alchemist/releases).
 Windows, macOS and Linux each have their package; alpha, beta and release-candidate versions are
 marked as pre-releases. The app checks that page for updates
 (Help › Check for Updates).
 
 ### Windows 📦
 Each release offers two downloads; take the one you want:
-- the **installer** `JD-Xi-Studio-<version>-setup-win64.exe` (installs for the current user,
+- the **installer** `JD-Xi-Alchemist-<version>-setup-win64.exe` (installs for the current user,
   no administrator rights, adds Start menu entries and an uninstaller);
-- the **portable** `JD-Xi-Studio-<version>-win64-portable.zip` (nothing to install: unzip anywhere,
-  even on a USB stick, and run `JD-Xi-Studio.exe`).
+- the **portable** `JD-Xi-Alchemist-<version>-win64-portable.zip` (nothing to install: unzip anywhere,
+  even on a USB stick, and run `JD-Xi-Alchemist.exe`).
 
 Windows 10 or 11, 64-bit. The files are not signed yet: if SmartScreen warns, choose
 "More info" → "Run anyway".
 
 ### macOS 🍎
-`JD-Xi-Studio-<version>-macos-arm64.dmg` (Apple silicon) or `…-macos-x86_64.dmg` (Intel): open
-it and drag **JD-Xi Studio** onto **Applications**. macOS 11 or later. The app is not signed with a Developer ID
+`JD-Xi-Alchemist-<version>-macos-arm64.dmg` (Apple silicon) or `…-macos-x86_64.dmg` (Intel): open
+it and drag **JD-Xi Alchemist** onto **Applications**. macOS 11 or later. The app is not signed with a Developer ID
 yet: the first time macOS stops it; then choose **Open Anyway** in System Settings › Privacy &
 Security (more in the manual's Troubleshooting).
 
 ### Linux 🐧
-`jd-xi-studio_<version>_amd64.deb` for Debian, Ubuntu, Mint and the like (Ubuntu 22.04 /
-Debian 12 or later): `sudo apt install ./jd-xi-studio_<version>_amd64.deb`. It adds JD-Xi Studio
-to the applications menu and the `jd-xi-studio` command.
+`jd-xi-alchemist_<version>_amd64.deb` for Debian, Ubuntu, Mint and the like (Ubuntu 22.04 /
+Debian 12 or later): `sudo apt install ./jd-xi-alchemist_<version>_amd64.deb`. It adds JD-Xi Alchemist
+to the applications menu and the `jd-xi-alchemist` command.
 
 ### macOS and Linux: one command
-For another Linux distribution (or to run from source), one command installs the newest release in its own Python environment and adds JD-Xi Studio to
+For another Linux distribution (or to run from source), one command installs the newest release in its own Python environment and adds JD-Xi Alchemist to
 the applications (the menu on Linux, `~/Applications` on macOS); nothing goes system-wide and no
 `sudo` is needed:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/emanuelemerlo/JD-Xi-Studio/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/emanuelemerlo/JD-Xi-Alchemist/main/install.sh | bash
 ```
 
 Run it again to update; `... | bash -s -- --uninstall` removes the app (settings and patches stay),
@@ -131,7 +131,7 @@ from GitHub, and start it with `jdxi-editor`:
 ```bash
 python -m venv jdxi-env
 source jdxi-env/bin/activate          # Windows: jdxi-env\Scripts\activate
-python -m pip install "git+https://github.com/emanuelemerlo/JD-Xi-Studio.git"
+python -m pip install "git+https://github.com/emanuelemerlo/JD-Xi-Alchemist.git"
 jdxi-editor
 ```
 
@@ -159,8 +159,8 @@ manuals, so what you read matches the instrument. To add a language, see
 ## 🛠 Development
 
 ```bash
-git clone https://github.com/emanuelemerlo/JD-Xi-Studio.git
-cd JD-Xi-Studio
+git clone https://github.com/emanuelemerlo/JD-Xi-Alchemist.git
+cd JD-Xi-Alchemist
 python -m venv venv
 source venv/bin/activate              # Windows: venv\Scripts\activate
 python -m pip install -e ".[dev]"
@@ -190,7 +190,7 @@ iscc /DMyAppVersion=<version> jdxi_editor.iss        # -> dist\installer\
 macOS (disk image) and Linux (.deb), on that system (CI: **Actions › Desktop packages**):
 ```bash
 python -m pip install . pyinstaller        # macOS: brew install portaudio first
-cd /tmp && pyinstaller --noconfirm --clean --distpath <repo>/dist <repo>/building/desktop/jdxi_studio.spec
+cd /tmp && pyinstaller --noconfirm --clean --distpath <repo>/dist <repo>/building/desktop/jdxi_alchemist.spec
 cd <repo> && python -m building.desktop.package dmg    # or: deb
 ```
 `python -m building.buildsys` and the scripts in `building/apple` and `building/linux` come from
@@ -216,17 +216,17 @@ No tag to push by hand. The `Windows build` workflow still builds every push to 
 
 ## 🙏 Credits
 
-- **Emanuele Merlo**: JD-Xi Studio.
+- **Emanuele Merlo**: JD-Xi Alchemist.
 - **Mark Brooks**: the original [JDXI-Editor](https://github.com/markxbrooks/JDXI-Editor), on which
-  JD-Xi Studio is based.
+  JD-Xi Alchemist is based.
 - [Qt / PySide6](https://www.qt.io/), [Mido](https://mido.readthedocs.io/),
   [RtMidi](https://www.music.mcgill.ca/~gary/rtmidi/), [qtawesome](https://github.com/spyder-ide/qtawesome).
 - **Roland**, for such a powerful little synth.
 
-Issues and ideas: [GitHub Issues](https://github.com/emanuelemerlo/JD-Xi-Studio/issues).
+Issues and ideas: [GitHub Issues](https://github.com/emanuelemerlo/JD-Xi-Alchemist/issues).
 
 ---
 
-JD-Xi Studio is an independent, unofficial tool, not affiliated with, endorsed or sponsored by Roland
+JD-Xi Alchemist is an independent, unofficial tool, not affiliated with, endorsed or sponsored by Roland
 Corporation. Roland and JD-Xi are trademarks of Roland Corporation in the United States and/or other
 countries. Licensed under the [MIT License](LICENSE).

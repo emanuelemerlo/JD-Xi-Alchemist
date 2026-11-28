@@ -19,7 +19,7 @@ def test_nothing_happens_elsewhere():
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
 def test_on_macos_the_activity_begins_and_ends():
-    token = macos_activity.begin("JD-Xi Studio test")
+    token = macos_activity.begin("JD-Xi Alchemist test")
     assert token
     macos_activity.end(token)
 

@@ -1,6 +1,6 @@
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
-  <!-- JD-Xi Studio for Visual Studio (Python development workload).
-       Open JD-Xi-Studio.sln; the environment is .venv (see doc/dev-windows.md). -->
+  <!-- JD-Xi Alchemist for Visual Studio (Python development workload).
+       Open JD-Xi-Alchemist.sln; the environment is .venv (see doc/dev-windows.md). -->
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <SchemaVersion>2.0</SchemaVersion>
@@ -10,7 +10,7 @@
     <SearchPath>.</SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
     <OutputPath>.</OutputPath>
-    <Name>JD-Xi-Studio</Name>
+    <Name>JD-Xi-Alchemist</Name>
     <RootNamespace>jdxi_editor</RootNamespace>
     <InterpreterId>MSBuild|.venv|$(MSBuildProjectFullPath)</InterpreterId>
     <TestFramework>pytest</TestFramework>

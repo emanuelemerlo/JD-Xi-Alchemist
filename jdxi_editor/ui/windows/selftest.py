@@ -10,7 +10,7 @@ ears or eyes can tell (a note heard, a LED on the panel), and by waiting for
 the app to follow when you act on the JD-Xi (a tone chosen, OCTAVE, keys).
 
 At the end the program loaded at the start is loaded again, and a report
-(Markdown) is saved in ~/.jdxi_studio/reports to be sent with a bug report.
+(Markdown) is saved in ~/.jdxi_alchemist/reports to be sent with a bug report.
 
 Steps are generators: they yield what they wait for (`Wait`, `Read`, `Ask`,
 `Until`) and return (status, detail). The runner drives them with timers, so
@@ -46,7 +46,7 @@ from jdxi_editor.ui.windows.jdxi.follow import parse_dt1
 
 OK, KO, SKIPPED, ASKED = "OK", "KO", "SKIPPED", "ASKED"
 READ_TIMEOUT_MS = 1500
-REPORTS = Path.home() / ".jdxi_studio" / "reports"
+REPORTS = Path.home() / ".jdxi_alchemist" / "reports"
 
 # Addresses read back
 PROGRAM_COMMON = (0x18, 0x00, 0x00, 0x00)

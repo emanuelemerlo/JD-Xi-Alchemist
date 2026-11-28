@@ -7,11 +7,11 @@ Installation
 ============
 
 .. note::
-   This is the guide of JD-Xi Studio, https://github.com/emanuelemerlo/JD-Xi-Studio. Each
+   This is the guide of JD-Xi Alchemist, https://github.com/emanuelemerlo/JD-Xi-Alchemist. Each
    release has a Windows installer and portable app, macOS disk images and a Linux .deb
    (Method 1); on other systems use Method 2 or 3.
 
-Welcome to the comprehensive installation guide for **JD-Xi Studio**! This guide will walk you through multiple installation methods, from simple pre-built packages to advanced development setups. Choose the method that best suits your needs and technical comfort level.
+Welcome to the comprehensive installation guide for **JD-Xi Alchemist**! This guide will walk you through multiple installation methods, from simple pre-built packages to advanced development setups. Choose the method that best suits your needs and technical comfort level.
 
 System Requirements
 ===================
@@ -53,15 +53,15 @@ Installation Methods
 Method 1: Pre-Built Packages (Recommended)
 ==========================================
 
-The simplest way to install JD-Xi Studio is using our pre-built packages. These include all dependencies and are ready to run immediately.
+The simplest way to install JD-Xi Alchemist is using our pre-built packages. These include all dependencies and are ready to run immediately.
 
 **macOS Installation**
    Download the disk image from the releases page
-   (https://github.com/emanuelemerlo/JD-Xi-Studio/releases), open it and drag
-   **JD-Xi Studio** onto **Applications**:
+   (https://github.com/emanuelemerlo/JD-Xi-Alchemist/releases), open it and drag
+   **JD-Xi Alchemist** onto **Applications**:
 
-   - ``JD-Xi-Studio-<version>-macos-arm64.dmg`` for Apple silicon (M1 and later);
-   - ``JD-Xi-Studio-<version>-macos-x86_64.dmg`` for an Intel Mac (it also runs on Apple
+   - ``JD-Xi-Alchemist-<version>-macos-arm64.dmg`` for Apple silicon (M1 and later);
+   - ``JD-Xi-Alchemist-<version>-macos-x86_64.dmg`` for an Intel Mac (it also runs on Apple
      silicon, through Rosetta).
 
    **macOS Requirements:**
@@ -74,20 +74,20 @@ The simplest way to install JD-Xi Studio is using our pre-built packages. These 
      once, then in System Settings › Privacy & Security choose **Open Anyway** (on macOS 14 and
      earlier, right-click the app and choose **Open** also works). After that it opens as usual.
    - If macOS says the app «is damaged and can't be opened», remove the download's quarantine
-     flag: ``xattr -dr com.apple.quarantine "/Applications/JD-Xi Studio.app"``.
-   - The first time the USB recorder records, macOS asks to let JD-Xi Studio use the audio input
+     flag: ``xattr -dr com.apple.quarantine "/Applications/JD-Xi Alchemist.app"``.
+   - The first time the USB recorder records, macOS asks to let JD-Xi Alchemist use the audio input
      (the JD-Xi's audio over USB): allow it, or the recordings are silent.
    - The app includes Python, Qt and the MIDI and audio libraries; nothing else is needed.
 
 **Windows Installation**
    Download the installer or the portable zip from the releases page
-   (https://github.com/emanuelemerlo/JD-Xi-Studio/releases):
+   (https://github.com/emanuelemerlo/JD-Xi-Alchemist/releases):
 
-   - ``JD-Xi-Studio-<version>-setup-win64.exe``: run it and follow the wizard (English or
+   - ``JD-Xi-Alchemist-<version>-setup-win64.exe``: run it and follow the wizard (English or
      Italian). It installs for the current user in ``%LOCALAPPDATA%\Programs\jdxi_editor``,
      without administrator rights, and adds a Start menu entry (desktop icon optional).
-   - ``JD-Xi-Studio-<version>-win64-portable.zip``: unzip it to a folder and run
-     ``JD-Xi-Studio\JD-Xi-Studio.exe``. Nothing is installed; delete the folder to remove it.
+   - ``JD-Xi-Alchemist-<version>-win64-portable.zip``: unzip it to a folder and run
+     ``JD-Xi-Alchemist\JD-Xi-Alchemist.exe``. Nothing is installed; delete the folder to remove it.
 
    **Windows Requirements:**
 
@@ -106,15 +106,15 @@ The simplest way to install JD-Xi Studio is using our pre-built packages. These 
      Normal, Large (112%) or Larger (125%), from the next start
 
 **Linux Installation**
-   Download ``jd-xi-studio_<version>_amd64.deb`` from the releases page and install it
+   Download ``jd-xi-alchemist_<version>_amd64.deb`` from the releases page and install it
    (Debian, Ubuntu, Linux Mint and the like, 64-bit PC):
 
    .. code-block:: console
 
-      $ sudo apt install ./jd-xi-studio_<version>_amd64.deb
+      $ sudo apt install ./jd-xi-alchemist_<version>_amd64.deb
 
-   It installs in ``/opt/jd-xi-studio`` and adds **JD-Xi Studio** to the applications menu and the
-   ``jd-xi-studio`` command; ``sudo apt remove jd-xi-studio`` removes it (settings and patches
+   It installs in ``/opt/jd-xi-alchemist`` and adds **JD-Xi Alchemist** to the applications menu and the
+   ``jd-xi-alchemist`` command; ``sudo apt remove jd-xi-alchemist`` removes it (settings and patches
    stay). apt installs the few system libraries it needs (ALSA, the X11/Wayland ones Qt uses).
 
    **Linux Requirements:**
@@ -127,7 +127,7 @@ The simplest way to install JD-Xi Studio is using our pre-built packages. These 
 Method 2: Python Package Installation
 =====================================
 
-For users who prefer pip-based installation or want to integrate JD-Xi Studio into their Python environment.
+For users who prefer pip-based installation or want to integrate JD-Xi Alchemist into their Python environment.
 
 **Prerequisites**
    Ensure you have Python 3.10 or higher installed:
@@ -156,17 +156,17 @@ For users who prefer pip-based installation or want to integrate JD-Xi Studio in
          # On Windows:
          $ jdxi-editor-env\Scripts\activate
 
-   2. **Install JD-Xi Studio**
+   2. **Install JD-Xi Alchemist**
       .. code-block:: console
 
-         # Install this fork from GitHub (the JD-Xi Studio package on PyPI is
+         # Install this fork from GitHub (the JD-Xi Alchemist package on PyPI is
          # the original project, not this fork)
-         $ pip install git+https://github.com/emanuelemerlo/JD-Xi-Studio.git
+         $ pip install git+https://github.com/emanuelemerlo/JD-Xi-Alchemist.git
 
    3. **Run the Application**
       .. code-block:: console
 
-         # Launch JD-Xi Studio
+         # Launch JD-Xi Alchemist
          $ python -m jdxi_editor.main
          
          # Or use the command-line interface
@@ -197,8 +197,8 @@ For users who want to install from source code, modify the application, or get t
       .. code-block:: console
 
          # Clone the repository
-         $ git clone https://github.com/emanuelemerlo/JD-Xi-Studio.git
-         $ cd JD-Xi Studio
+         $ git clone https://github.com/emanuelemerlo/JD-Xi-Alchemist.git
+         $ cd JD-Xi Alchemist
 
    2. **Create Virtual Environment**
       .. code-block:: console
@@ -230,7 +230,7 @@ For users who want to install from source code, modify the application, or get t
    5. **Run the Application**
       .. code-block:: console
 
-         # Launch JD-Xi Studio
+         # Launch JD-Xi Alchemist
          $ python -m jdxi_editor.main
 
 **Source Code Structure**
@@ -245,7 +245,7 @@ For users who want to install from source code, modify the application, or get t
 Method 4: Development Setup
 ===========================
 
-For developers who want to contribute to JD-Xi Studio or work on advanced features.
+For developers who want to contribute to JD-Xi Alchemist or work on advanced features.
 
 **Prerequisites**
    - Python 3.10 or higher
@@ -260,10 +260,10 @@ For developers who want to contribute to JD-Xi Studio or work on advanced featur
 
          # Fork the repository on GitHub, then clone your fork
          $ git clone https://github.com/YOUR_USERNAME/JDXI-Editor.git
-         $ cd JD-Xi Studio
+         $ cd JD-Xi Alchemist
          
          # Add upstream remote
-         $ git remote add upstream https://github.com/emanuelemerlo/JD-Xi-Studio.git
+         $ git remote add upstream https://github.com/emanuelemerlo/JD-Xi-Alchemist.git
 
    2. **Set Up Development Environment**
       .. code-block:: console
@@ -321,7 +321,7 @@ Post-Installation Setup
 
 **First Launch**
    1. **Connect Your JD-Xi**: Use a USB cable to connect your synthesizer to your computer
-   2. **Launch JD-Xi Studio**: Start the application using your preferred method
+   2. **Launch JD-Xi Alchemist**: Start the application using your preferred method
    3. **MIDI Configuration**: The app will attempt to auto-connect to your JD-Xi
    4. **Verify Connection**: Check that MIDI indicators show active input/output
 
@@ -343,6 +343,6 @@ Troubleshooting
 
 Installation problems and their solutions are in :doc:`troubleshooting`.
 
-The JD-Xi Studio installation process is designed to be as smooth as possible, with multiple installation methods to suit different user needs and technical comfort levels. Choose the method that works best for you, and don't hesitate to reach out for help if you encounter any issues!
+The JD-Xi Alchemist installation process is designed to be as smooth as possible, with multiple installation methods to suit different user needs and technical comfort levels. Choose the method that works best for you, and don't hesitate to reach out for help if you encounter any issues!
 
 

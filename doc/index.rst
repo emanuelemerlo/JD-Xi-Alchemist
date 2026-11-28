@@ -3,7 +3,7 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-JD-Xi Studio
+JD-Xi Alchemist
 ============
 
 **Visual Sound Design, Editing & Librarian for the Roland JD-Xi.**

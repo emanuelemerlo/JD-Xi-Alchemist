@@ -322,7 +322,7 @@ class ProgramLibrary(QWidget):
                 item = QTableWidgetItem(value)
                 if unknown and c == 1:
                     item.setForeground(Qt.GlobalColor.gray)
-                    item.setToolTip(tr("JD-Xi Studio has not read this slot yet: load it to see its "
+                    item.setToolTip(tr("JD-Xi Alchemist has not read this slot yet: load it to see its "
                                        "program (its name is kept from then on)"))
                 item.setData(Qt.ItemDataRole.UserRole, p.id)
                 if c == 3:
@@ -437,7 +437,7 @@ class ProgramLibrary(QWidget):
         rename.triggered.connect(lambda: self.rename_requested.emit(program_id))
         genre = menu.addAction(tr("Genre…"))
         genre.setEnabled(user)
-        genre.setToolTip(tr("Your label for this program, kept by JD-Xi Studio") if user
+        genre.setToolTip(tr("Your label for this program, kept by JD-Xi Alchemist") if user
                          else tr("Preset programs keep their genre"))
         genre.triggered.connect(lambda: self.edit_genre(program_id))
         playlists = menu.addMenu(tr("Add to playlist"))
@@ -476,7 +476,7 @@ class ProgramLibrary(QWidget):
         return ok
 
     def edit_genre(self, program_id: str, genre: Optional[str] = None) -> bool:
-        """Set a user program's genre (asked when not given); kept in JD-Xi Studio's library."""
+        """Set a user program's genre (asked when not given); kept in JD-Xi Alchemist's library."""
         program = self.program(program_id)
         if program is None or program_id[:1].upper() not in USER_BANKS:
             return False
