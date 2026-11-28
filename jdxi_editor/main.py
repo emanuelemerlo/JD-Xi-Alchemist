@@ -291,7 +291,9 @@ def setup_splash_screen(
     side_layout.setContentsMargins(0, 0, 0, 0)
     side_layout.setSpacing(6)
     side_layout.addStretch()
-    side_layout.addWidget(title)
+    from jdxi_editor.ui.v2.brand import with_flask
+
+    side_layout.addWidget(with_flask(title, 40))
     side_layout.addWidget(tagline)
     side_layout.addWidget(origin)
     side_layout.addSpacing(6)

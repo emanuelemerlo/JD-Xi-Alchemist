@@ -124,3 +124,13 @@ def test_log_viewer_reads_the_newest_session_log(tmp_path):
     os.utime(newest, (later, later))
     assert LogViewer.session_log(tmp_path) == newest
     assert LogViewer.session_log(tmp_path / "none").name == "jdxi_alchemist.log"
+
+
+def test_the_flask_beside_the_name_on_the_splash():
+    from jdxi_editor.ui.v2.brand import draw_flask
+
+    _app = QApplication.instance() or QApplication([])  # noqa: F841
+    flask = draw_flask(40).toImage()
+    assert flask.width() == 63 and flask.height() == 80  # 40 x 0.78 by 40, drawn at 2x
+    assert flask.pixelColor(0, 0).alpha() == 0  # transparent around it
+    assert flask.pixelColor(31, 68).red() > 150  # the red liquid

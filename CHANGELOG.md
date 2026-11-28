@@ -19,6 +19,7 @@ text that is easier to read (a text size in Preferences, larger LCD displays).
   settings, programs and recipes of JD-Xi Studio are copied over. On Windows the installer
   updates JD-Xi Studio in place (same AppId) and removes its folder and shortcuts; the .deb
   replaces the `jd-xi-studio` package; on macOS the old app can be moved to the Trash.
+- The splash screen shows an alchemist's flask beside the name, a note rising from it.
 - macOS: the MIDI Player, Pattern and other views no longer fail when PySide hands back a
   stale object for a widget's style («'QWidgetItem' object has no attribute 'unpolish'»).
 - **Preferences › Text size**: Normal, Large (112%) or Larger (125%), from the next start. The

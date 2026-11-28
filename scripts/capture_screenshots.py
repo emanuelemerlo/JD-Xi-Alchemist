@@ -25,6 +25,10 @@ Images (doc/images/ for the Sphinx docs, resources/ for the READMEs, where
     jdxi-programs.png        programs_page.png   (+ _600)
     midi_config_200.png      midi_config.png     (+ _200)
     keyboard_window.png      keyboard_window.png (+ _900)
+    jdxi-recipes.png, jdxi-recipes-new.png, jdxi-recipes-editor.png (docs only)
+
+The text is drawn as the program draws it (text_size at Normal: at least 12 px,
+the lighter greys).
 """
 
 from __future__ import annotations
@@ -58,6 +62,8 @@ README_TABS: dict[str, tuple[str, ...]] = {}
 # the width), so it is larger in the 600 px thumbnail
 README_CROP: dict[str, tuple[float, float]] = {}
 MIDI_CONFIG_SHOT = ("midi_config_200.png", "midi_config.png")
+# the Recipes tab with two recipes: the library, + New recipe, the editor (docs only)
+RECIPE_SHOTS = ("jdxi-recipes.png", "jdxi-recipes-new.png", "jdxi-recipes-editor.png")
 KEYBOARD_SHOT = "keyboard_window.png"  # doc/images and resources
 THUMBNAIL_WIDTHS = {"midi_config.png": 200, KEYBOARD_SHOT: 900}  # others: 600
 
@@ -144,14 +150,56 @@ def capture_name(names: tuple) -> str:
     return doc_name or readme_name
 
 
+def capture_recipes(app, window, editor_window, out_dir: Path) -> list[Path]:
+    """The Recipes tab with the example recipe and a second one, in a folder of its own."""
+    import copy
+    import tempfile
+
+    os.environ["JDXI_RECIPES_DIR"] = tempfile.mkdtemp()
+    from jdxi_editor.recipes import library
+    from jdxi_editor.recipes.reader import read_file
+
+    example = read_file(ROOT / "resources" / "recipes" / "JD-Xi recipe - example.csv")
+    example.category = example.category or "Lead"
+    first = library.save(example)
+    pad = copy.deepcopy(example)
+    pad.title, pad.category = "Warm string pad", "Pad"
+    pad.description = "Slow strings, wide chorus, long release"
+    pad.rows = [row for row in pad.rows if row.step <= 3]
+    library.save(pad)
+
+    window.show_editor("recipes")
+    window.collapse_tab("settings")  # Recipes open and Settings reduced: all the tabs fit
+    _settle(app)
+    recipes = editor_window.editor_tab_widget.currentWidget()
+    recipes.refresh_library(select=first)
+    _settle(app)
+    written = []
+    for name, show in zip(RECIPE_SHOTS, (lambda: None, recipes.show_create_page,
+                                         lambda: (recipes.refresh_library(select=first),
+                                                  recipes.open_selected(edit=True)))):
+        show()
+        _settle(app)
+        path = out_dir / name
+        editor_window.grab().save(str(path))
+        written.append(path)
+        print(f"captured {'recipes':12} -> {path}")
+    recipes.show_create_page()  # (leaves the editor without changes to keep)
+    return written
+
+
 def capture(out_dir: Path) -> list[Path]:
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     os.environ["QT_SCALE_FACTOR"] = SCALE
+    os.environ["JDXI_TEXT_SIZE"] = "100"  # Normal, whatever the settings say
     sys.path.insert(0, str(ROOT))
 
     from PySide6.QtWidgets import QApplication
 
     app = QApplication.instance() or QApplication(sys.argv)
+    from jdxi_editor.ui import text_size
+
+    text_size.install(app)  # as main.py does
     from jdxi_editor.ui.widgets.digital.base import load_lcd_font
 
     load_lcd_font()
@@ -205,6 +253,8 @@ def capture(out_dir: Path) -> list[Path]:
             written.append(path)
             print(f"captured {editor_type + ' README':12} -> {path}")
 
+    written += capture_recipes(app, window, editor_window, out_dir)
+
     from jdxi_editor.ui.windows.midi.config_dialog import MIDIConfigDialog
 
     dialog = MIDIConfigDialog(window.midi_helper, parent=window)
@@ -248,6 +298,10 @@ def install(shots: Path) -> None:
             if not customised or not readme_source.exists():
                 readme_source = source
             _install_readme_image(readme_source, resources, readme_name, Image)
+    for name in RECIPE_SHOTS:
+        if (shots / name).exists():
+            shutil.copyfile(shots / name, doc_images / name)
+            print(f"updated doc/images/{name}")
     config_source = shots / MIDI_CONFIG_SHOT[1]
     _install_readme_image(config_source, resources, MIDI_CONFIG_SHOT[1], Image)
     shutil.copyfile(

@@ -197,6 +197,106 @@ def _draw_name_mark(p: QPainter, size: int) -> None:
         p.restore()
 
 
+def draw_flask(height: int, ratio: float = 2.0) -> QPixmap:
+    """The alchemist's flask beside the name: a small glass flask, its liquid the
+    panel's red, a bubble and an eighth note rising from it. Thin lines and two
+    colours, so it accompanies the name without competing with the icon.
+    *height* in logical pixels; drawn at *ratio* for sharp edges."""
+    w, h = height * 0.78, float(height)
+    pm = QPixmap(int(math.ceil(w * ratio)), int(math.ceil(h * ratio)))
+    pm.setDevicePixelRatio(ratio)
+    pm.fill(Qt.GlobalColor.transparent)
+    p = QPainter(pm)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    u = h / 100.0  # drawn on a 78 x 100 grid
+    glass = QColor("#c9cbd1")
+    red = QColor("#ff2a1a")
+
+    # the flask: a short neck with a lip, then a cone with rounded corners
+    neck_l, neck_r, neck_top, shoulder = 29 * u, 47 * u, 30 * u, 50 * u
+    base_l, base_r, base_y = 4 * u, 72 * u, 96 * u
+    flask = QPainterPath()
+    flask.moveTo(neck_l, neck_top)
+    flask.lineTo(neck_l, shoulder)
+    flask.lineTo(base_l + 3 * u, base_y - 6 * u)
+    flask.quadTo(base_l, base_y, base_l + 7 * u, base_y)
+    flask.lineTo(base_r - 7 * u, base_y)
+    flask.quadTo(base_r, base_y, base_r - 3 * u, base_y - 6 * u)
+    flask.lineTo(neck_r, shoulder)
+    flask.lineTo(neck_r, neck_top)
+
+    # the liquid: the lower part of the cone, glowing from below
+    level = 70 * u
+    liquid = QPainterPath()
+    liquid.addRect(QRectF(0, level, w, h))
+    liquid = liquid.intersected(flask)
+    glow = QLinearGradient(0, level, 0, base_y)
+    glow.setColorAt(0.0, QColor(255, 72, 52, 235))
+    glow.setColorAt(1.0, QColor(150, 18, 10, 235))
+    p.fillPath(liquid, glow)
+    p.setPen(QPen(QColor(255, 150, 135, 200), 1.2 * u * 2))
+    p.drawLine(QPointF(base_l + 14 * u, level), QPointF(base_r - 14 * u, level))  # the surface
+
+    # two bubbles in the liquid, one leaving the neck
+    p.setPen(Qt.PenStyle.NoPen)
+    for x, y, r, a in ((30, 85, 3.6, 170), (46, 78, 2.6, 150), (42, 20, 2.8, 140)):
+        p.setBrush(QColor(255, 190, 180, a))
+        p.drawEllipse(QPointF(x * u, y * u), r * u, r * u)
+
+    # the glass on top of everything, and the lip of the neck
+    pen = QPen(glass, max(1.0, 4.2 * u))
+    pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+    pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+    p.setPen(pen)
+    p.setBrush(Qt.BrushStyle.NoBrush)
+    p.drawPath(flask)
+    p.drawLine(QPointF(neck_l - 4 * u, neck_top), QPointF(neck_r + 4 * u, neck_top))
+
+    # an eighth note rising and fading, above and to the right of the neck
+    note = QColor(red)
+    note.setAlpha(230)
+    p.setPen(Qt.PenStyle.NoPen)
+    p.setBrush(note)
+    p.save()
+    p.translate(58 * u, 16 * u)
+    p.rotate(-18)
+    p.drawEllipse(QPointF(0, 0), 7.5 * u, 5.4 * u)  # the head
+    p.restore()
+    stem = QPen(note, max(1.0, 3.6 * u))
+    stem.setCapStyle(Qt.PenCapStyle.RoundCap)
+    p.setPen(stem)
+    p.drawLine(QPointF(64.2 * u, 14 * u), QPointF(64.2 * u, 1.5 * u))
+    flag = QPainterPath(QPointF(64.2 * u, 1.5 * u))
+    flag.cubicTo(QPointF(68 * u, 6 * u), QPointF(75 * u, 7 * u), QPointF(72 * u, 14 * u))
+    p.setBrush(Qt.BrushStyle.NoBrush)
+    p.drawPath(flag)
+    p.end()
+    return pm
+
+
+def with_flask(name_label, height: int, gap: int = 0):
+    """*name_label* with the flask beside it, centred on the text: a QWidget.
+    *height*: the flask's, about 1.15 x the name's pixel size."""
+    from PySide6.QtWidgets import QHBoxLayout, QLabel, QWidget
+
+    box = QWidget()
+    box.setObjectName("nameWithFlask")
+    box.setStyleSheet("QWidget#nameWithFlask { background: transparent; }")
+    row = QHBoxLayout(box)
+    row.setContentsMargins(0, 0, 0, 0)
+    row.setSpacing(gap or max(3, round(height * 0.18)))
+    row.addWidget(name_label)
+    flask = QLabel()
+    flask.setObjectName("alchemistFlask")
+    flask.setStyleSheet("background: transparent;")
+    flask.setPixmap(draw_flask(height))
+    flask.setToolTip(__display_name__)
+    row.addWidget(flask, 0, Qt.AlignmentFlag.AlignVCenter)
+    row.addStretch()
+    box.flask = flask
+    return box
+
+
 def icon() -> QIcon:
     out = QIcon()
     for size in (16, 24, 32, 48, 64, 128, 256):
@@ -218,4 +318,4 @@ def title_font(size: int) -> QFont:
     return font
 
 
-__all__ = ["draw_mark", "icon", "origin_line", "title_font", "__display_name__"]
+__all__ = ["draw_flask", "draw_mark", "icon", "with_flask", "origin_line", "title_font", "__display_name__"]
