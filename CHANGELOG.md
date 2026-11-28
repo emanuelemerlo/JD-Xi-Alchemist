@@ -5,7 +5,7 @@ JDXI-Editor) are documented in this file.
 
 # [Unreleased]
 
-# [1.1.0] - 2026-11-27
+# [1.1.0] - 2026-11-28
 
 JD-Xi Studio becomes **JD-Xi Alchemist**. Deeper editing of the SuperNATURAL synth tones (link,
 copy and randomize the partials, the PCM waves by family, take sections from an A/B photo) and
