@@ -130,7 +130,22 @@ def test_the_flask_beside_the_name_on_the_splash():
     from jdxi_editor.ui.v2.brand import draw_flask
 
     _app = QApplication.instance() or QApplication([])  # noqa: F841
-    flask = draw_flask(40).toImage()
-    assert flask.width() == 63 and flask.height() == 80  # 40 x 0.78 by 40, drawn at 2x
+    flask = draw_flask(62).toImage()
+    assert flask.width() == 100 and flask.height() == 124  # 62 x 100/124 by 62, drawn at 2x
     assert flask.pixelColor(0, 0).alpha() == 0  # transparent around it
-    assert flask.pixelColor(31, 68).red() > 150  # the red liquid
+    assert flask.pixelColor(48, 110).red() > 150  # the red liquid
+
+
+def test_the_flask_moves_only_while_shown():
+    from jdxi_editor.ui.v2.brand import flask_widget
+
+    _app = QApplication.instance() or QApplication([])  # noqa: F841
+    flask = flask_widget(62)
+    assert not flask._timer.isActive() or not flask.isVisible()
+    flask.show()
+    assert flask._timer.isActive()
+    flask.hide()
+    assert not flask._timer.isActive()
+    still = flask_widget(62, animated=False)
+    still.show()
+    assert not still._timer.isActive()

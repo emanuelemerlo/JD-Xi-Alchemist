@@ -197,103 +197,165 @@ def _draw_name_mark(p: QPainter, size: int) -> None:
         p.restore()
 
 
-def draw_flask(height: int, ratio: float = 2.0) -> QPixmap:
-    """The alchemist's flask beside the name: a small glass flask, its liquid the
-    panel's red, a bubble and an eighth note rising from it. Thin lines and two
-    colours, so it accompanies the name without competing with the icon.
-    *height* in logical pixels; drawn at *ratio* for sharp edges."""
-    w, h = height * 0.78, float(height)
-    pm = QPixmap(int(math.ceil(w * ratio)), int(math.ceil(h * ratio)))
-    pm.setDevicePixelRatio(ratio)
-    pm.fill(Qt.GlobalColor.transparent)
-    p = QPainter(pm)
+# --- the alchemist's flask, beside the name on the splash screen -----------------
+# A round flask leaning towards the name, its liquid the panel's red; bubbles
+# rise out of it. Drawn on a 100 x 124 grid; t in [0, 1) is the moment of
+# its loop (the splash animates it).
+FLASK_TILT = -12  # degrees: leaning left, towards the name
+FLASK_ASPECT = 100 / 124
+# the bubbles rising out of the neck: (start in the loop, radius, sideways drift)
+_RISING = ((0.0, 3.4, -10), (0.15, 2.2, 16), (0.31, 2.8, -4), (0.46, 1.8, 20),
+           (0.6, 3.0, 8), (0.75, 2.0, -16), (0.89, 2.6, 12))
+
+
+def paint_flask(p: QPainter, height: float, t: float = 0.3) -> None:
+    """The flask *height* tall at the painter's origin (width height x FLASK_ASPECT),
+    at moment *t*. The liquid stays level in the leaning flask; the bubbles go up."""
+    from PySide6.QtGui import QRadialGradient, QTransform
+
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    u = h / 100.0  # drawn on a 78 x 100 grid
-    glass = QColor("#c9cbd1")
-    red = QColor("#ff2a1a")
+    u = height / 124
+    cx, cy, r = 50 * u, 92 * u, 30 * u
+    neck_l, neck_r, top, level = 42 * u, 58 * u, 38 * u, 88 * u
+    shape = QPainterPath()
+    a = math.degrees(math.asin((neck_r - cx) / r))
+    shape.moveTo(neck_l, top)
+    shape.lineTo(neck_l, cy - r * math.cos(math.radians(a)))
+    shape.arcTo(QRectF(cx - r, cy - r, 2 * r, 2 * r), 90 + a, 360 - 2 * a)
+    shape.lineTo(neck_r, top)
+    lean = QTransform().translate(cx, 120 * u).rotate(FLASK_TILT).translate(-cx, -120 * u)
+    flask = lean.map(shape)
 
-    # the flask: a short neck with a lip, then a cone with rounded corners
-    neck_l, neck_r, neck_top, shoulder = 29 * u, 47 * u, 30 * u, 50 * u
-    base_l, base_r, base_y = 4 * u, 72 * u, 96 * u
-    flask = QPainterPath()
-    flask.moveTo(neck_l, neck_top)
-    flask.lineTo(neck_l, shoulder)
-    flask.lineTo(base_l + 3 * u, base_y - 6 * u)
-    flask.quadTo(base_l, base_y, base_l + 7 * u, base_y)
-    flask.lineTo(base_r - 7 * u, base_y)
-    flask.quadTo(base_r, base_y, base_r - 3 * u, base_y - 6 * u)
-    flask.lineTo(neck_r, shoulder)
-    flask.lineTo(neck_r, neck_top)
-
-    # the liquid: the lower part of the cone, glowing from below
-    level = 70 * u
-    liquid = QPainterPath()
-    liquid.addRect(QRectF(0, level, w, h))
-    liquid = liquid.intersected(flask)
-    glow = QLinearGradient(0, level, 0, base_y)
-    glow.setColorAt(0.0, QColor(255, 72, 52, 235))
-    glow.setColorAt(1.0, QColor(150, 18, 10, 235))
-    p.fillPath(liquid, glow)
-    p.setPen(QPen(QColor(255, 150, 135, 200), 1.2 * u * 2))
-    p.drawLine(QPointF(base_l + 14 * u, level), QPointF(base_r - 14 * u, level))  # the surface
-
-    # two bubbles in the liquid, one leaving the neck
+    # the liquid, with a slow wave, and its glow
+    wave = QPainterPath()
+    wave.moveTo(-10 * u, level)
+    for i in range(-10, 111, 4):
+        wave.lineTo(i * u, level + math.sin(i / 100 * 3 * math.pi + t * 2 * math.pi) * 1.6 * u)
+    wave.lineTo(110 * u, 140 * u)
+    wave.lineTo(-10 * u, 140 * u)
+    wave.closeSubpath()
+    liquid = wave.intersected(flask)
+    fill = QLinearGradient(0, level, 0, 122 * u)
+    fill.setColorAt(0, QColor(255, 92, 70))
+    fill.setColorAt(1, QColor(170, 20, 12))
+    p.fillPath(liquid, fill)
+    box = liquid.boundingRect()
+    centre, reach = QPointF(box.center().x(), level + 12 * u), 30 * u  # inside the picture
+    glow = QRadialGradient(centre, reach)
+    glow.setColorAt(0, QColor(255, 60, 40, 60))
+    glow.setColorAt(1, QColor(255, 60, 40, 0))
     p.setPen(Qt.PenStyle.NoPen)
-    for x, y, r, a in ((30, 85, 3.6, 170), (46, 78, 2.6, 150), (42, 20, 2.8, 140)):
-        p.setBrush(QColor(255, 190, 180, a))
-        p.drawEllipse(QPointF(x * u, y * u), r * u, r * u)
+    p.setBrush(glow)
+    p.drawEllipse(centre, reach, reach)
+    p.setPen(Qt.PenStyle.NoPen)
+    for k, (fx, radius, speed) in enumerate(((0.3, 3.2, 1.0), (0.55, 2.2, 1.6), (0.7, 2.8, 1.25), (0.45, 1.8, 2.0))):
+        ph = (t * speed + k * 0.29) % 1
+        bottom = box.bottom() - 4 * u
+        y = bottom - ph * (bottom - level - 3 * u)
+        x = box.left() + fx * box.width() + math.sin(ph * 6 + k) * 1.5 * u
+        p.setBrush(QColor(255, 210, 200, int(200 * (1 - ph * 0.6))))
+        p.drawEllipse(QPointF(x, y), radius * u, radius * u)
 
-    # the glass on top of everything, and the lip of the neck
-    pen = QPen(glass, max(1.0, 4.2 * u))
+    # the glass, leaning, with its lip and a highlight
+    p.save()
+    p.setTransform(lean, True)
+    pen = QPen(QColor("#d4d6dc"), 3.4 * u)
     pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
     pen.setCapStyle(Qt.PenCapStyle.RoundCap)
     p.setPen(pen)
     p.setBrush(Qt.BrushStyle.NoBrush)
-    p.drawPath(flask)
-    p.drawLine(QPointF(neck_l - 4 * u, neck_top), QPointF(neck_r + 4 * u, neck_top))
-
-    # an eighth note rising and fading, above and to the right of the neck
-    note = QColor(red)
-    note.setAlpha(230)
-    p.setPen(Qt.PenStyle.NoPen)
-    p.setBrush(note)
-    p.save()
-    p.translate(58 * u, 16 * u)
-    p.rotate(-18)
-    p.drawEllipse(QPointF(0, 0), 7.5 * u, 5.4 * u)  # the head
+    p.drawPath(shape)
+    p.drawLine(QPointF(cx - 13 * u, top), QPointF(cx + 13 * u, top))
+    shine = QPen(QColor(255, 255, 255, 90), 2.2 * u)
+    shine.setCapStyle(Qt.PenCapStyle.RoundCap)
+    p.setPen(shine)
+    p.drawArc(QRectF(cx - 23 * u, cy - 23 * u, 46 * u, 46 * u), 120 * 16, 50 * 16)
     p.restore()
-    stem = QPen(note, max(1.0, 3.6 * u))
-    stem.setCapStyle(Qt.PenCapStyle.RoundCap)
-    p.setPen(stem)
-    p.drawLine(QPointF(64.2 * u, 14 * u), QPointF(64.2 * u, 1.5 * u))
-    flag = QPainterPath(QPointF(64.2 * u, 1.5 * u))
-    flag.cubicTo(QPointF(68 * u, 6 * u), QPointF(75 * u, 7 * u), QPointF(72 * u, 14 * u))
+
+    # bubbles rising out of the neck, drifting and fading
+    mouth = lean.map(QPointF(cx, top))
     p.setBrush(Qt.BrushStyle.NoBrush)
-    p.drawPath(flag)
+    for offset, radius, drift in _RISING:
+        ph = (t + offset) % 1
+        alpha = int(230 * min(1, ph * 5) * min(1, (1 - ph) * 2.2))
+        if alpha <= 0:
+            continue
+        x = mouth.x() + math.sin(ph * math.pi) * drift * u - ph * 6 * u
+        y = mouth.y() - 3 * u - ph * 34 * u  # (up to the top of the picture)
+        p.setPen(QPen(QColor(255, 190, 180, alpha), 1.5 * u))
+        p.drawEllipse(QPointF(x, y), radius * u * (0.7 + 0.5 * ph), radius * u * (0.7 + 0.5 * ph))
+
+
+def draw_flask(height: int, t: float = 0.3, ratio: float = 2.0) -> QPixmap:
+    """The flask as a picture (one moment of it); *height* in logical pixels."""
+    pm = QPixmap(int(math.ceil(height * FLASK_ASPECT * ratio)), int(math.ceil(height * ratio)))
+    pm.setDevicePixelRatio(ratio)
+    pm.fill(Qt.GlobalColor.transparent)
+    p = QPainter(pm)
+    paint_flask(p, height, t)
     p.end()
     return pm
 
 
-def with_flask(name_label, height: int, gap: int = 0):
-    """*name_label* with the flask beside it, centred on the text: a QWidget.
-    *height*: the flask's, about 1.15 x the name's pixel size."""
-    from PySide6.QtWidgets import QHBoxLayout, QLabel, QWidget
+def flask_widget(height: int, animated: bool = True):
+    """The flask as a widget; animated, it loops every 3 seconds while shown."""
+    from PySide6.QtCore import QElapsedTimer, QSize, QTimer
+    from PySide6.QtWidgets import QWidget
+
+    class AlchemistFlask(QWidget):
+        PERIOD_MS = 3000
+
+        def __init__(self):
+            super().__init__()
+            self.setObjectName("alchemistFlask")
+            self.setFixedSize(QSize(math.ceil(height * FLASK_ASPECT), height))
+            self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+            self.setToolTip(__display_name__)
+            self.t = 0.3
+            self._clock = QElapsedTimer()
+            self._timer = QTimer(self)
+            self._timer.setInterval(40)
+            self._timer.timeout.connect(self._tick)
+            if animated:
+                self._clock.start()
+                self._timer.start()
+
+        def _tick(self):
+            if self.isVisible():
+                self.t = (self._clock.elapsed() % self.PERIOD_MS) / self.PERIOD_MS
+                self.update()
+
+        def hideEvent(self, event):  # noqa: N802 (Qt)
+            self._timer.stop()
+            super().hideEvent(event)
+
+        def showEvent(self, event):  # noqa: N802 (Qt)
+            if animated and self._clock.isValid():
+                self._timer.start()
+            super().showEvent(event)
+
+        def paintEvent(self, event):  # noqa: N802 (Qt)
+            p = QPainter(self)
+            paint_flask(p, self.height(), self.t)
+            p.end()
+
+    return AlchemistFlask()
+
+
+def with_flask(name_label, height: int, gap: int = 0, animated: bool = True):
+    """*name_label* with the flask beside it, centred on the text: a QWidget."""
+    from PySide6.QtWidgets import QHBoxLayout, QWidget
 
     box = QWidget()
     box.setObjectName("nameWithFlask")
     box.setStyleSheet("QWidget#nameWithFlask { background: transparent; }")
     row = QHBoxLayout(box)
     row.setContentsMargins(0, 0, 0, 0)
-    row.setSpacing(gap or max(3, round(height * 0.18)))
-    row.addWidget(name_label)
-    flask = QLabel()
-    flask.setObjectName("alchemistFlask")
-    flask.setStyleSheet("background: transparent;")
-    flask.setPixmap(draw_flask(height))
-    flask.setToolTip(__display_name__)
-    row.addWidget(flask, 0, Qt.AlignmentFlag.AlignVCenter)
+    row.setSpacing(gap or max(3, round(height * 0.12)))
+    row.addWidget(name_label, 0, Qt.AlignmentFlag.AlignBottom)
+    box.flask = flask_widget(height, animated)
+    row.addWidget(box.flask, 0, Qt.AlignmentFlag.AlignBottom)
     row.addStretch()
-    box.flask = flask
     return box
 
 

@@ -293,7 +293,7 @@ def setup_splash_screen(
     side_layout.addStretch()
     from jdxi_editor.ui.v2.brand import with_flask
 
-    side_layout.addWidget(with_flask(title, 40))
+    side_layout.addWidget(with_flask(title, 62))  # the alchemist's flask, animated
     side_layout.addWidget(tagline)
     side_layout.addWidget(origin)
     side_layout.addSpacing(6)
