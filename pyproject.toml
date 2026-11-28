@@ -6,12 +6,12 @@ build-backend = "hatchling.build"
 [project]
 name = "JDXI-Editor"
 dynamic = ["version"]  # from jdxi_editor/project.py (__version__), the one the app shows
-description = "JD-Xi Studio: visual sound design, editing and librarian for the Roland JD-Xi synthesizer (based on JDXI-Editor by Mark Brooks)"
+description = "JD-Xi Alchemist: visual sound design, editing and librarian for the Roland JD-Xi synthesizer (based on JDXI-Editor by Mark Brooks)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [
-    { name = "Emanuele Merlo" },  # JD-Xi Studio
+    { name = "Emanuele Merlo" },  # JD-Xi Alchemist
     { name = "Mark Brooks", email = "mark.x.brooks@gmail.com" },  # the original JDXI-Editor
 ]
 maintainers = [
@@ -69,10 +69,10 @@ dev = ["pytest>=8", "mypy", "black", "isort", "flake8", "soundfile", "librosa", 
 build-windows = ["pyinstaller>=6"]
 
 [project.urls]
-Homepage = "https://github.com/emanuelemerlo/JD-Xi-Studio"
+Homepage = "https://github.com/emanuelemerlo/JD-Xi-Alchemist"
 "Original project" = "https://github.com/markxbrooks/JDXI-Editor"
-Repository = "https://github.com/emanuelemerlo/JD-Xi-Studio.git"
-Issues = "https://github.com/emanuelemerlo/JD-Xi-Studio/issues"
+Repository = "https://github.com/emanuelemerlo/JD-Xi-Alchemist.git"
+Issues = "https://github.com/emanuelemerlo/JD-Xi-Alchemist/issues"
 
 [project.scripts]
 jdxi_manager = "jdxi_editor.main:main"

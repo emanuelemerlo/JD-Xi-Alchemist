@@ -52,7 +52,7 @@ def test_letting_the_ai_choose_the_part_lists_all_four():
 
 
 def test_every_parameter_in_the_request_is_one_the_checker_knows():
-    """What the AI is told it may write is what JD-Xi Studio understands."""
+    """What the AI is told it may write is what JD-Xi Alchemist understands."""
     from jdxi_editor.recipes.model import Recipe, Row
 
     lines = ai_request.parameter_lines(("D1", "D2", "AN", "DR"), "en")[1:]

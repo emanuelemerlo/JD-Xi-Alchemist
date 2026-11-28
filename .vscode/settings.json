@@ -1,5 +1,5 @@
 {
-  // JD-Xi Studio: the Python extension picks the project's .venv by itself
+  // JD-Xi Alchemist: the Python extension picks the project's .venv by itself
   // (create it with the task "Setup: create .venv and install"; see doc/dev-windows.md)
   "python.terminal.activateEnvironment": true,
   "python.testing.pytestEnabled": true,

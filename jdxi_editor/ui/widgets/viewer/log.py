@@ -66,7 +66,7 @@ class LogViewer(QMainWindow):
         self.setMinimumSize(980, 400)
         self.setStyleSheet(JDXi.UI.Style.LOG_VIEWER)
 
-        # Each session writes its own file (~/.jdxi_studio/logs/jdxi_studio-<date>-<time>.log):
+        # Each session writes its own file (~/.jdxi_alchemist/logs/jdxi_alchemist-<date>-<time>.log):
         # the newest one is this session's
         self.log_file = self.session_log()
         self.last_position = 0  # bytes already read

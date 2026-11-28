@@ -24,7 +24,7 @@ Undo / Redo / Reload:  A  B   📷  ⇄  💾
   the buttons follow it being plugged in or out. Notices float under the
   buttons and never move the bar.
 - The photos are copies: editing (here or on the JD-Xi) changes the current
-  state only. They are kept per part in ~/.jdxi_studio/ab_compare and come
+  state only. They are kept per part in ~/.jdxi_alchemist/ab_compare and come
   back at start, but nothing is sent until a slot is pressed. After a
   program change (or a restart) recalling asks first.
 
@@ -201,7 +201,7 @@ class Snapshot:
     def problem_for(self, editor) -> Optional[str]:
         """Why this photo cannot be recalled in *editor*, or None."""
         if self.schema != SCHEMA_VERSION:
-            return tr("it was taken with another version of JD-Xi Studio (format {theirs}, this one reads {ours})").format(
+            return tr("it was taken with another version of JD-Xi Alchemist (format {theirs}, this one reads {ours})").format(
                 theirs=self.schema, ours=SCHEMA_VERSION)
         if self.part != part_of(editor):
             return tr("it belongs to {part}").format(part=tr(PART_NAMES.get(self.part, self.part)))
@@ -455,7 +455,7 @@ class ABSession(QObject):
             self.check_modified()
         self.changed.emit()
         if not kept:
-            self.message.emit(tr("{slot} captured, but it could not be written to disk: it will be lost when JD-Xi Studio closes").format(slot=slot), True)
+            self.message.emit(tr("{slot} captured, but it could not be written to disk: it will be lost when JD-Xi Alchemist closes").format(slot=slot), True)
         return kept
 
     def _read(self, on_finished) -> None:
@@ -762,7 +762,7 @@ class ABControl(QWidget):
         part = tr(PART_NAMES.get(snapshot.part, snapshot.part))
         return QMessageBox.question(
             self, tr("A/B compare"),
-            tr("{slot} («{name}», {time}) was taken with another program, or before JD-Xi Studio was "
+            tr("{slot} («{name}», {time}) was taken with another program, or before JD-Xi Alchemist was "
                "restarted. Send it to the {part} part of the current program?").format(
                 slot=snapshot.slot, name=snapshot.name or tr("no name"), time=_time(snapshot), part=part),
         ) == QMessageBox.StandardButton.Yes

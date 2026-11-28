@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.abspath('..'))
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'JD-Xi Studio'
+project = 'JD-Xi Alchemist'
 copyright = '2025-2026, Emanuele Merlo; based on JDXI-Editor (2025, Mark Brooks)'
 author = 'Emanuele Merlo, Mark Brooks'
 import os as _os, re as _re

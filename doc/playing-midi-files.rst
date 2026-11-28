@@ -1,7 +1,7 @@
 Playing MIDI Files
 ==================
 
-JD-Xi Studio provides two main tools for working with MIDI files: the **Pattern Sequencer** for step-based editing and the **MIDI Player** for playback and track management.
+JD-Xi Alchemist provides two main tools for working with MIDI files: the **Pattern Sequencer** for step-based editing and the **MIDI Player** for playback and track management.
 
 Overview
 ========

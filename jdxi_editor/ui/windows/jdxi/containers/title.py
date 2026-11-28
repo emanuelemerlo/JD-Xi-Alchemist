@@ -23,7 +23,7 @@ def add_title_container(central_widget):
     title_container.setStyleSheet(JDXi.UI.Style.TRANSPARENT_WHITE)
     title_layout = QHBoxLayout()
     title_container.setLayout(title_layout)
-    title_label = QLabel(__display_name__)  # JD-Xi Studio
+    title_label = QLabel(__display_name__)  # JD-Xi Alchemist
     font = QFont()
     font.setFamilies(["Myriad Pro", "Segoe UI"])  # Qt 6+
     font.setStyleHint(QFont.SansSerif)

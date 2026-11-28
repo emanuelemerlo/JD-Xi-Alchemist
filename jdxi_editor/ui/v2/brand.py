@@ -1,5 +1,5 @@
 """
-JD-Xi Studio's mark: drawn in code, so it needs no image file.
+JD-Xi Alchemist's mark: drawn in code, so it needs no image file.
 
 A JD-Xi in miniature on a dark tile: black, white keys and red light only,
 as the instrument's panel. The original JDXI-Editor logo stays with the original project.

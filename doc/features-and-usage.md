@@ -1,4 +1,4 @@
-# JD-Xi Studio Features and Usage
+# JD-Xi Alchemist Features and Usage
 
 This document covers patch loading/saving, undo and unsaved changes, the connection to the JD-Xi,
 saving on it and new sounds.
@@ -88,7 +88,7 @@ of the part's whole Tone, to switch between while playing.
 - **Disk** saves the active photo as a part `.syx` (read by the editors' Import) with the name
   given, written as Tone Name.
 - Recall and ⇄ are disabled while the JD-Xi is not connected. Notices float under the buttons.
-- The photos are kept per part in `~/.jdxi_studio/ab_compare` and come back at start; nothing is
+- The photos are kept per part in `~/.jdxi_alchemist/ab_compare` and come back at start; nothing is
   sent until a slot is pressed. After a program change (or a restart) a recall asks first.
 - Undo / Redo / Reload are unchanged: a recall arrives as values from the JD-Xi.
 
@@ -125,7 +125,7 @@ connection and the SYSTEM settings, loading a program and tones, a dozen edits t
 the Digital 1 tone with Undo, the octave, a note (you listen), then what you do on the JD-Xi (a
 tone, OCTAVE, a few notes). Each result is checked by reading the JD-Xi back; the edits stay in
 its temporary memory and the starting program is loaded again at the end. The report (Markdown)
-is saved in `~/.jdxi_studio/reports`.
+is saved in `~/.jdxi_alchemist/reports`.
 
 ### Connection and Off-line
 

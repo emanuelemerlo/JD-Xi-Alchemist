@@ -1,16 +1,24 @@
 # Changelog
 
-All notable changes to JD-Xi Studio (and, before 1.0, to this fork of JDXI-Editor) are documented in this file.
+All notable changes to JD-Xi Alchemist (called JD-Xi Studio up to 1.1.0 and, before 1.0, a fork of
+JDXI-Editor) are documented in this file.
 
 # [Unreleased]
 
 # [1.1.0] - 2026-11-27
 
-Deeper editing of the SuperNATURAL synth tones (link, copy and randomize the partials, the PCM
-waves by family, take sections from an A/B photo) and text that is easier to read (a text size
-in Preferences, larger LCD displays).
+JD-Xi Studio becomes **JD-Xi Alchemist**. Deeper editing of the SuperNATURAL synth tones (link,
+copy and randomize the partials, the PCM waves by family, take sections from an A/B photo) and
+text that is easier to read (a text size in Preferences, larger LCD displays).
 
 ### Changes
+- **JD-Xi Studio is now JD-Xi Alchemist**: the name in the interface, the installers and
+  packages (`JD-Xi-Alchemist-<version>-…`, `jd-xi-alchemist_<version>_amd64.deb`, the
+  `jd-xi-alchemist` command), the user folder (`~/.jdxi_alchemist`) and the repository
+  (github.com/emanuelemerlo/JD-Xi-Alchemist; the old address redirects). At the first start the
+  settings, programs and recipes of JD-Xi Studio are copied over. On Windows the installer
+  updates JD-Xi Studio in place (same AppId) and removes its folder and shortcuts; the .deb
+  replaces the `jd-xi-studio` package; on macOS the old app can be moved to the Trash.
 - macOS: the MIDI Player, Pattern and other views no longer fail when PySide hands back a
   stale object for a widget's style («'QWidgetItem' object has no attribute 'unpolish'»).
 - **Preferences › Text size**: Normal, Large (112%) or Larger (125%), from the next start. The

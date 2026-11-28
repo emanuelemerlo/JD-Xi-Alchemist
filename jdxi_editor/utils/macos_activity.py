@@ -4,7 +4,7 @@ macOS: tell the system that the app is doing latency-critical work.
 macOS throttles the timers of an app it thinks is idle (App Nap, timer
 coalescing): a timed wait ends late, by tens of milliseconds — notes of a
 MIDI file or a pattern off their beat, a reading's timeouts reached early.
-While playing, JD-Xi Studio holds an NSProcessInfo activity "user initiated,
+While playing, JD-Xi Alchemist holds an NSProcessInfo activity "user initiated,
 latency critical", as audio and MIDI applications do; Windows has
 timeBeginPeriod for the same purpose. Elsewhere, and if anything goes wrong,
 nothing happens.

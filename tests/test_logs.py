@@ -69,7 +69,7 @@ def test_preferences_save_the_level_not_the_row(app, tmp_path):
 def test_viewer(app, tmp_path, monkeypatch):
     from jdxi_editor.ui.widgets.viewer.log import LogViewer, needs_attention
 
-    log = tmp_path / "jdxi_studio-13Nov2026-10-00-00.log"
+    log = tmp_path / "jdxi_alchemist-13Nov2026-10-00-00.log"
     log.write_text(
         "[10:16:12] INFO     [Queue] ℹ️ No reply\n"
         "[10:16:13] WARNING  [Instr] ⚠️ Odd\n"

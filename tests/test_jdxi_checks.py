@@ -6,7 +6,7 @@ The same tests run twice:
     pytest tests/test_jdxi_checks.py            on the simulated JD-Xi (every run, no hardware)
     pytest -m hardware tests/test_jdxi_checks.py   on the real JD-Xi, on its MIDI ports
 
-With the real JD-Xi: close JD-Xi Studio first (the ports are not shared on
+With the real JD-Xi: close JD-Xi Alchemist first (the ports are not shared on
 Windows). Every test leaves the JD-Xi's temporary program as it found it.
 The WRITE check needs a hand on the JD-Xi and a slot that may be overwritten:
 
@@ -94,7 +94,7 @@ class JDXi:
             found_in, found_out = self.helper.find_jdxi_ports() if hasattr(self.helper, "find_jdxi_ports") \
                 else (None, None)
             if not found_in or not found_out or not self.helper.connect_port_names(found_in, found_out):
-                pytest.skip("no JD-Xi on the MIDI ports (close JD-Xi Studio, connect the JD-Xi)")
+                pytest.skip("no JD-Xi on the MIDI ports (close JD-Xi Alchemist, connect the JD-Xi)")
         self.device = device_for(self.helper)
         self.device.requests.clear()  # nothing left queued by the tests before (other windows' readings)
         if self.fake is not None:  # as the app's own path: what goes out is noted as sent

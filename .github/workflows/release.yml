@@ -106,7 +106,7 @@ jobs:
           version="${{ needs.prepare.outputs.version }}"
           # the portable app was uploaded as a folder: one zip, as before
           portable=$(find artifacts -maxdepth 1 -type d -name '*-win64-portable' | head -n 1)
-          (cd "$portable" && zip -qr "$GITHUB_WORKSPACE/release/JD-Xi-Studio-$version-win64-portable.zip" .)
+          (cd "$portable" && zip -qr "$GITHUB_WORKSPACE/release/JD-Xi-Alchemist-$version-win64-portable.zip" .)
           find artifacts -path '*-win64-setup*' -name '*.exe' -exec cp {} release/ \;
           cp artifacts/python-packages/* release/
           if ! ls artifacts/linux-deb/*.deb > /dev/null 2>&1; then
@@ -161,7 +161,7 @@ jobs:
           fi
           # the tag is created here, on the commit that was built and tested
           echo "Creating the release with $TOKEN_KIND"
-          if ! gh release create "$TAG" --draft $pre "${notes[@]}" --title "JD-Xi Studio $TAG" --target "${{ github.sha }}"; then
+          if ! gh release create "$TAG" --draft $pre "${notes[@]}" --title "JD-Xi Alchemist $TAG" --target "${{ github.sha }}"; then
             echo "::error title=Release not created::GitHub refused $TOKEN_KIND. Create a fine-grained token (Settings › Developer settings › Fine-grained tokens) for this repository only, with Contents and Workflows: Read and write, save it as the secret RELEASE_TOKEN (repository Settings › Secrets and variables › Actions) and use Re-run failed jobs."
             exit 1
           fi

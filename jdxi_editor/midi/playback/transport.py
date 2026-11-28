@@ -81,7 +81,7 @@ class _WindowsTimerResolution:
             from jdxi_editor.utils import macos_activity
 
             if on:
-                self._activity = macos_activity.begin("JD-Xi Studio is playing MIDI")
+                self._activity = macos_activity.begin("JD-Xi Alchemist is playing MIDI")
             else:
                 macos_activity.end(getattr(self, "_activity", None))
                 self._activity = None

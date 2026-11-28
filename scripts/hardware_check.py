@@ -6,11 +6,11 @@ Verifica guidata con il JD-Xi collegato (parte automatica del piano di test).
     python scripts/hardware_check.py --list     # solo le porte MIDI
     python scripts/hardware_check.py --auto     # solo i controlli automatici, senza domande
 
-Va eseguita con JD-Xi Studio CHIUSO (le porte MIDI su Windows non si condividono).
+Va eseguita con JD-Xi Alchemist CHIUSO (le porte MIDI su Windows non si condividono).
 I controlli automatici scrivono un valore nell'area temporanea e lo rimettono com'era;
 il cambio di programma sostituisce il suono corrente: viene chiesto prima.
 
-Il resoconto va in ~/.jdxi_studio/hardware-checks/<data>-<versione>.md: allegalo
+Il resoconto va in ~/.jdxi_alchemist/hardware-checks/<data>-<versione>.md: allegalo
 alla verifica del rilascio (doc/hardware-test-plan.md, sezione 1).
 """
 
@@ -393,8 +393,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 0
 
     session = Session(auto_only=args.auto)
-    print("\nJD-Xi Studio — verifica con lo strumento collegato")
-    print("Chiudi JD-Xi Studio prima di continuare: le porte MIDI non si condividono.\n")
+    print("\nJD-Xi Alchemist — verifica con lo strumento collegato")
+    print("Chiudi JD-Xi Alchemist prima di continuare: le porte MIDI non si condividono.\n")
     print("1. Collegamento")
     if not open_ports(session, args.port):
         print(f"\nResoconto: {write_report(session)}")
