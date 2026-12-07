@@ -229,11 +229,17 @@ def test_tempo_change_while_playing_keeps_beat_and_applies(editor, app):
     _enable(editor, 0, 0)
     editor.play_pattern()
     _run(app, 0.3)
+    t0 = time.monotonic()
     before = editor.transport_controller.position_tick
     editor.tempo_spinbox.setValue(120)
     _run(app, 0.01)
     after = editor.transport_controller.position_tick
-    assert 0 <= after - before < 60  # no jump
+    elapsed = time.monotonic() - t0
+    # No jump: the playhead goes on from where it was, never back and no further
+    # than the time that passed allows at the old tempo (240 BPM, 1920 ticks/s).
+    # Bounded by the measured time, not a fixed 60 ticks: a slow CI runner can
+    # take far more than 10 ms here (76 ticks on macOS on 7/12/2026).
+    assert 0 <= after - before <= elapsed * 1920 + 30
     assert editor.playback_engine.tempo_at_tick(0) == bpm2tempo(120)
 
 

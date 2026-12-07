@@ -55,7 +55,7 @@ jobs:
     uses: ./.github/workflows/tests.yml
     with:
       # Linux and Windows (the default): the app shipped here is the Windows one and
-      # the Python package. macOS is tested every week on its own (macos.yml).
+      # the Python package. macOS is tested on its own, on demand (macos.yml).
       macos: "no"
 
   windows:
