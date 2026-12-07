@@ -8,7 +8,7 @@ on:
   # Also run by the Release and publish workflows before anything is uploaded
   workflow_call:
     inputs:
-      # macOS runs on its own (macos.yml, weekly): its runners can wait in the queue
+      # macOS runs on its own (macos.yml, on demand): its runners can wait in the queue
       # for hours, and a missing runner must not fail a PR or a release
       macos:
         description: "'no' (default): Linux and Windows; 'only': macOS alone; 'yes': all three"
