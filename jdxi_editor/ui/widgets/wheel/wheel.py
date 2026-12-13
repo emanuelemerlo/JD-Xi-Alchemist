@@ -5,7 +5,7 @@ WheelWidget
 
 """
 
-from PySide6.QtCore import Property, QPointF, QPropertyAnimation, QRectF, Qt, Signal
+from PySide6.QtCore import Property, QPropertyAnimation, QRectF, Signal
 from PySide6.QtGui import QColor, QLinearGradient, QMouseEvent, QPainter, QPen
 from PySide6.QtWidgets import QWidget
 
@@ -72,62 +72,31 @@ class WheelWidget(QWidget):
 
     def paintEvent(self, event: QMouseEvent) -> None:
         """
-        The wheel as on the JD-Xi, seen from above: a black ridged wheel in a
-        recessed slot, rounded (lit in the middle, dark at the sides); its
-        ridges roll with the value, and its grip, a raised band, shows where it
-        is (in the middle for Pitch, at the bottom for Mod at rest).
+        paintEvent
 
         :param event: QMouseEvent
         :return: None
         """
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing)
-        w, h = self.width(), self.height()
 
-        # --- the slot in the panel
-        slot = QRectF(0.5, 0.5, w - 1, h - 1)
-        painter.setPen(QPen(QColor("#000000"), 1.5))
-        painter.setBrush(QColor("#050506"))
-        painter.drawRoundedRect(slot, 3, 3)
+        # Background and border
+        # Set pen for the border
+        painter.setPen(QPen(QColor("#000000"), 2))
 
-        # --- the wheel: a cylinder across its width
-        body = slot.adjusted(3, 4, -3, -4)
-        cylinder = QLinearGradient(body.topLeft(), body.topRight())
-        cylinder.setColorAt(0.0, QColor("#060607"))
-        cylinder.setColorAt(0.45, QColor("#2b2b2f"))
-        cylinder.setColorAt(0.55, QColor("#2b2b2f"))
-        cylinder.setColorAt(1.0, QColor("#060607"))
-        painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(cylinder)
-        painter.drawRoundedRect(body, 2, 2)
+        # Create a vertical gradient from top to bottom
+        gradient = QLinearGradient(self.rect().topLeft(), self.rect().bottomLeft())
+        gradient.setColorAt(0.0, QColor("#111111"))
+        gradient.setColorAt(0.5, QColor("#333333"))
+        gradient.setColorAt(1.0, QColor("#000000"))
 
-        # its ridges, rolling with the value; darker towards the ends, where
-        # the wheel turns away
-        painter.save()
-        painter.setClipRect(body)
-        pitch = 6.0
-        roll = (self._value * 40.0) % pitch
-        y = body.top() - pitch + roll
-        while y < body.bottom() + pitch:
-            depth = abs((y - body.center().y()) / (body.height() / 2))
-            alpha = max(0, int(150 * (1.0 - depth * 0.8)))
-            painter.setPen(QPen(QColor(0, 0, 0, alpha), 1.4))
-            painter.drawLine(QPointF(body.left() + 1, y), QPointF(body.right() - 1, y))
-            painter.setPen(QPen(QColor(255, 255, 255, alpha // 6), 1))
-            painter.drawLine(QPointF(body.left() + 1, y + 1.2), QPointF(body.right() - 1, y + 1.2))
-            y += pitch
-        # the ends turn away into the dark
-        shade = QLinearGradient(body.topLeft(), body.bottomLeft())
-        shade.setColorAt(0.0, QColor(0, 0, 0, 220))
-        shade.setColorAt(0.22, QColor(0, 0, 0, 0))
-        shade.setColorAt(0.78, QColor(0, 0, 0, 0))
-        shade.setColorAt(1.0, QColor(0, 0, 0, 220))
-        painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(shade)
-        painter.drawRect(body)
-        painter.restore()
+        # Set the gradient as the brush for filling
+        painter.setBrush(gradient)
 
-        # --- the grip where the wheel is (the same travel as before)
+        # Draw the rectangle with the gradient fill and border
+        painter.drawRect(self.rect())
+
+        # Draw wheel position
         notch_height = 25
         usable_height = self.height() - 40
         center_y = self.height() / 2
@@ -135,23 +104,21 @@ class WheelWidget(QWidget):
             usable_height / 2 if self.bidirectional else usable_height
         )
         wheel_y = center_y + offset - notch_height / 2
-        grip = QRectF(body.left() - 1, wheel_y, body.width() + 2, notch_height)
-        raised = QLinearGradient(grip.topLeft(), grip.bottomLeft())
-        raised.setColorAt(0.0, QColor("#4a4a50"))
-        raised.setColorAt(0.25, QColor("#26262a"))
-        raised.setColorAt(0.8, QColor("#111113"))
-        raised.setColorAt(1.0, QColor("#000000"))
-        painter.setBrush(raised)
-        painter.setPen(QPen(QColor("#000000"), 1))
-        painter.drawRoundedRect(grip, 3, 3)
-        # its ribs, across
-        painter.setPen(QPen(QColor(0, 0, 0, 170), 1.2))
-        for i in range(1, 4):
-            ry = grip.top() + grip.height() * i / 4
-            painter.drawLine(QPointF(grip.left() + 3, ry), QPointF(grip.right() - 3, ry))
-        painter.setPen(QPen(QColor(255, 255, 255, 40), 1))
-        painter.drawLine(QPointF(grip.left() + 2, grip.top() + 1), QPointF(grip.right() - 2, grip.top() + 1))
-        painter.end()
+        wheel_rect = QRectF(0, wheel_y, self.width(), int(notch_height))
+        # Create a vertical gradient for the wheel
+        gradient = QLinearGradient(wheel_rect.topLeft(), wheel_rect.bottomLeft())
+        gradient.setColorAt(0.0, QColor("black"))
+        gradient.setColorAt(0.5, QColor("#222222"))
+        gradient.setColorAt(1.0, QColor("black"))
+
+        painter.setBrush(gradient)
+        painter.setPen(QPen(QColor("black"), 2))
+        painter.drawRect(wheel_rect)
+
+        # Draw label above the wheel
+        painter.save()
+
+        painter.restore()
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
         """
