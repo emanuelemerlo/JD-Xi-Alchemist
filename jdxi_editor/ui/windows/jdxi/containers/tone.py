@@ -4,6 +4,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.ui.widgets.editor.helper import create_layout_with_items
 from jdxi_editor.i18n import tr
+from jdxi_editor.ui.windows.jdxi.panel_look import apply_look
 
 
 def add_tone_container(
@@ -53,4 +54,5 @@ def create_tone_buttons_row(previous_tone, next_tone):
     button_layout = create_layout_with_items(
         [tone_down_button, tone_spacer, tone_up_button]
     )
+    apply_look("small", tone_down_button, tone_up_button)
     return button_layout, tone_down_button, tone_up_button

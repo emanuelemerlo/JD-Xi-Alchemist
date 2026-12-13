@@ -6,14 +6,12 @@ from PySide6.QtWidgets import QGridLayout, QLabel, QWidget
 
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.ui.widgets.editor.helper import create_button_with_tooltip
+from jdxi_editor.ui.windows.jdxi.panel_look import SectionTitle, apply_look
 
 
 def _add_header(grid: QGridLayout, text: str, row: int, col: int, span: int):
-    """add a header"""
-    label = QLabel(text)
-    label.setStyleSheet(JDXi.UI.Style.LABEL)
-    label.setAlignment(Qt.AlignCenter)
-    grid.addWidget(label, row, col, 1, span)
+    """add a header: the name over a red rule across its buttons, as on the JD-Xi"""
+    grid.addWidget(SectionTitle(text, size=14), row, col, 1, span)
 
 
 def _add_label(grid: QGridLayout, text: str, row: int, col: int):
@@ -83,6 +81,7 @@ def add_octave_and_arp_buttons(container: QWidget, send_octave: Callable):
     grid.addWidget(octave_up_button, 2, 1, Qt.AlignCenter)
     grid.addWidget(arpeggiator_button, 2, 2, Qt.AlignCenter)
     grid.addWidget(key_hold_button, 2, 3, Qt.AlignCenter)
+    apply_look("rim", octave_down_button, octave_up_button, arpeggiator_button, key_hold_button)
 
     return (
         octave_down_button,

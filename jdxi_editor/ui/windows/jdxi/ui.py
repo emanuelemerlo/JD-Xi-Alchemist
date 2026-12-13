@@ -446,7 +446,7 @@ class JDXiWindow(QMainWindow):
         # Keyboard area: the same matte body colour as around the panel
         from jdxi_editor.ui.image.instrument import BODY_COLOR
 
-        status_bar.setStyleSheet(f"background-color: {BODY_COLOR};")
+        status_bar.setStyleSheet(f"background-color: {BODY_COLOR}; color: #a4a4aa;")  # light text on the black chassis
         # shown only while it has a message
         status_bar.setVisible(False)
         status_bar.messageChanged.connect(lambda text: status_bar.setVisible(bool(text)))

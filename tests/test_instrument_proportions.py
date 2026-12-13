@@ -84,8 +84,8 @@ def test_finish_matte_body_and_glossy_panel():
     image = draw_instrument_pixmap().toImage()
     body = QColor(image.pixel(2, 2))  # outside the panel inset
     panel = QColor(image.pixel(PANEL_INSET + 40, image.height() - PANEL_INSET - 10))
-    assert 30 <= body.red() <= 55  # rough black reads as dark grey
-    assert panel.red() < body.red() - 15  # glossy black panel (with its sheen)
+    assert 18 <= body.red() <= 40  # the chassis: matte black, all black as the JD-Xi
+    assert panel.red() <= body.red() - 8  # the panel on it: glossy, a deeper black
     sheet = AppEditorStyle.editor_stylesheet()
     assert f'QWidget[{BODY_PROPERTY}="true"]' in sheet and "background-image" in sheet
     # Groups are JD-Xi sections (centred title over one accent rule); the

@@ -24,6 +24,10 @@ from jdxi_editor.ui.widgets.digital.state import JDXiDisplayState
 class DigitalDisplay(DigitalDisplayBase):
     """Digital LCD-style digital widget."""
 
+    # The text's colour; None: the editors' LCD orange. The instrument panel
+    # sets the JD-Xi display's red (see containers/digital_display.py)
+    text_color: str | None = None
+
     def __init__(
         self,
         current_octave: int = 0,
@@ -100,7 +104,7 @@ class DigitalDisplay(DigitalDisplayBase):
         )
         oct_text = f"Oct {self.current_octave:+}" if self.current_octave else "Oct 0"
 
-        orange = QColor(AppEditorStyle.LCD_ORANGE)
+        orange = QColor(self.text_color or AppEditorStyle.LCD_ORANGE)
 
         # No glow: sharp text on black reads better (it blurred on Windows)
         painter.setPen(QPen(orange))

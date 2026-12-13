@@ -105,6 +105,7 @@ from jdxi_editor.ui.preset.button import JDXiPresetButtonData
 from jdxi_editor.ui.preset.helper import JDXiPresetHelper
 from jdxi_editor.ui.preset.tone.lists import JDXiUIPreset
 from jdxi_editor.ui.style.factory import generate_sequencer_button_style
+from jdxi_editor.ui.windows.jdxi.panel_look import set_lit
 from jdxi_editor.ui.widgets.button import SequencerSquare
 from jdxi_editor.ui.widgets.button.favorite import FavoriteButton
 from jdxi_editor.ui.widgets.viewer.log import LogViewer
@@ -978,6 +979,7 @@ class JDXiInstrument(JDXiWindow):
             # Turn off any active lights
             for btn in self.sequencer_buttons:
                 btn.setStyleSheet(generate_sequencer_button_style(False))
+                set_lit(btn, False)  # the pads are drawn by their PanelLook
                 btn.setChecked(True)
             return
 
@@ -990,6 +992,7 @@ class JDXiInstrument(JDXiWindow):
                 button.setStyleSheet(
                     generate_sequencer_button_style(i == self._lightshow_index)
                 )
+                set_lit(button, i == self._lightshow_index)
 
             self._lightshow_index += 1
             if self._lightshow_index >= len(self.sequencer_buttons):

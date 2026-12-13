@@ -25,5 +25,9 @@ def add_digital_display(central_widget, parent, digital_font_family=None):
         parent=parent,
         digital_font_family=digital_font_family,
     )
+    # red, as the JD-Xi's display
+    from jdxi_editor.ui.windows.jdxi.panel_look import DISPLAY_RED
+
+    digital_display.text_color = DISPLAY_RED
     digital_display_layout.addWidget(digital_display)
     return digital_display
