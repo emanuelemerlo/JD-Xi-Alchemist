@@ -62,7 +62,7 @@ PANEL_SPLIT_GAP = 4
 
 
 def draw_gloss_panel(painter: QPainter, rect: QRectF, sheen: bool, strength: float = 1.0) -> None:
-    """A shiny black plastic panel: deep gradient, soft edge, optional sheen."""
+    """A shiny black plastic panel, flush with the chassis: deep gradient, optional sheen."""
     gradient = QLinearGradient(rect.topLeft(), rect.bottomLeft())
     gradient.setColorAt(0, QColor(22, 22, 24))
     gradient.setColorAt(0.5, QColor(10, 10, 11))
@@ -90,14 +90,8 @@ def draw_gloss_panel(painter: QPainter, rect: QRectF, sheen: bool, strength: flo
         painter.setBrush(shine)
         painter.drawPolygon(reflection)
         painter.restore()
-    # Edge: dark rim with a faint highlight along the top
-    painter.setBrush(Qt.BrushStyle.NoBrush)
-    painter.setPen(QPen(QColor(0, 0, 0), 1))
-    painter.drawPath(path)
-    painter.setPen(QPen(QColor(255, 255, 255, 28), 1))
-    painter.drawLine(
-        QPointF(rect.left() + 3, rect.top() + 1), QPointF(rect.right() - 3, rect.top() + 1)
-    )
+    # No rim and no highlight: on the JD-Xi the glossy panel is flush with the
+    # matte chassis, only the finish changes (an edge drew it raised)
 
 
 def draw_instrument_pixmap() -> QPixmap:
