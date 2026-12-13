@@ -146,14 +146,17 @@ class JDXiWindow(QMainWindow):
         # The instrument (panel and keys) is one block of fixed size, centred:
         # a maximised window grows the body around it, the layout stays as is
         # (in a bigger window it is drawn as a body on a darker surface: BodyArea)
-        from jdxi_editor.ui.image.instrument import BODY_COLOR
         from jdxi_editor.ui.windows.jdxi.body_area import BodyArea
 
         dims = JDXi.UI.Dimensions.INSTRUMENT
         central = BodyArea()
         self.setCentralWidget(central)
         outer = QVBoxLayout(central)
-        outer.setContentsMargins(0, 0, 0, 0)
+        # the chassis round the panel and keys, as wide as when maximised: its
+        # edge and red sides are whole at the window's own size too
+        from jdxi_editor.ui.windows.jdxi.body_area import PAD
+
+        outer.setContentsMargins(PAD, PAD, PAD, PAD)
         outer.setSpacing(0)
         self.instrument_stage = QWidget()
         self.instrument_stage.setFixedSize(dims.WIDTH, dims.HEIGHT)
@@ -264,7 +267,8 @@ class JDXiWindow(QMainWindow):
         self.keys_area.setObjectName("jdxiKeysArea")
         # the status bar's look (red labels), on the body colour
         self.keys_area.setStyleSheet(
-            JDXi.UI.Style.TRANSPARENT + f"QWidget#jdxiKeysArea {{ background-color: {BODY_COLOR}; }}"
+            # transparent: the body's grain shows (a flat colour stood out from it)
+            JDXi.UI.Style.TRANSPARENT + "QWidget#jdxiKeysArea { background-color: transparent; }"
         )
         self.keys_layout = QHBoxLayout(self.keys_area)
         self.keys_layout.setContentsMargins(0, 0, 0, 0)

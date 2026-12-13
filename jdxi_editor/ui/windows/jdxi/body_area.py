@@ -50,11 +50,24 @@ class BodyArea(QWidget):
             self._grain = QPixmap.fromImage(instrument_body_texture(128, 128))
         return QBrush(self._grain)
 
+    @staticmethod
+    def _paint_sides(painter: QPainter, rect: QRectF) -> None:
+        """The JD-Xi's red sides, seen at the two ends of the body."""
+        for x0, x1 in ((rect.left(), rect.left() + SIDE), (rect.right(), rect.right() - SIDE)):
+            side = QLinearGradient(x0, 0, x1, 0)
+            side.setColorAt(0.0, QColor("#c4160c"))
+            side.setColorAt(0.6, QColor("#7a0d07"))
+            side.setColorAt(1.0, QColor(60, 8, 5, 0))
+            painter.fillRect(QRectF(min(x0, x1), rect.top(), SIDE, rect.height()), side)
+
     def paintEvent(self, event) -> None:  # noqa: N802 (Qt)
+        # The body is one matte black, the same grain as round the panel in its
+        # image: no sheen over it, or the panel's edge showed as a step (raised)
         painter = QPainter(self)
         body = self.body_rect()
-        if body is None:  # the window is the instrument
+        if body is None:  # the window is the instrument: the body fills it
             painter.fillRect(self.rect(), self._grain_brush())
+            self._paint_sides(painter, QRectF(self.rect()))
             return
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.fillRect(self.rect(), QColor(SURFACE))
@@ -68,21 +81,11 @@ class BodyArea(QWidget):
         path = QPainterPath()
         path.addRoundedRect(body, RADIUS, RADIUS)
         painter.fillPath(path, self._grain_brush())
-        # the JD-Xi's red sides, seen at the two ends of the body
         painter.save()
         painter.setClipPath(path)
-        for x0, x1 in ((body.left(), body.left() + SIDE), (body.right(), body.right() - SIDE)):
-            side = QLinearGradient(x0, 0, x1, 0)
-            side.setColorAt(0.0, QColor("#c4160c"))
-            side.setColorAt(0.6, QColor("#7a0d07"))
-            side.setColorAt(1.0, QColor(60, 8, 5, 0))
-            painter.fillRect(QRectF(min(x0, x1), body.top(), SIDE, body.height()), side)
+        self._paint_sides(painter, body)
         painter.restore()
-        # a faint sheen from the top, and the outline with its lit top edge
-        sheen = QLinearGradient(body.topLeft(), body.bottomLeft())
-        sheen.setColorAt(0.0, QColor(255, 255, 255, 14))
-        sheen.setColorAt(0.25, QColor(255, 255, 255, 0))
-        painter.fillPath(path, sheen)
+        # the outline, its top edge lit from above
         outline = QLinearGradient(body.topLeft(), body.bottomLeft())
         outline.setColorAt(0.0, QColor(HIGHLIGHT))
         outline.setColorAt(0.1, QColor(EDGE))
