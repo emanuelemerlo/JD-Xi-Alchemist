@@ -1,8 +1,20 @@
 What's New in 1.2.0
 ===================
 
-The main window looks like the JD-Xi; the manual is in the app, also without a connection; and a
-problem, a suggestion or a question reaches the developer from the Help menu.
+Play the JD-Xi with any MIDI controller, with MIDI Learn on the app's controls; the main window
+looks like the JD-Xi; the manual is in the app, also without a connection; and a problem, a
+suggestion or a question reaches the developer from the Help menu.
+
+A MIDI controller
+-----------------
+
+* A keyboard or controller connected to the computer plays the JD-Xi, which stays connected to
+  the app: **JD-Xi › MIDI Configuration… › MIDI Controller**. Notes, pitch bend, modulation,
+  aftertouch and sustain go to the part selected (or to one part), and the window shows them.
+* **MIDI Learn**: right-click a control › **Assign to MIDI Controller…**, then move a knob or press
+  a button on the controller.
+
+See :doc:`midi-controller`.
 
 The panel as on the JD-Xi
 -------------------------

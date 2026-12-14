@@ -449,6 +449,16 @@
             <translation>{home}  •  licenza MIT</translation>
         </message>
         <message>
+            <location filename="../../jdxi_editor/midi/io/controller_assignments.py" line="40" />
+            <source>Note</source>
+            <translation>Nota</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/midi/io/controller_assignments.py" line="41" />
+            <source>{what} {number} · ch {channel}</source>
+            <translation>{what} {number} · can. {channel}</translation>
+        </message>
+        <message>
             <location filename="../../jdxi_editor/recipes/check.py" line="185" />
             <source>Su must be a partial: 1, 2 or 3.</source>
             <translation>Su deve essere un partial: 1, 2 o 3.</translation>
@@ -541,7 +551,7 @@
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/dialogs/about.py" line="156" />
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="221" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="225" />
             <location filename="../../jdxi_editor/ui/v2/ab_compare.py" line="961" />
             <location filename="../../jdxi_editor/ui/v2/randomize_dialog.py" line="104" />
             <location filename="../../jdxi_editor/ui/v2/recipes.py" line="453" />
@@ -644,59 +654,59 @@
             <translation>Segnala un problema o contatta lo sviluppatore</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="184" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="188" />
             <source>How to make it happen again (optional)</source>
             <translation>Come farlo accadere di nuovo (facoltativo)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="190" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="194" />
             <source>What you expected (optional)</source>
             <translation>Che cosa ti aspettavi (facoltativo)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="195" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="199" />
             <source>Add the last lines of the log (MIDI messages and program events, no personal data)</source>
             <translation>Aggiungi le ultime righe del log (messaggi MIDI ed eventi del programma, nessun dato personale)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="198" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="202" />
             <source>For a problem with the instrument, also attach the whole log: Open the Log Folder shows it, and you can drag it into the GitHub page or the e-mail.</source>
             <translation>Per un problema con lo strumento allega anche il log intero: Apri la cartella dei log lo mostra, e puoi trascinarlo nella pagina di GitHub o nella mail.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="212" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="216" />
             <source>Open the Log Folder</source>
             <translation>Apri la cartella dei log</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="214" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="218" />
             <location filename="../../jdxi_editor/ui/editors/pattern/pattern.py" line="582" />
             <location filename="../../jdxi_editor/ui/editors/pattern/pattern.py" line="590" />
             <source>Copy</source>
             <translation>Copia</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="216" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="220" />
             <source>Send by E-mail</source>
             <translation>Invia per e-mail</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="218" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="222" />
             <source>Open on GitHub</source>
             <translation>Apri su GitHub</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="289" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="293" />
             <source>Copied: paste it where you prefer.</source>
             <translation>Copiato: incollalo dove preferisci.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="294" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="298" />
             <source>Your e-mail program opens with the message: check it, attach the log if you want, and send it.</source>
             <translation>Si apre il tuo programma di posta con il messaggio: controllalo, allega il log se vuoi e invialo.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="300" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="304" />
             <source>The GitHub page opens in your browser with the report filled in: check it and press Submit new issue.</source>
             <translation>Nel browser si apre la pagina di GitHub con la segnalazione già compilata: controllala e premi Submit new issue.</translation>
         </message>
@@ -731,27 +741,27 @@
             <translation>Suggerimento</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="171" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="175" />
             <source>This is:</source>
             <translation>Si tratta di:</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="240" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="244" />
             <source>What happened?</source>
             <translation>Che cosa è successo?</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="240" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="244" />
             <source>Your message</source>
             <translation>Il tuo messaggio</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="242" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="246" />
             <source>For example: choosing a tone for Digital Synth 2, the JD-Xi kept the old one</source>
             <translation>Per esempio: scegliendo un tono per Digital Synth 2, il JD-Xi ha tenuto quello di prima</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="162" />
+            <location filename="../../jdxi_editor/ui/dialogs/report.py" line="166" />
             <source>Describe the problem, or write your suggestion or question. The message goes to the project on GitHub (you need a GitHub account) or by e-mail to {email}. Version, system and MIDI ports are added for you; you see everything before it is sent.</source>
             <translation>Descrivi il problema, oppure scrivi il tuo suggerimento o la tua domanda. Il messaggio va al progetto su GitHub (serve un account GitHub) o per e-mail a {email}. Versione, sistema e porte MIDI vengono aggiunti da soli; vedi tutto prima dell'invio.</translation>
         </message>
@@ -1267,7 +1277,7 @@
             <location filename="../../jdxi_editor/ui/editors/playlist/editor.py" line="1200" />
             <location filename="../../jdxi_editor/ui/editors/playlist/table.py" line="275" />
             <location filename="../../jdxi_editor/ui/editors/playlist/table.py" line="331" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="3064" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="3075" />
             <source>Error</source>
             <translation>Errore</translation>
         </message>
@@ -1480,6 +1490,8 @@ Maiusc+clic: aggiungi/togli la nota scelta · Clic destro: modifica le note</tra
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/editors/playlist/editor.py" line="693" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="302" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="353" />
             <source>None</source>
             <translation>Nessuno</translation>
         </message>
@@ -1575,7 +1587,7 @@ Maiusc+clic: aggiungi/togli la nota scelta · Clic destro: modifica le note</tra
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/editors/playlist/editor.py" line="1122" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1922" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1933" />
             <source>File Not Found</source>
             <translation>File non trovato</translation>
         </message>
@@ -1698,6 +1710,7 @@ Maiusc+clic: aggiungi/togli la nota scelta · Clic destro: modifica le note</tra
         <message>
             <location filename="../../jdxi_editor/ui/editors/preset/editor.py" line="178" />
             <location filename="../../jdxi_editor/ui/v2/players.py" line="290" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="44" />
             <source>Digital Synth 1</source>
             <translation>Digital Synth 1</translation>
         </message>
@@ -1712,6 +1725,7 @@ Maiusc+clic: aggiungi/togli la nota scelta · Clic destro: modifica le note</tra
         <message>
             <location filename="../../jdxi_editor/ui/editors/preset/editor.py" line="207" />
             <location filename="../../jdxi_editor/ui/v2/players.py" line="291" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="45" />
             <source>Digital Synth 2</source>
             <translation>Digital Synth 2</translation>
         </message>
@@ -1721,12 +1735,14 @@ Maiusc+clic: aggiungi/togli la nota scelta · Clic destro: modifica le note</tra
             <location filename="../../jdxi_editor/ui/v2/names.py" line="14" />
             <location filename="../../jdxi_editor/ui/v2/players.py" line="293" />
             <location filename="../../jdxi_editor/ui/v2/safety_net.py" line="41" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="47" />
             <source>Drums</source>
             <translation>Drums</translation>
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/editors/preset/editor.py" line="266" />
             <location filename="../../jdxi_editor/ui/v2/players.py" line="292" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="46" />
             <source>Analog Synth</source>
             <translation>Analog Synth</translation>
         </message>
@@ -3950,6 +3966,7 @@ Maiusc+clic: aggiungi/togli la nota scelta · Clic destro: modifica le note</tra
         <message>
             <location filename="../../jdxi_editor/ui/v2/effects.py" line="460" />
             <location filename="../../jdxi_editor/ui/v2/names.py" line="16" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="126" />
             <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="380" />
             <source>Effects</source>
             <translation>Effetti</translation>
@@ -7405,7 +7422,7 @@ Le modifiche che non avevi salvato andrebbero perse. Le rimando al JD-Xi?</trans
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/settings.py" line="157" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2079" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2090" />
             <source>Send all to the JD-Xi</source>
             <translation>Invia tutto al JD-Xi</translation>
         </message>
@@ -8524,6 +8541,121 @@ Posizione prevista: {path}</translation>
             <translation>Tono giù: passa al preset/tono precedente</translation>
         </message>
         <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="43" />
+            <source>The part selected in the app</source>
+            <translation>La parte scelta nell'app</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="108" />
+            <source>Part Select: Digital Synth 1</source>
+            <translation>Part Select: Digital Synth 1</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="109" />
+            <source>Part Select: Digital Synth 2</source>
+            <translation>Part Select: Digital Synth 2</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="110" />
+            <source>Part Select: Drums</source>
+            <translation>Part Select: Drums</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="111" />
+            <source>Part Select: Analog Synth</source>
+            <translation>Part Select: Analog Synth</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="117" />
+            <source>Octave Down</source>
+            <translation>Octave giù</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="118" />
+            <source>Octave Up</source>
+            <translation>Octave su</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="119" />
+            <source>Arpeggio On</source>
+            <translation>Arpeggio acceso</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="120" />
+            <source>Arpeggio Key Hold</source>
+            <translation>Arpeggio Key Hold</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="121" />
+            <source>Program −</source>
+            <translation>Programma −</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="122" />
+            <source>Program +</source>
+            <translation>Programma +</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="123" />
+            <source>Tone −</source>
+            <translation>Tono −</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="124" />
+            <source>Tone +</source>
+            <translation>Tono +</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="125" />
+            <source>Vocoder</source>
+            <translation>Vocoder</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="129" />
+            <source>MIDI Player: Play</source>
+            <translation>MIDI Player: Play</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="129" />
+            <source>MIDI Player: Stop</source>
+            <translation>MIDI Player: Stop</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="130" />
+            <source>MIDI Player: Pause</source>
+            <translation>MIDI Player: Pausa</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_learn.py" line="220" />
+            <source>Assign to MIDI Controller…</source>
+            <translation>Assegna al controller MIDI…</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_learn.py" line="122" />
+            <source>Panel: {name}</source>
+            <translation>Pannello: {name}</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_learn.py" line="224" />
+            <source>Assign to MIDI Controller… (choose one in JD-Xi › MIDI Configuration)</source>
+            <translation>Assegna al controller MIDI… (sceglilo in JD-Xi › Configurazione MIDI)</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_learn.py" line="237" />
+            <source>Move a knob or fader, or press a button, on the controller for «{control}»   (Esc: cancel)</source>
+            <translation>Muovi una manopola o un fader, o premi un tasto, sul controller per «{control}»   (Esc: annulla)</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_learn.py" line="228" />
+            <source>Remove Controller Assignment ({source})</source>
+            <translation>Togli l'assegnazione al controller ({source})</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/jdxi/controller_learn.py" line="279" />
+            <source>«{control}» ← {source}</source>
+            <translation>«{control}» ← {source}</translation>
+        </message>
+        <message>
             <location filename="../../jdxi_editor/ui/windows/jdxi/follow.py" line="321" />
             <source>The JD-Xi does not take program changes ({problem}): on the JD-Xi, MENU › SYSTEM › MIDI</source>
             <translation>Il JD-Xi non accetta i cambi di programma ({problem}): sul JD-Xi, MENU › SYSTEM › MIDI</translation>
@@ -8564,7 +8696,7 @@ Posizione prevista: {path}</translation>
             <translation>Effects: apre l'editor degli effetti</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1171" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1181" />
             <source>Bring the editors window to the front (Ctrl+Shift+W)</source>
             <translation>Porta in primo piano la finestra degli editor (Ctrl+Maiusc+W)</translation>
         </message>
@@ -8584,32 +8716,32 @@ Posizione prevista: {path}</translation>
             <translation>Mi collego al JD-Xi…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="302" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="307" />
             <source>Checking GitHub for updates…</source>
             <translation>Controllo degli aggiornamenti su GitHub…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1129" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1139" />
             <source>&amp;Window</source>
             <translation>Fi&amp;nestra</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1140" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1150" />
             <source>Keyboard always on &amp;top</source>
             <translation>Tastiera sempre in &amp;primo piano</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1696" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1706" />
             <source>Offline: no MIDI backend available</source>
             <translation>Offline: nessun sistema MIDI disponibile</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1699" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1709" />
             <source>MIDI not available</source>
             <translation>MIDI non disponibile</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1700" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1710" />
             <source>The system has no MIDI interface that the editor can open, so it runs offline: you can edit, open and save patches, but nothing is sent to or received from the JD-Xi.
 
 On Linux, load the ALSA sequencer (sudo modprobe snd-seq) and restart the editor.</source>
@@ -8618,176 +8750,176 @@ On Linux, load the ALSA sequencer (sudo modprobe snd-seq) and restart the editor
 Su Linux carica il sequencer ALSA (sudo modprobe snd-seq) e riavvia l'editor.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2209" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2220" />
             <source>Update User Program Database</source>
             <translation>Aggiorna l'archivio dei programmi utente</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2210" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2221" />
             <source>This will scan through all user banks (E, F, G, H) and update the program database.
 This may take several minutes. Continue?</source>
             <translation>Verranno letti tutti i banchi utente (E, F, G, H) per aggiornare l'archivio dei programmi.
 Può richiedere alcuni minuti. Continuare?</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2228" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2239" />
             <source>Updating Database</source>
             <translation>Aggiornamento dell'archivio</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="329" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="340" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="334" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="345" />
             <source>Check for Updates</source>
             <translation>Cerca aggiornamenti</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="494" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="499" />
             <source>Closing the program loses them.</source>
             <translation>Chiudendo il programma andranno perse.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1130" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1140" />
             <source>Show the &amp;editors</source>
             <translation>Mostra gli &amp;editor</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1133" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1143" />
             <source>Show the &amp;keyboard</source>
             <translation>Mostra la &amp;tastiera</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1142" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1152" />
             <source>Keep the keyboard window in front of the other windows</source>
             <translation>Tiene la finestra della tastiera davanti alle altre finestre</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1173" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1183" />
             <source>The keyboard is always on top: where they overlap, it stays over the editors</source>
             <translation>La tastiera è sempre in primo piano: dove si sovrappongono, resta sopra gli editor</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1277" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1287" />
             <source>not connected</source>
             <translation>non collegato</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1662" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1672" />
             <source>Connect the JD-Xi: a patch saved without it would hold values it never had</source>
             <translation>Collega il JD-Xi: una patch salvata senza conterrebbe valori che non ha mai avuto</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1663" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1673" />
             <source>Connect the JD-Xi to send it the settings</source>
             <translation>Collega il JD-Xi per inviargli le impostazioni</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1664" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1674" />
             <source>Connect the JD-Xi to read its user programs</source>
             <translation>Collega il JD-Xi per leggere i suoi programmi utente</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1665" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1675" />
             <source>Connect the JD-Xi to save the program on it</source>
             <translation>Collega il JD-Xi per salvarci il programma</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1666" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1676" />
             <source>Connect the JD-Xi: the self-test runs on it</source>
             <translation>Collega il JD-Xi: l'autotest gira sullo strumento</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1854" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1865" />
             <source>&amp;Recent</source>
             <translation>&amp;Recenti</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1888" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1899" />
             <source>No recent files</source>
             <translation>Nessun file recente</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1906" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1917" />
             <source>Clear Recent Files</source>
             <translation>Svuota l'elenco dei file recenti</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1995" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2006" />
             <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="349" />
             <source>Save the MIDI file open in the MIDI Player</source>
             <translation>Salva il file MIDI aperto nel MIDI Player</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1996" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2007" />
             <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="351" />
             <source>Save the MIDI file open in the MIDI Player under another name</source>
             <translation>Salva con un altro nome il file MIDI aperto nel MIDI Player</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1997" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2008" />
             <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="355" />
             <source>Close the MIDI file open in the MIDI Player (asks first if it has unsaved changes)</source>
             <translation>Chiudi il file MIDI aperto nel MIDI Player (se ha modifiche non salvate chiede prima)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2156" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2163" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2167" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2174" />
             <source>Send all</source>
             <translation>Invia tutto</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2201" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2212" />
             <source>MIDI Not Connected</source>
             <translation>MIDI non collegato</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2202" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2213" />
             <source>Please connect to the JD-Xi synthesizer before updating the database.</source>
             <translation>Collega il JD-Xi prima di aggiornare l'archivio.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2298" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2309" />
             <source>Update Complete</source>
             <translation>Aggiornamento completato</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1136" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1146" />
             <source>Bring the keyboard window in front of the editors</source>
             <translation>Porta la finestra della tastiera davanti agli editor</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2169" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2180" />
             <source>A change could not be sent to the JD-Xi ({reason}): the JD-Xi may hold another value than the editors show.</source>
             <translation>Una modifica non è stata inviata al JD-Xi ({reason}): il JD-Xi potrebbe avere un valore diverso da quello mostrato negli editor.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2320" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2331" />
             <source>Reading {current_bank}{db_update_current_program:02d}...</source>
             <translation>Lettura di {current_bank}{db_update_current_program:02d}...</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="330" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="335" />
             <source>You're up to date: {program} {version} is the newest release.</source>
             <translation>Hai la versione più recente: {program} {version}.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="341" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="346" />
             <source>Couldn't check GitHub for updates:
 {message}</source>
             <translation>Impossibile controllare gli aggiornamenti su GitHub:
 {message}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1407" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1417" />
             <source>Loading Analog Synth editor...</source>
             <translation>Caricamento dell'editor Analog Synth...</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1922" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1933" />
             <source>The file '{file_path}' no longer exists.</source>
             <translation>Il file '{file_path}' non esiste più.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2299" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2310" />
             <source>Successfully updated {db_update_programs_saved} programs in the database.
 
 The program list has been refreshed with the updated names.</source>
@@ -8796,17 +8928,17 @@ The program list has been refreshed with the updated names.</source>
 L'elenco dei programmi mostra ora i nomi aggiornati.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1411" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1421" />
             <source>Loading Digital Synth 1 editor...</source>
             <translation>Caricamento dell'editor Digital Synth 1...</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1999" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2010" />
             <source>Open a MIDI file in the MIDI Player first</source>
             <translation>Prima apri un file MIDI nel MIDI Player</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2080" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2091" />
             <source>Send every value of these editors to the JD-Xi's current program?
 
 {editors}
@@ -8819,22 +8951,22 @@ It replaces the sound the JD-Xi is playing; its memory is not written (that is J
 Sostituisce il suono che il JD-Xi sta suonando; la sua memoria non viene scritta (per quello: JD-Xi › Salva sul JD-Xi…).</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="3114" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="3125" />
             <source>Tone {number} {name}, {type}</source>
             <translation>Tono {number} {name}, {type}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1416" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1426" />
             <source>Loading Digital Synth 2 editor...</source>
             <translation>Caricamento dell'editor Digital Synth 2...</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="3064" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="3075" />
             <source>Error saving preset: {value1}</source>
             <translation>Errore nel salvare il preset: {value1}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1420" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="1430" />
             <source>Preparing Drum Kit editor...</source>
             <translation>Preparazione dell'editor del kit Drums...</translation>
         </message>
@@ -9122,118 +9254,168 @@ Sostituisce il suono che il JD-Xi sta suonando; la sua memoria non viene scritta
             <translation>Ingrandisci</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="151" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="155" />
             <source>MIDI connection</source>
             <translation>Collegamento MIDI</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="180" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="184" />
             <source>JD-Xi</source>
             <translation>JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="203" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="207" />
             <source>From the JD-Xi (MIDI input):</source>
             <translation>Dal JD-Xi (ingresso MIDI):</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="204" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="208" />
             <source>To the JD-Xi (MIDI output):</source>
             <translation>Al JD-Xi (uscita MIDI):</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="208" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="212" />
             <source>Find the JD-Xi</source>
             <translation>Trova il JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="209" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="213" />
             <source>Choose the ports whose name contains JD-Xi</source>
             <translation>Sceglie le porte il cui nome contiene JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="211" />
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="271" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="215" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="278" />
             <source>Refresh list</source>
             <translation>Aggiorna elenco</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="212" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="216" />
             <source>List the MIDI ports again, e.g. after connecting the JD-Xi</source>
             <translation>Rileggi le porte MIDI, per esempio dopo aver collegato il JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="214" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="218" />
             <source>Test connection</source>
             <translation>Prova collegamento</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="216" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="220" />
             <source>Connect to the chosen ports and ask the instrument who it is</source>
             <translation>Collegati alle porte scelte e chiedi allo strumento chi è</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="224" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="228" />
             <source>No JD-Xi in the list? Connect it by USB, switch it on and press Refresh list. Without it the editor works offline.</source>
             <translation>Il JD-Xi non è in elenco? Collegalo via USB, accendilo e premi Aggiorna elenco. Senza JD-Xi l'editor funziona offline.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="266" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="273" />
             <source>Listing…</source>
             <translation>Lettura…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="354" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="291" />
+            <source>MIDI Controller</source>
+            <translation>Controller MIDI</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="293" />
+            <source>A keyboard or controller connected to the computer plays the JD-Xi, which stays connected as above. To have one of its knobs, faders or buttons move a control of the app, right-click the control › Assign to MIDI Controller…</source>
+            <translation>Una tastiera o un controller collegato al computer suona il JD-Xi, che resta collegato come sopra. Perché una sua manopola, un fader o un tasto muova un controllo dell'app: tasto destro sul controllo › Assegna al controller MIDI…</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="307" />
+            <source>Controller (MIDI input):</source>
+            <translation>Controller (ingresso MIDI):</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="313" />
+            <source>It plays:</source>
+            <translation>Suona:</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="325" />
+            <source>Remove</source>
+            <translation>Togli</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="327" />
+            <source>Remove All</source>
+            <translation>Togli tutte</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="468" />
             <source>Asking the instrument…</source>
             <translation>Interrogo lo strumento…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="387" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="501" />
             <source>No reply. Check that the JD-Xi is on and that both ports are the JD-Xi's (not, e.g., Microsoft GS Wavetable Synth).</source>
             <translation>Nessuna risposta. Controlla che il JD-Xi sia acceso e che entrambe le porte siano del JD-Xi (non, per esempio, Microsoft GS Wavetable Synth).</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="172" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="176" />
             <source>Not connected. Choose the JD-Xi's ports, then Test connection.</source>
             <translation>Non collegato. Scegli le porte del JD-Xi, poi Prova collegamento.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="302" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="320" />
+            <source>Assigned controls:</source>
+            <translation>Controlli assegnati:</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="343" />
+            <source>No controller: only the JD-Xi plays.</source>
+            <translation>Nessun controller: suona solo il JD-Xi.</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="416" />
             <source>No JD-Xi among the MIDI ports.</source>
             <translation>Nessun JD-Xi tra le porte MIDI.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="312" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="426" />
             <source>Ports changed: Test connection, or OK to use them.</source>
             <translation>Porte cambiate: Prova collegamento, oppure OK per usarle.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="345" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="459" />
             <source>Could not open the chosen ports.</source>
             <translation>Impossibile aprire le porte scelte.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="349" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="463" />
             <source>The MIDI ports are not open.</source>
             <translation>Le porte MIDI non sono aperte.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="374" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="488" />
             <source>Connected: the JD-Xi replies.</source>
             <translation>Collegato: il JD-Xi risponde.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="274" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="338" />
+            <source>Connected: {port}</source>
+            <translation>Collegato: {port}</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="281" />
             <source>Could not list the MIDI ports: {error}</source>
             <translation>Impossibile leggere le porte MIDI: {error}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="378" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="340" />
+            <source>{port} is not connected: it is used as soon as it appears.</source>
+            <translation>{port} non è collegato: verrà usato appena compare.</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="492" />
             <source>A different instrument replied (manufacturer {id}). Choose the JD-Xi's ports.</source>
             <translation>Ha risposto un altro strumento (produttore {id}). Scegli le porte del JD-Xi.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="362" />
+            <location filename="../../jdxi_editor/ui/windows/midi/config_dialog.py" line="476" />
             <source>Could not send to the MIDI output: {error}</source>
             <translation>Impossibile inviare all'uscita MIDI: {error}</translation>
         </message>

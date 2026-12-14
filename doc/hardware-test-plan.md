@@ -282,6 +282,9 @@ TC-xx della proposta; gli stessi casi girano in automatico con un JD-Xi simulato
 | 11.4 | Finestra degli editor: **◂** su Impostazioni; poi clic sulla barretta; riduci Ricette, chiudi e riapri il programma | La scheda diventa una barretta colorata (il nome passando il mouse) e il programma passa a un'altra scheda; un clic la riapre; alla riapertura le schede sono come le avevi lasciate |
 | 11.4b | Aiuto › Documentazione (F1), **con la rete staccata** | Si apre il manuale nel browser, dalla copia installata (indirizzo `file://…/manual/index.html`) |
 | 11.4c | Aiuto › Segnala un problema o contatta…: scrivi una riga, poi *Apri su GitHub*, *Invia per e-mail*, *Copia* | GitHub si apre con la segnalazione già compilata (versione, sistema, porte MIDI, righe del log); il programma di posta con un messaggio a software@emanuelemerlo.it; *Copia* mette il testo negli appunti. Non inviare: chiudi le pagine |
+| 11.4d | (Con un controller MIDI) JD-Xi › Configurazione MIDI › Controller MIDI: scegli la sua porta, OK; suona note, bend, modulazione, sustain | Il JD-Xi suona la parte scelta in Part Select, senza ritardo udibile; i tasti e le rotelle della finestra seguono; il display e la lettura dei toni dal JD-Xi continuano a funzionare |
+| 11.4e | Cambia parte in Part Select tenendo premuta una nota del controller, poi rilasciala | La nota si spegne (nessuna nota appesa); le note successive suonano la nuova parte |
+| 11.4f | Tasto destro sul cursore Cutoff del pannello › Assegna al controller MIDI…, muovi una manopola del controller; poi lo stesso su un tasto e Play del MIDI Player | La manopola muove il cursore e il suono del JD-Xi cambia; il tasto avvia il MIDI Player; le assegnazioni restano dopo il riavvio e compaiono in Configurazione MIDI |
 | 11.5 | Chiudi il programma | Si chiude entro qualche secondo; la porta MIDI torna libera (lo script `--list` la vede) |
 
 ---

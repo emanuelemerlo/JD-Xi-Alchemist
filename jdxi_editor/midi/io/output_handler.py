@@ -205,6 +205,20 @@ class MidiOutHandler(MidiIOController):
                 )
                 return False
 
+    def send_from_controller(self, message: list[int]) -> bool:
+        """What a MIDI controller plays, straight to the JD-Xi (notes, bend, CC...).
+
+        Called on the controller's MIDI thread: under the output's lock, with
+        no logging, parsing or Qt signal, so a note is not delayed."""
+        with self._midi_send_lock:
+            try:
+                if not self.midi_out.is_port_open():
+                    return False
+                self.midi_out.send_message(message)
+                return True
+            except Exception:
+                return False
+
     def send_note_on(
         self, note: int = 60, velocity: int = 127, channel: int = 1
     ) -> None:
