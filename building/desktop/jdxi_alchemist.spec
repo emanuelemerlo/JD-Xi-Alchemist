@@ -39,6 +39,14 @@ datas += collect_data_files("jdxi_editor", excludes=["_bundle/**"])
 datas += collect_data_files("picoui")
 datas += collect_data_files("qtawesome")
 datas += collect_data_files("qdarktheme")
+# The manual, built by the workflows into build/manual (JDXI_DOCS_OFFLINE=1
+# sphinx-build ... doc build/manual): Help › Documentation opens it offline.
+# Without it the app opens the published manual.
+MANUAL = ROOT / "build" / "manual"
+if (MANUAL / "index.html").is_file():
+    datas.append((str(MANUAL), "manual"))
+else:
+    print(f"note: {MANUAL} not found, the app will open the online manual")
 
 hiddenimports = []
 for package in ("jdxi_editor", "picoui", "picomidi", "decologr", "mido", "rtmidi"):

@@ -39,6 +39,18 @@ extensions = [
     # 'sphinxcontrib.rsvgconverter'
 ]
 
+# The copy of the manual inside the app's packages (Help › Documentation opens
+# it without a connection): JDXI_DOCS_OFFLINE=1 builds it without the API
+# reference, the highlighted sources and the .rst sources (users need none of
+# them; the reference alone took most of the size and of the build time)
+OFFLINE = _os.environ.get("JDXI_DOCS_OFFLINE") == "1"
+if OFFLINE:
+    for _ext in ('autoapi.extension', 'sphinx.ext.viewcode', 'sphinx.ext.githubpages'):
+        extensions.remove(_ext)
+    html_copy_source = False
+    exclude_patterns_offline = ['autoapi']  # pages a full build may have left behind
+    html_show_sourcelink = False
+
 # Document Python Code
 autoapi_type = 'python'
 autoapi_dirs = ['../jdxi_editor']
@@ -46,6 +58,8 @@ autosummary_generate = True  # Turn on sphinx.ext.autosummary
 
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Storqe']
+if OFFLINE:
+    exclude_patterns += exclude_patterns_offline
 
 language = 'en'
 

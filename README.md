@@ -149,12 +149,23 @@ manuals, so what you read matches the instrument. To add a language, see
 
 ## 📖 Documentation
 
+- **[The manual](https://emanuelemerlo.github.io/JD-Xi-Alchemist/)**: getting started, every editor
+  window, recipes, playing MIDI files, troubleshooting. The installed app carries a copy of it:
+  **Help › Documentation** (F1) opens it even without a connection.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version.
 - [Features and usage](doc/features-and-usage.md): patch files (.jsz, .msz, .json, .syx), connection, saving on the JD-Xi.
 - [Windows development](doc/dev-windows.md): Visual Studio, VS Code, local builds.
 - [Developer tools](doc/dev-tools.md): MIDI analysis and transcription tools.
 - The original project's documentation, which still describes the engine:
   https://markxbrooks.github.io/JDXI-Editor/
+
+## 💬 Support
+
+Found a problem, or have a suggestion or a question? In the app, **Help › Report a Problem or
+Contact…** writes the report for you (version, system, MIDI ports and, if you want, the last lines
+of the log) and takes it, filled in, to a new [issue](https://github.com/emanuelemerlo/JD-Xi-Alchemist/issues)
+on GitHub (you need a GitHub account) or to an e-mail. Without a GitHub account, write to
+[software@emanuelemerlo.it](mailto:software@emanuelemerlo.it).
 
 ## 🛠 Development
 

@@ -429,6 +429,9 @@ class JDXiWindow(QMainWindow):
         self._item(self.help_menu, tr("&Documentation"), self.on_documentation,
                    QKeySequence.StandardKey.HelpContents,
                    tr('Show {program} documentation').format(program=__display_name__))
+        self._item(self.help_menu, tr("&Report a Problem or Contact…"), self.on_report_problem, None,
+                   tr("Send a problem, a suggestion or a question to the developer, on GitHub or by e-mail"))
+        self.help_menu.addSeparator()
         self._item(self.help_menu, tr("Check for &Updates…"), self.on_check_for_updates, "Ctrl+Alt+U",
                    tr("Look for a newer release on GitHub"))
         self._item(self.help_menu, tr("&About"), self._show_about_help, "Ctrl+Shift+A")
@@ -659,6 +662,9 @@ class JDXiWindow(QMainWindow):
         raise NotImplementedError("to be implemented in subclass")
 
     def on_preferences(self):
+        raise NotImplementedError("to be implemented in subclass")
+
+    def on_report_problem(self):
         raise NotImplementedError("to be implemented in subclass")
 
     def on_check_for_updates(self):
