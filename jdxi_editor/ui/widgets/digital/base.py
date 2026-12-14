@@ -217,10 +217,13 @@ class DigitalDisplayBase(QWidget):
                 color = AppEditorStyle.LCD_ORANGE
             painter.setPen(QPen(QColor(color)))
             rect = QRect(10, y_offset, self.width() - 20, line_h)
+            # cut with «…» where it would not fit (the system's face can be wider)
+            shown = painter.fontMetrics().elidedText(
+                str(text), Qt.TextElideMode.ElideRight, rect.width())
             painter.drawText(
                 rect,
                 int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter),
-                str(text),
+                shown,
             )
             y_offset += line_h
 

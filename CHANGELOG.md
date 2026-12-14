@@ -47,6 +47,11 @@ connection; and a problem, a suggestion or a question reaches the developer from
   for a problem and for a suggestion.
 
 ### Fixes
+- The main window's display: the tone name no longer runs into «Oct» where the system gives a
+  wider face (Consolas on Windows); the letters are a little smaller and a name too long ends
+  with «…»; the editors' displays do the same.
+- In the editors' right column the presets card is as wide as the information panel under it
+  and lines up with it (it was narrower and set in).
 - The manual's Analog Synth page promised controller profiles and MIDI Learn that did not exist:
   it now points to *Playing with a MIDI Controller*.
 - The weekly macOS test run is stopped (it runs on demand); a test of a tempo change while

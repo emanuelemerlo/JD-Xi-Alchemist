@@ -14,11 +14,17 @@ Usage Example:
 
 
 from decologr import Decologr as log
-from PySide6.QtGui import QColor, QPainter, QPaintEvent, QPen
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter, QPaintEvent, QPen
 from PySide6.QtWidgets import QSizePolicy, QWidget
 
 from jdxi_editor.ui.widgets.digital.base import DigitalDisplayBase, display_font
 from jdxi_editor.ui.widgets.digital.state import JDXiDisplayState
+
+
+DISPLAY_FONT_PX = 16  # 17 was too wide with Consolas (Windows): the tone ran into «Oct»
+MARGIN = 7  # from the display's edges
+GAP = 8  # between the tone name and «Oct»
 
 
 class DigitalDisplay(DigitalDisplayBase):
@@ -89,26 +95,32 @@ class DigitalDisplay(DigitalDisplayBase):
         self._paint_lcd_panel(painter)
 
         # clear monospaced letters over a faint dot matrix (see display_font)
-        painter.setFont(display_font(17))
-
-        tone_name_text = f"{self.active_synth}:{self.tone_name}"  # the same left edge as the program
-        tone_name_text = (
-            tone_name_text[:21] + "…" if len(tone_name_text) > 22 else tone_name_text
-        )
-        program_text = f"{self.program_id}:{self.program_name}"
-        program_text = (
-            program_text[:21] + "…" if len(program_text) > 22 else program_text
-        )
-        oct_text = f"Oct {self.current_octave:+}" if self.current_octave else "Oct 0"
+        font = display_font(DISPLAY_FONT_PX)
+        painter.setFont(font)
+        program_text, tone_name_text, oct_text = self.display_lines(font, display_width)
 
         orange = QColor(self.text_color or AppEditorStyle.LCD_ORANGE)
 
         # No glow: sharp text on black reads better (it blurred on Windows)
         painter.setPen(QPen(orange))
-        painter.drawText(display_x + 7, display_y + 20, program_text)
-        painter.setPen(QPen(orange))
-        painter.drawText(display_x + 7, display_y + 50, tone_name_text)
-        painter.drawText(display_x + display_width - 66, display_y + 50, oct_text)
+        painter.drawText(display_x + MARGIN, display_y + 20, program_text)
+        painter.drawText(display_x + MARGIN, display_y + 50, tone_name_text)
+        oct_width = QFontMetrics(font).horizontalAdvance(oct_text)
+        painter.drawText(display_x + display_width - MARGIN - oct_width, display_y + 50, oct_text)
+
+    def display_lines(self, font: QFont, width: int) -> tuple[str, str, str]:
+        """The program line, the tone line and «Oct», each fitting its place: «Oct» at the
+        right edge, the names cut with «…» where they would reach it (the face the
+        system gives can be wider than expected: Consolas on Windows)."""
+        metrics = QFontMetrics(font)
+        oct_text = f"Oct {self.current_octave:+}" if self.current_octave else "Oct 0"
+        program_room = width - 2 * MARGIN
+        tone_room = width - 2 * MARGIN - metrics.horizontalAdvance(oct_text) - GAP
+        program_text = metrics.elidedText(f"{self.program_id}:{self.program_name}",
+                                          Qt.TextElideMode.ElideRight, program_room)
+        tone_text = metrics.elidedText(f"{self.active_synth}:{self.tone_name}",
+                                       Qt.TextElideMode.ElideRight, tone_room)
+        return program_text, tone_text, oct_text
 
     # --- Property Setters ---
     def setPresetText(self, text: str) -> None:
