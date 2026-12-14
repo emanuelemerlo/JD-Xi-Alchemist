@@ -98,12 +98,7 @@ class WheelWidget(QWidget):
 
         # Draw wheel position
         notch_height = 25
-        usable_height = self.height() - 40
-        center_y = self.height() / 2
-        offset = -self._value * (
-            usable_height / 2 if self.bidirectional else usable_height
-        )
-        wheel_y = center_y + offset - notch_height / 2
+        wheel_y = self._notch_centre(self._value) - notch_height / 2
         wheel_rect = QRectF(0, wheel_y, self.width(), int(notch_height))
         # Create a vertical gradient for the wheel
         gradient = QLinearGradient(wheel_rect.topLeft(), wheel_rect.bottomLeft())
@@ -162,10 +157,28 @@ class WheelWidget(QWidget):
         :param y: int
         :return: None
         """
-        h = self.height()
+        top, bottom = self._travel()
         if self.bidirectional:
-            center = h / 2
-            new_val = max(-1.0, min(1.0, (center - y) / (h / 2)))
+            centre = (top + bottom) / 2
+            new_val = (centre - y) / ((bottom - top) / 2)
         else:
-            new_val = max(0.0, min(1.0, 1.0 - y / h))
+            # the modulation wheel rests at the bottom and turns up from there
+            new_val = (bottom - y) / (bottom - top)
         self.set_value(new_val)
+
+    # the notch moves between these: drawing and mouse use the same travel
+    NOTCH_MARGIN = 20
+
+    def _travel(self) -> tuple[float, float]:
+        """The notch's centre at the top (value 1) and at the bottom (0, or -1
+        for the pitch wheel)."""
+        return float(self.NOTCH_MARGIN), float(self.height() - self.NOTCH_MARGIN)
+
+    def _notch_centre(self, value: float) -> float:
+        """Where the notch's centre is drawn for *value*. The pitch wheel rests in
+        the middle; the modulation wheel at the bottom (it was drawn from the middle
+        up, so it could not be turned back down below the middle)."""
+        top, bottom = self._travel()
+        if self.bidirectional:
+            return (top + bottom) / 2 - value * (bottom - top) / 2
+        return bottom - value * (bottom - top)
