@@ -689,6 +689,12 @@ def tone_editor_base():
             ) = self.instrument_preset.create_instrument_image_group()
             self.instrument_preset.add_image_group(self.instrument_image_group)
             self.instrument_preset.setFixedWidth(density.side_width(340))
+            # no inner margin: the presets card is as wide as the information panel
+            # under it and lines up with it (it was inset, narrower than the panel)
+            for layout in (getattr(self.instrument_preset, "layout", None),
+                           getattr(self.instrument_preset, "hlayout", None)):
+                if layout is not None and hasattr(layout, "setContentsMargins"):
+                    layout.setContentsMargins(0, 0, 0, 0)
             JDXi.UI.Theme.apply_editor_style(self.instrument_preset)
             finish_preset_panel(self, self.ACCENT)
             self.read_button.hide()  # the preset panel has its own "Read from JD-Xi"
