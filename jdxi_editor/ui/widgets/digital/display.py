@@ -76,6 +76,8 @@ class DigitalDisplay(DigitalDisplayBase):
         if not painter.isActive():
             return  # Prevents drawing if painter failed to initialize
         painter.setRenderHint(QPainter.Antialiasing, False)
+        # smooth dots: the small dot-matrix letters broke up without it
+        painter.setRenderHint(QPainter.TextAntialiasing, True)
         self.draw_display(painter)
 
     def draw_display(self, painter: QPainter):
@@ -88,7 +90,7 @@ class DigitalDisplay(DigitalDisplayBase):
         self._paint_lcd_panel(painter)
 
         if platform.system() == "Windows":
-            font_size = 15
+            font_size = 16  # 15 read badly at 100 %
         else:
             font_size = 17
         display_font = lcd_font(font_size, bold=True, primary=self.digital_font_family)

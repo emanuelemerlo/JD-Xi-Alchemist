@@ -260,7 +260,7 @@ class AppEditorStyle:
     ACCENT_HOVER = "#F05A5A"
     BORDER_ACTIVE = ACCENT
     LCD_ORANGE = "#FF6A00"
-    LCD_ORANGE_DIM = "#CC5500"
+    LCD_ORANGE_DIM = "#F07A2A"  # secondary lines: a little softer, still easy to read
     # Solid black behind the LCD text: the red gradient made it hard to read
     LCD_BG_EDGE = "#000000"
     LCD_BG_MID = "#000000"

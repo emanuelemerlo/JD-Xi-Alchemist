@@ -35,7 +35,7 @@ from PySide6.QtWidgets import QAbstractButton, QSizePolicy, QWidget
 
 # The panel's print and lights
 PRINT_RED = "#e8321f"  # text and rules printed on the panel
-DISPLAY_RED = "#ff3b22"  # the display's text
+DISPLAY_RED = "#ff5a3c"  # the display's text: red, light enough to read on black
 LIGHT_RED = QColor(255, 48, 28)  # a lit button
 LIGHT_CORE = QColor(255, 140, 110)
 RIM_TOP = QColor(236, 236, 238)

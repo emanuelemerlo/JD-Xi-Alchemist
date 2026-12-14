@@ -175,9 +175,11 @@ class DigitalDisplayBase(QWidget):
         self._paint_lcd_panel(painter)
 
         if platform.system() == "Windows":
-            font_size = 13
+            font_size = 15  # 13 read badly at 100 %
         else:
             font_size = 16
+        # smooth dots: the small dot-matrix letters broke up without it
+        painter.setRenderHint(QPainter.RenderHint.TextAntialiasing, True)
         from jdxi_editor.ui.text_size import scale
 
         display_font = lcd_font(font_size, bold=True, primary=self.digital_font_family)
