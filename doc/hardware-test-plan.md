@@ -92,7 +92,7 @@ al tuo resoconto.
 
 | | Fai | Deve succedere |
 |---|---|---|
-| 2.1 | Avvia JD-Xi Alchemist | Splash con il logo, la versione (es. «Versione 1.1.0») uguale a quella installata; nessun messaggio d'errore |
+| 2.1 | Avvia JD-Xi Alchemist | Splash con il logo, la versione (es. «Versione 1.2.0») uguale a quella installata; nessun messaggio d'errore |
 | 2.2 | Finestra MIDI all'avvio (o JD-Xi › Configurazione MIDI) | Ingresso e uscita **JD-Xi** già scelti; la finestra è davanti alle altre, anche con la tastiera fissata in primo piano |
 | 2.3 | Guarda la barra in alto a destra dell'editor | «JD-Xi collegato» in verde; il nome del programma corrente del JD-Xi nel display |
 | 2.4 | Strumenti › Visualizzatore log | Il log di questa sessione (con data e ora nel nome); scheda *Avvisi ed errori* vuota o quasi; **nessuna** riga «MIDI output port is not open» o «No reply to RQ1» |
@@ -118,6 +118,7 @@ al tuo resoconto.
 | 3.6 | All'avvio, senza toccare nulla | Entro 2–3 secondi il display mostra il programma e il tono della parte del JD-Xi (non «Init Tone»); gli slider del pannello sono sui valori del tono |
 | 3.7 | Scegli la parte nell'app, poi cambia tono **dal JD-Xi** | Entro ~2 secondi il display mostra il nuovo tono e gli slider si spostano sui suoi valori |
 | 3.8 | OCTAVE −/+ **sul JD-Xi** | Entro ~2 secondi si accende Octave − o + nell'app |
+| 3.9 | Guarda il pannello, a finestra normale e ingrandita | Tutto nero: chassis opaco, pannelli lucidi sullo stesso piano (senza bordo in rilievo), lati rossi interi; i display si leggono bene (lettere nette su puntini leggeri); i tasti accesi hanno l'anello rosso |
 | 3.9 | Finestre su due monitor (o sovrapposte): **Editor** nella barra dei menu della tastiera, poi **Tastiera** in alto a destra negli editor; ripeti con lo spillo attivo | Ogni pulsante porta l'altra finestra davanti, sul suo monitor, senza Alt+Tab; con lo spillo gli editor vengono avanti ma, dove si sovrappongono, restano sotto la tastiera |
 | 3.10 | JD-Xi scollegato: apri i menu File e JD-Xi | Spenti, con il motivo nel suggerimento: Patch › Salva…, MIDI Player › Salva / Salva con nome (finché non apri un file), Salva il programma, Invia tutto, Leggi i programmi utente, Autotest |
 | 3.9 | Suona sulla tastiera del JD-Xi, poi ripeti con OCTAVE +1 e −1 | Nella finestra si illuminano i tasti nella stessa posizione di quelli premuti, a ogni ottava (anche il Do più alto e il più basso); rilasciati, si spengono |
@@ -279,6 +280,8 @@ TC-xx della proposta; gli stessi casi girano in automatico con un JD-Xi simulato
 | 11.2 | Riporta il livello a INFO | — |
 | 11.3 | Strumenti › Visualizzatore log, scheda *Avvisi ed errori* | Annota ogni riga presente: è la lista dei problemi visti dal programma |
 | 11.4 | Finestra degli editor: **◂** su Impostazioni; poi clic sulla barretta; riduci Ricette, chiudi e riapri il programma | La scheda diventa una barretta colorata (il nome passando il mouse) e il programma passa a un'altra scheda; un clic la riapre; alla riapertura le schede sono come le avevi lasciate |
+| 11.4b | Aiuto › Documentazione (F1), **con la rete staccata** | Si apre il manuale nel browser, dalla copia installata (indirizzo `file://…/manual/index.html`) |
+| 11.4c | Aiuto › Segnala un problema o contatta…: scrivi una riga, poi *Apri su GitHub*, *Invia per e-mail*, *Copia* | GitHub si apre con la segnalazione già compilata (versione, sistema, porte MIDI, righe del log); il programma di posta con un messaggio a software@emanuelemerlo.it; *Copia* mette il testo negli appunti. Non inviare: chiudi le pagine |
 | 11.5 | Chiudi il programma | Si chiude entro qualche secondo; la porta MIDI torna libera (lo script `--list` la vede) |
 
 ---
@@ -303,7 +306,7 @@ Ripeti 4.1, 4.5, 4.7, 6.1 e 8.1 su ogni schermo che usi (es. 1080p al 125%, 2496
 Copia e compila (una riga per passo eseguito):
 
 ```
-Versione: 1.1.0         Data:            Schermo: 1920x1080 125%   Firmware JD-Xi:
+Versione: 1.2.0         Data:            Schermo: 1920x1080 125%   Firmware JD-Xi:
 Script: OK __ / KO __ / saltati __        (allega il file .md)
 
 | Passo | Esito | Note |

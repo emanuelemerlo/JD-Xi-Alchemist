@@ -36,7 +36,8 @@ ending in «…» opens a dialog.
 * **Tools** — MIDI Monitor, SysEx Debugger, Log Viewer.
 * **Window** — show the editors (Ctrl+Shift+W) or the keyboard (Ctrl+Shift+K), keyboard always on
   top.
-* **Help** — Documentation (F1), Check for Updates, About.
+* **Help** — Documentation (F1: the manual, also without a connection), Report a Problem or
+  Contact…, Check for Updates, About.
 
 An item that needs the JD-Xi (Patch › Save…, everything in the JD-Xi menu but MIDI
 Configuration…) is off while it is not connected: greyed out, its tooltip saying why.

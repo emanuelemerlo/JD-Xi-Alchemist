@@ -1,10 +1,31 @@
 Troubleshooting
 ===============
 
-Common problems and how to solve them. When reporting an issue on
-`GitHub <https://github.com/emanuelemerlo/JD-Xi-Alchemist/issues>`_, include the operating system,
-the JD-Xi Alchemist version (**Help › About**), the steps that lead to the problem and the session
-log: **Log Viewer** (Ctrl+Shift+L) shows it; the files are in ``~/.jdxi_alchemist/logs``.
+Common problems and how to solve them. If yours is not here, see :ref:`reporting-a-problem`.
+
+.. _reporting-a-problem:
+
+Reporting a problem or contacting the developer
+-----------------------------------------------
+
+**Help › Report a Problem or Contact…** writes the message for you:
+
+1. Choose what it is: a problem, a suggestion, or a question or another message.
+2. Describe it. For a problem, also how to make it happen again and what you expected.
+3. Leave **Add the last lines of the log** ticked for a problem: they show what the program and
+   the JD-Xi were doing. The version, the system and the MIDI ports are always added; your home
+   folder is written ``~``.
+4. Send it:
+
+   - **Open on GitHub** opens a new issue on the project's page, already filled in: check it and
+     press *Submit new issue*. You need a GitHub account.
+   - **Send by E-mail** opens your e-mail program with a message to software@emanuelemerlo.it,
+     without a GitHub account.
+   - **Copy** puts it on the clipboard, to paste where you prefer.
+
+Nothing is sent until you do it. For a problem with the instrument, also attach the whole log:
+**Open the Log Folder** shows it (``~/.jdxi_alchemist/logs``; **Tools › Log Viewer**,
+Ctrl+Shift+L, shows the current one), and you can drag it into the GitHub page or the e-mail.
 
 Installing and starting
 -----------------------
