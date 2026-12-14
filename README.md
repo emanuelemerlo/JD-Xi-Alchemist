@@ -128,17 +128,20 @@ the command to install it. The macOS part has not been
 tried on a Mac yet: reports welcome.
 
 ### Python 🐍
-Python 3.10 to 3.13, in a virtual environment. Each release also carries the wheel; or install
-from GitHub, and start it with `jdxi-editor`:
+Python 3.10 to 3.13, in a virtual environment. From [PyPI](https://pypi.org/project/jdxi-alchemist/)
+(from 1.2.0), and start it with `jdxi-alchemist`:
 
 ```bash
 python -m venv jdxi-env
 source jdxi-env/bin/activate          # Windows: jdxi-env\Scripts\activate
-python -m pip install "git+https://github.com/emanuelemerlo/JD-Xi-Alchemist.git"
-jdxi-editor
+python -m pip install jdxi-alchemist
+jdxi-alchemist
 ```
 
-The `JDXI-Editor` package on PyPI is the original project, not this one.
+`python -m pip install --upgrade jdxi-alchemist` updates it. The newest code from GitHub:
+`python -m pip install "git+https://github.com/emanuelemerlo/JD-Xi-Alchemist.git"`.
+The `JDXI-Editor` package on PyPI is the original project: install the two in different
+virtual environments (they share the `jdxi_editor` module and the `jdxi-editor` command).
 PyAudio needs the PortAudio library (macOS `brew install portaudio`, Debian/Ubuntu
 `sudo apt install portaudio19-dev`) before the `pip install`.
 

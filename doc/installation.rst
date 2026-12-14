@@ -159,18 +159,27 @@ For users who prefer pip-based installation or want to integrate JD-Xi Alchemist
    2. **Install JD-Xi Alchemist**
       .. code-block:: console
 
-         # Install this fork from GitHub (the JD-Xi Alchemist package on PyPI is
-         # the original project, not this fork)
+         # From PyPI (from version 1.2.0)
+         $ pip install jdxi-alchemist
+
+         # Update it later
+         $ pip install --upgrade jdxi-alchemist
+
+         # Or the newest code from GitHub
          $ pip install git+https://github.com/emanuelemerlo/JD-Xi-Alchemist.git
+
+      The ``JDXI-Editor`` package on PyPI is the original project, not this one:
+      install the two in different virtual environments (they share the
+      ``jdxi_editor`` module and the ``jdxi-editor`` command).
 
    3. **Run the Application**
       .. code-block:: console
 
          # Launch JD-Xi Alchemist
+         $ jdxi-alchemist
+
+         # The same, also
          $ python -m jdxi_editor.main
-         
-         # Or use the command-line interface
-         $ jdxi_manager
 
 **Dependencies**
    The following packages will be automatically installed:

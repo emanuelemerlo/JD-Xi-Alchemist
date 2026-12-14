@@ -1,5 +1,5 @@
 """
-Check an installed JDXI-Editor package (run from outside the repository).
+Check an installed JD-Xi Alchemist package (jdxi-alchemist) (run from outside the repository).
 
     python scripts/check_installed.py
 
