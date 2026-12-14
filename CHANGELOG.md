@@ -47,6 +47,9 @@ connection; and a problem, a suggestion or a question reaches the developer from
   for a problem and for a suggestion.
 
 ### Fixes
+- The Mod wheel rests at the bottom and turns back down to 0: it was drawn from the middle up,
+  so it could be turned up but not back down. The notch is now where the mouse puts it, on
+  both wheels.
 - The main window's display showed «Oct 0» cut off on its right: it now has its whole place.
 - The Window menu, and the Favorite and MIDI controller menus, are dark as the app's other menus
   (they were drawn by the system, grey on Windows).
