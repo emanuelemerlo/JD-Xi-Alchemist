@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import logging
 import os
-import platform
 from pathlib import Path
 from typing import Optional
 
@@ -127,6 +126,23 @@ def lcd_font(
     return font
 
 
+# The displays' letters: a clear monospaced face (the dot-matrix LCD font, at
+# their size, made each dot one pixel and the letters broke up). The JD-Xi's
+# dot matrix stays in the faint dot grid behind them (_paint_lcd_panel).
+DISPLAY_FONT_FAMILIES = ("Consolas", "Menlo", "DejaVu Sans Mono", "Liberation Mono",
+                         "Courier New", "monospace")
+
+
+def display_font(pixel_size: int) -> QFont:
+    """Bold monospaced letters for the displays, *pixel_size* tall."""
+    font = QFont()
+    font.setFamilies(list(DISPLAY_FONT_FAMILIES))
+    font.setStyleHint(QFont.StyleHint.Monospace)
+    font.setPixelSize(max(6, int(pixel_size)))
+    font.setBold(True)
+    return font
+
+
 class DigitalDisplayBase(QWidget):
     """Base class for JD-Xi style digital displays."""
 
@@ -165,6 +181,13 @@ class DigitalDisplayBase(QWidget):
         painter.setPen(QPen(QColor("#0A0505"), 2))
         painter.drawRect(0, 0, w, h)
 
+        # the dot matrix of the JD-Xi's display, faint behind the letters
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(QColor(255, 70, 30, 24))
+        for y in range(3, h - 2, 3):
+            for x in range(3, w - 2, 3):
+                painter.drawRect(x, y, 1, 1)
+
         # a thin frame only (no glow lines): plain black reads best
         painter.setPen(QPen(QColor("#2a2d33"), 1))
         painter.setBrush(Qt.BrushStyle.NoBrush)
@@ -174,17 +197,11 @@ class DigitalDisplayBase(QWidget):
         """Draws the LCD-style digital with a gradient glow effect."""
         self._paint_lcd_panel(painter)
 
-        if platform.system() == "Windows":
-            font_size = 15  # 13 read badly at 100 %
-        else:
-            font_size = 16
-        # smooth dots: the small dot-matrix letters broke up without it
         painter.setRenderHint(QPainter.RenderHint.TextAntialiasing, True)
         from jdxi_editor.ui.text_size import scale
 
-        display_font = lcd_font(font_size, bold=True, primary=self.digital_font_family)
-        display_font.setPointSizeF(font_size * scale())  # Preferences › Text size
-        painter.setFont(display_font)
+        # the same size on every system (pixels), times Preferences › Text size
+        painter.setFont(display_font(15 * scale()))
 
         line_h = int(round((22 if len(self.display_texts) > 2 else 28) * scale()))
         y_offset = 8
