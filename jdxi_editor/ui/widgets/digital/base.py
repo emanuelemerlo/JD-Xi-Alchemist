@@ -206,16 +206,8 @@ class DigitalDisplayBase(QWidget):
         line_h = int(round((22 if len(self.display_texts) > 2 else 28) * scale()))
         y_offset = 8
         for i, text in enumerate(self.display_texts):
-            # Primary line (tone) brighter; secondary lines slightly dimmer
-            color = (
-                AppEditorStyle.LCD_ORANGE
-                if i == 0 or (i == 1 and len(self.display_texts) <= 2)
-                else AppEditorStyle.LCD_ORANGE_DIM
-            )
-            # Prefer last non-empty line as hero when upper is a status line
-            if len(self.display_texts) >= 2 and i == len(self.display_texts) - 1:
-                color = AppEditorStyle.LCD_ORANGE
-            painter.setPen(QPen(QColor(color)))
+            # every line the same orange, as on the JD-Xi (a softer middle line looked paler)
+            painter.setPen(QPen(QColor(AppEditorStyle.LCD_ORANGE)))
             rect = QRect(10, y_offset, self.width() - 20, line_h)
             # cut with «…» where it would not fit (the system's face can be wider)
             shown = painter.fontMetrics().elidedText(

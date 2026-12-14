@@ -217,6 +217,9 @@ class ControllerLearn(QObject):
 
     def show_menu(self, target: Target, where: QPoint) -> None:
         menu = QMenu(target.widget)
+        from jdxi_editor.ui.windows.jdxi.window_buttons import MENU_STYLE
+
+        menu.setStyleSheet(MENU_STYLE)
         assign = menu.addAction(tr("Assign to MIDI Controller…"))
         ready = bool(getattr(self.controller, "is_open", False))
         assign.setEnabled(ready)

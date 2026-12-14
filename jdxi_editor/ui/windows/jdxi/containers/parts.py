@@ -4,7 +4,7 @@ from PySide6.QtWidgets import QButtonGroup, QLabel, QVBoxLayout, QWidget
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.core.synth.type import JDXiSynth
 from jdxi_editor.ui.windows.jdxi.helpers.button_row import create_button_row
-from jdxi_editor.ui.windows.jdxi.panel_look import apply_look
+from jdxi_editor.ui.windows.jdxi.panel_look import ROUND_BUTTON, apply_look
 from picoui.specs.widgets import ButtonSpec
 from jdxi_editor.i18n import tr
 
@@ -69,6 +69,7 @@ def create_parts_container(
         parts_layout.addLayout(row)
 
     parts_container.setStyleSheet(JDXi.UI.Style.TRANSPARENT)
+    _buttons_beside_names(parts_layout, [digital1_row, digital2_row, drums_row, analog_row, arp_row])
     # drawn as the JD-Xi's: light rims, red when selected
     apply_look("rim", digital1_button, digital2_button, drums_button, analog_button, arp_button)
 
@@ -79,3 +80,25 @@ def create_parts_container(
         "drums": drums_button,
         "arp": arp_button,
     }
+
+
+NAME_GAP = 12  # between the longest part name and the buttons
+
+
+def _buttons_beside_names(layout, rows) -> None:
+    """The buttons in one column just after the longest name (they were pushed to
+    the far right, away from the names): the free room goes to the right margin.
+    Measured, since the names' width depends on the system's font."""
+    from PySide6.QtWidgets import QPushButton
+
+    longest = 0
+    for row in rows:
+        for i in range(row.count()):
+            widget = row.itemAt(i).widget()
+            if widget is not None and not isinstance(widget, QPushButton):
+                widget.ensurePolished()
+                longest = max(longest, widget.sizeHint().width())
+    left, top, _, bottom = layout.getContentsMargins()
+    width = JDXi.UI.Dimensions.PARTS.WIDTH
+    right = max(0, width - left - longest - NAME_GAP - ROUND_BUTTON)
+    layout.setContentsMargins(left, top, right, bottom)

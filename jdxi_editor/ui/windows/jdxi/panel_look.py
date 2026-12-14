@@ -80,12 +80,21 @@ class PanelLook(QObject):
         return False
 
 
+# every round button of the panel the same size (Part Select, Octave, Arpeggio,
+# Program, Tone, Vocoder, Effects, Favorite): no small and large ones mixed;
+# 30 crowded the panel's lower edge
+ROUND_BUTTON = 26
+ROUND_KINDS = ("rim", "plain", "small")
+
+
 def apply_look(kind: str, *buttons: QAbstractButton) -> None:
     """Draw *buttons* as the JD-Xi's (see KINDS); one PanelLook per button,
-    kept alive by it."""
+    kept alive by it. Round ones take ROUND_BUTTON."""
     for button in buttons:
         if button is None:
             continue
+        if kind in ROUND_KINDS:
+            button.setFixedSize(ROUND_BUTTON, ROUND_BUTTON)
         look = PanelLook(kind, button)
         button.installEventFilter(look)
         button.setAttribute(Qt.WidgetAttribute.WA_Hover, True)

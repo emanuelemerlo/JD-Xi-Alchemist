@@ -20,6 +20,9 @@ def add_digital_display(central_widget, parent, digital_font_family=None):
         JDXi.UI.Dimensions.LED.HEIGHT,
     )
     digital_display_layout = QHBoxLayout()
+    # no margins: the display is as wide as its place (with the default margins
+    # its right side, «Oct 0», was cut off)
+    digital_display_layout.setContentsMargins(0, 0, 0, 0)
     digital_display_container.setLayout(digital_display_layout)
     digital_display = DigitalDisplay(
         parent=parent,

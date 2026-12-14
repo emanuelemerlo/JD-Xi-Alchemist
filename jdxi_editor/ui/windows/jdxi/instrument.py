@@ -113,6 +113,7 @@ from jdxi_editor.ui.windows.jdxi.recent_files import RecentFilesManager
 from jdxi_editor.ui.windows.jdxi.linked import DialogsInFront, PanelFollowsEditors, WindowLink
 from jdxi_editor.ui.windows.jdxi.ui import JDXiWindow
 from jdxi_editor.ui.windows.jdxi.utils import show_message_box_from_spec
+from jdxi_editor.ui.windows.jdxi.window_buttons import MENU_STYLE
 from jdxi_editor.ui.v2.analog import AnalogToneEditor
 from jdxi_editor.ui.v2.digital import Digital2ToneEditor, DigitalToneEditor
 from jdxi_editor.ui.v2.drums import DrumKitEditor
@@ -1136,7 +1137,9 @@ class JDXiInstrument(JDXiWindow):
             # closing (or reopening) the editors window: the panel follows what is shown
             self._panel_follows = PanelFollowsEditors(self)
             self.main_editor.installEventFilter(self._panel_follows)
-        menu = QMenu(tr("&Window"), self)
+        # a child of the menu bar, as the others, so it takes the app's colours
+        menu = QMenu(tr("&Window"), self.menuBar())
+        menu.setStyleSheet(MENU_STYLE)
         menu.addAction(self._menu_action(tr("Show the &editors"), self._show_main_editor, "Ctrl+Shift+W"))
         menu.addAction(
             self._menu_action(
@@ -3022,7 +3025,8 @@ class JDXiInstrument(JDXiWindow):
         self, pos, button: Union[FavoriteButton, SequencerSquare]
     ):
         """Show context menu for favorite button"""
-        menu = QMenu()
+        menu = QMenu(self)
+        menu.setStyleSheet(MENU_STYLE)
 
         # Add save action if we have address current preset
         if hasattr(self, "current_preset_number"):
