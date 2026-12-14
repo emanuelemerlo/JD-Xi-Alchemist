@@ -156,6 +156,10 @@ class ReportDialog(QDialog):
         self.setObjectName("reportDialog")
         self.setWindowTitle(tr("Report a Problem or Contact the Developer"))
         self.setMinimumSize(620, 560)
+        # black, as the rest of the app (the editors' and the MIDI connection's look)
+        from jdxi_editor.core.jdxi import JDXi
+
+        JDXi.UI.Theme.apply_editor_style(self)
         layout = QVBoxLayout(self)
         layout.setSpacing(8)
 
