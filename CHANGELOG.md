@@ -12,6 +12,9 @@ controls; the main window looks like the JD-Xi; the manual is in the app, also w
 connection; and a problem, a suggestion or a question reaches the developer from the Help menu.
 
 ### Changes
+- **On PyPI as `jdxi-alchemist`**: `pip install jdxi-alchemist`, then `jdxi-alchemist` starts it
+  (`jdxi-editor` still works). Each release puts the Python packages there too, after the GitHub
+  release; the PyPI page shows the README with its pictures.
 - **Play the JD-Xi with a MIDI controller** connected to the computer, any model, while the app
   keeps its connection with the instrument (JD-Xi › MIDI Configuration… › MIDI Controller):
   - a second MIDI input, beside the JD-Xi's: what the controller plays (notes, velocity, pitch

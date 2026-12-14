@@ -1,13 +1,15 @@
 [build-system]
 # Pillow: hatch_build.py scales the resource images down for the packages
-requires = ["hatchling", "Pillow"]
+requires = ["hatchling", "Pillow", "hatch-fancy-pypi-readme"]
 build-backend = "hatchling.build"
 
 [project]
-name = "JDXI-Editor"
-dynamic = ["version"]  # from jdxi_editor/project.py (__version__), the one the app shows
+# on PyPI as jdxi-alchemist (JDXI-Editor there is the original project)
+name = "jdxi-alchemist"
+# version from jdxi_editor/project.py (__version__), the one the app shows;
+# readme from README.md with its links made absolute (see fancy-pypi-readme below)
+dynamic = ["version", "readme"]
 description = "JD-Xi Alchemist: visual sound design, editing and librarian for the Roland JD-Xi synthesizer (based on JDXI-Editor by Mark Brooks)"
-readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [
@@ -73,10 +75,29 @@ Homepage = "https://github.com/emanuelemerlo/JD-Xi-Alchemist"
 "Original project" = "https://github.com/markxbrooks/JDXI-Editor"
 Repository = "https://github.com/emanuelemerlo/JD-Xi-Alchemist.git"
 Issues = "https://github.com/emanuelemerlo/JD-Xi-Alchemist/issues"
+Documentation = "https://emanuelemerlo.github.io/JD-Xi-Alchemist/"
+Changelog = "https://github.com/emanuelemerlo/JD-Xi-Alchemist/blob/main/CHANGELOG.md"
 
 [project.scripts]
 jdxi_manager = "jdxi_editor.main:main"
 jdxi-editor = "jdxi_editor.main:main"
+jdxi-alchemist = "jdxi_editor.main:main"
+
+# The PyPI page shows README.md: its pictures and links point into the repository
+# (resources/..., doc/...), which PyPI does not have, so they are made absolute
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(src|href)="(?!https?://|#|mailto:)([^"]+)"'
+replacement = '\1="https://raw.githubusercontent.com/emanuelemerlo/JD-Xi-Alchemist/main/\2"'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#|mailto:)([^)]+)\)'
+replacement = '](https://github.com/emanuelemerlo/JD-Xi-Alchemist/blob/main/\1)'
 
 [tool.hatch.version]
 path = "jdxi_editor/project.py"
