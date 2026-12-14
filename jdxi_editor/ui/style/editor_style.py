@@ -39,6 +39,10 @@ def _icon_file(name: str, color: str, size: int = 12) -> str:
 # shiny black panel where the controls are
 BODY_COLOR = "#2C2C2C"
 BODY_GRAIN = 7  # +/- grey levels of texture noise
+# The instrument (main window): the JD-Xi is all black, its chassis matte and
+# its control panel glossy; the editors keep BODY_COLOR
+INSTRUMENT_BODY_COLOR = "#1c1c1e"
+INSTRUMENT_BODY_GRAIN = 4
 BODY_PROPERTY = "jdxiBody"  # set on an editor's root widget (see mark_editor_body)
 FLAT_PROPERTY = "jdxiFlat"  # set on a tab stack nested in a glossy panel (see mark_flat)
 SHEEN_PROPERTY = "jdxiSheen"  # set on an editor's outermost panels (see mark_sheen_panels)
@@ -49,14 +53,16 @@ GLOSS_GRADIENT = (
 )
 
 
-def body_texture(width: int, height: int, seed: int = 7):
-    """QImage of the matte body: BODY_COLOR with fine random grain."""
+def body_texture(width: int, height: int, seed: int = 7, color: str | None = None,
+                 grain_levels: int | None = None):
+    """QImage of the matte body: *color* (BODY_COLOR) with fine random grain."""
     import numpy as np
     from PySide6.QtGui import QColor, QImage
 
     rng = np.random.default_rng(seed)  # the same grain every run
-    base = QColor(BODY_COLOR).red()
-    grain = rng.integers(-BODY_GRAIN, BODY_GRAIN + 1, size=(height, width))
+    base = QColor(color or BODY_COLOR).red()
+    levels = BODY_GRAIN if grain_levels is None else grain_levels
+    grain = rng.integers(-levels, levels + 1, size=(height, width))
     grey = np.clip(base + grain, 0, 255).astype(np.uint32)
     argb = np.ascontiguousarray((0xFF << 24) | (grey << 16) | (grey << 8) | grey)
     image = QImage(argb.data, width, height, width * 4, QImage.Format.Format_RGB32)
@@ -254,7 +260,7 @@ class AppEditorStyle:
     ACCENT_HOVER = "#F05A5A"
     BORDER_ACTIVE = ACCENT
     LCD_ORANGE = "#FF6A00"
-    LCD_ORANGE_DIM = "#CC5500"
+    LCD_ORANGE_DIM = "#F07A2A"  # secondary lines: a little softer, still easy to read
     # Solid black behind the LCD text: the red gradient made it hard to read
     LCD_BG_EDGE = "#000000"
     LCD_BG_MID = "#000000"

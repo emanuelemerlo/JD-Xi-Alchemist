@@ -20,6 +20,7 @@ from jdxi_editor.ui.style.factory import (
 )
 from jdxi_editor.ui.widgets.button.sequencer import SequencerSquare
 from jdxi_editor.i18n import tr
+from jdxi_editor.ui.windows.jdxi.panel_look import PRINT_RED, apply_look
 
 
 def create_sequencer_buttons_row(
@@ -62,6 +63,7 @@ def create_sequencer_buttons_row(
             lambda _, index=i, but=button: on_save_favorite(but, index)
         )
 
+        apply_look("pad", button)
         grid.addWidget(button, 0, i)
         sequencer_buttons.append(button)
 
@@ -130,6 +132,9 @@ def add_favorite_button_container(central_widget):
     # --- Add label with color based on text
     favourite_button_label = QLabel(text)
     favourite_button_label.setAlignment(Qt.AlignmentFlag.AlignHCenter)  # over the button, as the others
+    favourite_button_label.setStyleSheet(  # printed red, as Favorite on the panel
+        f"color: {PRINT_RED}; background: transparent; font-size: 11px;"
+    )
     # --- Add spacer to push button to right
     row.addStretch()
     # --- Add button
@@ -143,4 +148,5 @@ def add_favorite_button_container(central_widget):
     favourite_button_column.addWidget(favourite_button_label)
     favourite_button_column.addWidget(favorite_button)
     favourites_button_container.setLayout(row)
+    apply_look("rim", favorite_button)
     return favorite_button

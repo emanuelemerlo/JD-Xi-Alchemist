@@ -11,18 +11,22 @@ Usage Example:
 >>> digital.setOctave(1)
 """
 
-import platform
+
 
 from decologr import Decologr as log
 from PySide6.QtGui import QColor, QPainter, QPaintEvent, QPen
 from PySide6.QtWidgets import QSizePolicy, QWidget
 
-from jdxi_editor.ui.widgets.digital.base import DigitalDisplayBase, lcd_font
+from jdxi_editor.ui.widgets.digital.base import DigitalDisplayBase, display_font
 from jdxi_editor.ui.widgets.digital.state import JDXiDisplayState
 
 
 class DigitalDisplay(DigitalDisplayBase):
     """Digital LCD-style digital widget."""
+
+    # The text's colour; None: the editors' LCD orange. The instrument panel
+    # sets the JD-Xi display's red (see containers/digital_display.py)
+    text_color: str | None = None
 
     def __init__(
         self,
@@ -72,6 +76,7 @@ class DigitalDisplay(DigitalDisplayBase):
         if not painter.isActive():
             return  # Prevents drawing if painter failed to initialize
         painter.setRenderHint(QPainter.Antialiasing, False)
+        painter.setRenderHint(QPainter.TextAntialiasing, True)
         self.draw_display(painter)
 
     def draw_display(self, painter: QPainter):
@@ -83,12 +88,8 @@ class DigitalDisplay(DigitalDisplayBase):
 
         self._paint_lcd_panel(painter)
 
-        if platform.system() == "Windows":
-            font_size = 15
-        else:
-            font_size = 17
-        display_font = lcd_font(font_size, bold=True, primary=self.digital_font_family)
-        painter.setFont(display_font)
+        # clear monospaced letters over a faint dot matrix (see display_font)
+        painter.setFont(display_font(17))
 
         tone_name_text = f"{self.active_synth}:{self.tone_name}"  # the same left edge as the program
         tone_name_text = (
@@ -100,7 +101,7 @@ class DigitalDisplay(DigitalDisplayBase):
         )
         oct_text = f"Oct {self.current_octave:+}" if self.current_octave else "Oct 0"
 
-        orange = QColor(AppEditorStyle.LCD_ORANGE)
+        orange = QColor(self.text_color or AppEditorStyle.LCD_ORANGE)
 
         # No glow: sharp text on black reads better (it blurred on Windows)
         painter.setPen(QPen(orange))

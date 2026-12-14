@@ -12,7 +12,8 @@ def build_wheel_label_row():
 
     for text in ["Pitch", "Mod"]:
         label = QLabel(text)
-        label.setStyleSheet(JDXi.UI.Style.TRANSPARENT)
+        # printed light grey beside the wheels, as on the JD-Xi
+        label.setStyleSheet("color: #d8d8dc; background: transparent; font-weight: 600;")
         label_layout.addWidget(label)
         label_layout.addStretch()
 

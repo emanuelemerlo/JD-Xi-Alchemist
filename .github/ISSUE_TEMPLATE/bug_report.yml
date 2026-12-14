@@ -1,0 +1,30 @@
+name: Segnalazione di un problema / Bug report
+description: Qualcosa non funziona in JD-Xi Alchemist / Something does not work in JD-Xi Alchemist
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Dal programma: **Aiuto › Segnala un problema o contatta…** compila questa pagina per te, con versione, sistema e porte MIDI. / From the app: **Help › Report a Problem or Contact…** fills in this page for you, with version, system and MIDI ports."
+  - type: textarea
+    id: what
+    attributes:
+      label: Che cosa è successo? / What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Come farlo accadere di nuovo / How to make it happen again
+      placeholder: "1. …\n2. …"
+  - type: textarea
+    id: expected
+    attributes:
+      label: Che cosa ti aspettavi / What you expected
+  - type: textarea
+    id: system
+    attributes:
+      label: Versione e sistema / Version and system
+      description: "Dalla finestra Aiuto › Informazioni / From Help › About"
+  - type: markdown
+    attributes:
+      value: "Per un problema con lo strumento allega il log (Aiuto › Segnala un problema… › Apri la cartella dei log). / For a problem with the instrument, attach the log (Help › Report a Problem… › Open the Log Folder)."

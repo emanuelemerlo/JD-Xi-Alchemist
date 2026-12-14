@@ -1,0 +1,14 @@
+name: Suggerimento / Suggestion
+description: Un'idea per JD-Xi Alchemist / An idea for JD-Xi Alchemist
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Che cosa vorresti? / What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: A che cosa ti servirebbe? / What would it help you do?

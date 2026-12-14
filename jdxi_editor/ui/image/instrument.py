@@ -38,7 +38,20 @@ from PySide6.QtGui import (
 )
 
 from jdxi_editor.core.jdxi import JDXi
-from jdxi_editor.ui.style.editor_style import BODY_COLOR, body_texture  # noqa: F401  (BODY_COLOR re-exported)
+from jdxi_editor.ui.style.editor_style import (
+    INSTRUMENT_BODY_COLOR,
+    INSTRUMENT_BODY_GRAIN,
+    body_texture,
+)
+
+# The instrument's chassis: matte black (the panel on it is glossy black)
+BODY_COLOR = INSTRUMENT_BODY_COLOR
+
+
+def instrument_body_texture(width: int, height: int):
+    """The chassis: matte black with a fine grain."""
+    return body_texture(width, height, color=INSTRUMENT_BODY_COLOR,
+                        grain_levels=INSTRUMENT_BODY_GRAIN)
 
 
 # The JD-Xi's finish (shared with the editors, see editor_style): rough
@@ -48,8 +61,8 @@ PANEL_SPLIT_X = 498  # gap between the left (display, parts) and right halves
 PANEL_SPLIT_GAP = 4
 
 
-def draw_gloss_panel(painter: QPainter, rect: QRectF, sheen: bool) -> None:
-    """A shiny black plastic panel: deep gradient, soft edge, optional sheen."""
+def draw_gloss_panel(painter: QPainter, rect: QRectF, sheen: bool, strength: float = 1.0) -> None:
+    """A shiny black plastic panel, flush with the chassis: deep gradient, optional sheen."""
     gradient = QLinearGradient(rect.topLeft(), rect.bottomLeft())
     gradient.setColorAt(0, QColor(22, 22, 24))
     gradient.setColorAt(0.5, QColor(10, 10, 11))
@@ -71,20 +84,14 @@ def draw_gloss_panel(painter: QPainter, rect: QRectF, sheen: bool) -> None:
             ]
         )
         shine = QLinearGradient(rect.topLeft(), rect.bottomRight())
-        shine.setColorAt(0, QColor(255, 255, 255, 22))
-        shine.setColorAt(1, QColor(255, 255, 255, 6))
+        shine.setColorAt(0, QColor(255, 255, 255, int(22 * strength)))
+        shine.setColorAt(1, QColor(255, 255, 255, int(6 * strength)))
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(shine)
         painter.drawPolygon(reflection)
         painter.restore()
-    # Edge: dark rim with a faint highlight along the top
-    painter.setBrush(Qt.BrushStyle.NoBrush)
-    painter.setPen(QPen(QColor(0, 0, 0), 1))
-    painter.drawPath(path)
-    painter.setPen(QPen(QColor(255, 255, 255, 28), 1))
-    painter.drawLine(
-        QPointF(rect.left() + 3, rect.top() + 1), QPointF(rect.right() - 3, rect.top() + 1)
-    )
+    # No rim and no highlight: on the JD-Xi the glossy panel is flush with the
+    # matte chassis, only the finish changes (an edge drew it raised)
 
 
 def draw_instrument_pixmap() -> QPixmap:
@@ -101,7 +108,7 @@ def draw_instrument_pixmap() -> QPixmap:
     # The control panel only: the keyboard is a widget below it
     jdxi_height = JDXi.UI.Dimensions.INSTRUMENT.PANEL_HEIGHT
 
-    pixmap = QPixmap.fromImage(body_texture(jdxi_width, jdxi_height))
+    pixmap = QPixmap.fromImage(instrument_body_texture(jdxi_width, jdxi_height))
     painter = QPainter(pixmap)
     painter.setRenderHint(QPainter.Antialiasing)  # type: ignore[attr-defined]
 
@@ -110,8 +117,10 @@ def draw_instrument_pixmap() -> QPixmap:
     left_half = QRectF(PANEL_INSET, top, PANEL_SPLIT_X - PANEL_INSET, bottom - top)
     right_x = PANEL_SPLIT_X + PANEL_SPLIT_GAP
     right_half = QRectF(right_x, top, jdxi_width - PANEL_INSET - right_x, bottom - top)
-    draw_gloss_panel(painter, left_half, sheen=True)
-    draw_gloss_panel(painter, right_half, sheen=False)
+    # the reflection stays faint: the glossy panel reads darker than the matte chassis
+    draw_gloss_panel(painter, left_half, sheen=True, strength=0.6)
+    # glossy too, its reflection fainter (the light falls on the left half)
+    draw_gloss_panel(painter, right_half, sheen=True, strength=0.35)
 
     # the step lines are a StepGuide over the steps (ui.py): drawn from the buttons themselves
     painter.end()

@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.i18n import tr
+from jdxi_editor.ui.windows.jdxi.panel_look import apply_look
 
 
 def add_program_container(central_widget, create_program_buttons_row):
@@ -47,6 +48,7 @@ def create_program_buttons_row():
     program_layout.addWidget(program_spacer)
     program_layout.addWidget(program_up_button)
     program_layout.addStretch()
+    apply_look("small", program_down_button, program_up_button)
     return program_layout, program_down_button, program_up_button
 
 

@@ -1,3 +1,31 @@
+What's New in 1.2.0
+===================
+
+The main window looks like the JD-Xi; the manual is in the app, also without a connection; and a
+problem, a suggestion or a question reaches the developer from the Help menu.
+
+The panel as on the JD-Xi
+-------------------------
+
+The controls are the same and in the same places; how they look follows the instrument:
+
+* Round buttons with a light rim that glows red when lit (Part Select, Octave, Arpeggio,
+  Favorite); Vocoder and Effects plain black; Program and Tone − + small and black.
+* The 16 step pads with a silvery frame, red inside when lit.
+* Section names in red capitals over a red rule (FILTER, AMP/ENV, LFO, EFFECTS, OCTAVE,
+  ARPEGGIO); the sliders' caps black in a red ring.
+* The chassis matte black, the two panel halves glossy and flush with it, the red sides at both
+  ends.
+* The displays: clear letters over a faint grid of dots, red on the panel, orange in the editors.
+
+Help
+----
+
+* **Help › Documentation** (F1) opens this manual. The installed app carries a copy of it, which
+  opens without a connection.
+* **Help › Report a Problem or Contact…**: describe a problem, or write a suggestion or a
+  question, and send it on GitHub or by e-mail. See :ref:`reporting-a-problem`.
+
 What's New in 1.1.0
 ===================
 

@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.ui.windows.jdxi.helpers.button_row import create_button_row
 from picoui.specs.widgets import ButtonSpec
+from jdxi_editor.ui.windows.jdxi.panel_look import apply_look
 
 
 def add_effects_container(central_widget, open_vocal_fx, open_effects):
@@ -45,4 +46,5 @@ def add_effects_container(central_widget, open_vocal_fx, open_effects):
     # They open an editor: momentary, not left lit (they stayed pressed)
     for button in (vocal_effects_button, effects_button):
         button.setCheckable(False)
+    apply_look("plain", vocal_effects_button, effects_button)
     return vocal_effects_button, effects_button

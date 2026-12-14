@@ -5,6 +5,38 @@ JDXI-Editor) are documented in this file.
 
 # [Unreleased]
 
+# [1.2.0] - 2026-12-14
+
+The main window looks like the JD-Xi; the manual is in the app, also without a connection; and a
+problem, a suggestion or a question reaches the developer from the Help menu.
+
+### Changes
+- **The instrument panel drawn as the JD-Xi** (the controls are the same, in the same places):
+  - round buttons with a light rim that glows red when lit (Part Select, Octave, Arpeggio,
+    Favorite); Vocoder and Effects plain black; Program and Tone − + small and black;
+  - the 16 step pads with a silvery frame, glowing red inside when lit;
+  - section names in red capitals over a red rule: FILTER, AMP/ENV, one LFO over its four
+    sliders, EFFECTS, OCTAVE, ARPEGGIO; the sliders' caps black in a red ring, whole at the
+    bottom of their travel (they were cut in half);
+  - the chassis matte black (it was grey), the two panel halves glossy and flush with it; the
+    window keeps the chassis round the instrument at its own size too, so its edge and red sides
+    are whole (they were cut).
+- **Displays easier to read**: clear bold monospaced letters over a faint grid of dots that keeps
+  the look of the JD-Xi's display (the dot-matrix font broke up at their size); the panel's
+  display is red, the editors' keep their orange, with brighter secondary lines.
+- **Help › Documentation (F1) opens the manual inside the app**: the Windows, macOS and Linux
+  packages carry a copy of it, which opens without a connection; otherwise
+  https://emanuelemerlo.github.io/JD-Xi-Alchemist/ (it opened the README on GitHub).
+- **Help › Report a Problem or Contact…**: describe a problem, or write a suggestion or a
+  question; version, system, MIDI ports and, if wanted, the last lines of the log are added (your
+  home folder written «~»). It goes, filled in, to a new issue on GitHub (a GitHub account is
+  needed), into an e-mail to software@emanuelemerlo.it, or to the clipboard; you see everything
+  before it is sent. On GitHub the new-issue page has forms for a problem and for a suggestion.
+
+### Fixes
+- The weekly macOS test run is stopped (it runs on demand); a test of a tempo change while
+  playing no longer fails on a slow runner.
+
 # [1.1.0] - 2026-11-28
 
 JD-Xi Studio becomes **JD-Xi Alchemist**. Deeper editing of the SuperNATURAL synth tones (link,

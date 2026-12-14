@@ -105,6 +105,7 @@ from jdxi_editor.ui.preset.button import JDXiPresetButtonData
 from jdxi_editor.ui.preset.helper import JDXiPresetHelper
 from jdxi_editor.ui.preset.tone.lists import JDXiUIPreset
 from jdxi_editor.ui.style.factory import generate_sequencer_button_style
+from jdxi_editor.ui.windows.jdxi.panel_look import set_lit
 from jdxi_editor.ui.widgets.button import SequencerSquare
 from jdxi_editor.ui.widgets.button.favorite import FavoriteButton
 from jdxi_editor.ui.widgets.viewer.log import LogViewer
@@ -124,10 +125,11 @@ from jdxi_editor.ui.windows.midi.config_dialog import MIDIConfigDialog
 from jdxi_editor.ui.windows.midi.debugger import MIDIDebugger
 from jdxi_editor.ui.windows.midi.monitor import MIDIMessageMonitor
 from jdxi_editor.ui.windows.patch.manager import PatchManager
-from jdxi_editor.utils.file import documentation_file_path, os_file_open
+from jdxi_editor.utils.file import bundled_manual_path, documentation_file_path, os_file_open
 from jdxi_editor.i18n import tr
 
-DOCUMENTATION_URL = "https://github.com/emanuelemerlo/JD-Xi-Alchemist#readme"
+# The manual published from doc/ (docs.yml), opened when the app has no copy
+DOCUMENTATION_URL = "https://emanuelemerlo.github.io/JD-Xi-Alchemist/"
 from picomidi.constant import Midi
 from picoui.specs.widgets import MessageBoxSpec
 from jdxi_editor.ui.style.editor_style import repolish
@@ -978,6 +980,7 @@ class JDXiInstrument(JDXiWindow):
             # Turn off any active lights
             for btn in self.sequencer_buttons:
                 btn.setStyleSheet(generate_sequencer_button_style(False))
+                set_lit(btn, False)  # the pads are drawn by their PanelLook
                 btn.setChecked(True)
             return
 
@@ -990,6 +993,7 @@ class JDXiInstrument(JDXiWindow):
                 button.setStyleSheet(
                     generate_sequencer_button_style(i == self._lightshow_index)
                 )
+                set_lit(button, i == self._lightshow_index)
 
             self._lightshow_index += 1
             if self._lightshow_index >= len(self.sequencer_buttons):
@@ -1248,10 +1252,11 @@ class JDXiInstrument(JDXiWindow):
 
         :return: None
         """
-        html_file = documentation_file_path("index.html")
-        # A local Sphinx build (make -C doc html) if there is one; app bundles
-        # and fresh checkouts don't have it, so use the published docs
-        if os.path.exists(html_file):
+        # The manual inside the package (it opens without a connection), then a
+        # local Sphinx build (make -C doc html) in a checkout, then the site
+        for html_file in (bundled_manual_path(), documentation_file_path("index.html")):
+            if not os.path.exists(html_file):
+                continue
             try:
                 os_file_open(html_file)
                 return
@@ -1261,6 +1266,24 @@ class JDXiInstrument(JDXiWindow):
                     message=f" Error {ex} occurred opening documentation",
                 )
         webbrowser.open(DOCUMENTATION_URL)
+
+    def on_report_problem(self) -> None:
+        """Help › Report a Problem or Contact…: the report, to GitHub or by e-mail."""
+        from jdxi_editor.ui.dialogs.report import ReportDialog
+
+        def midi_state() -> str:
+            helper = getattr(self, "midi_helper", None)
+            if helper is None:
+                return tr("not connected")
+            ports = (getattr(helper, "current_in_port", None), getattr(helper, "current_out_port", None))
+            return "in: {0} · out: {1}".format(*(port or "—" for port in ports))
+
+        dialog = getattr(self, "report_dialog", None)
+        if dialog is None:
+            dialog = self.report_dialog = ReportDialog(self, midi_state=midi_state)
+        dialog.show()
+        dialog.raise_()
+        dialog.activateWindow()
 
     def on_preferences(self):
         """

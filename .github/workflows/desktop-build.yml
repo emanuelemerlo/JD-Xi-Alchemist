@@ -57,6 +57,15 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install . pyinstaller pillow
 
+      # The manual inside the package: Help › Documentation opens it without a
+      # connection (the spec takes build/manual; without it, the online manual)
+      - name: Manual
+        shell: bash
+        run: |
+          python -m pip install -r requirements-docs.txt
+          JDXI_DOCS_OFFLINE=1 python -m sphinx -q -b html -d "$RUNNER_TEMP/doctrees" doc build/manual
+          test -f build/manual/index.html
+
       - name: PyInstaller
         run: |
           # from outside the checkout: the spec imports the installed package
@@ -121,6 +130,15 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install . pyinstaller
+
+      # The manual inside the package: Help › Documentation opens it without a
+      # connection (the spec takes build/manual; without it, the online manual)
+      - name: Manual
+        shell: bash
+        run: |
+          python -m pip install -r requirements-docs.txt
+          JDXI_DOCS_OFFLINE=1 python -m sphinx -q -b html -d "$RUNNER_TEMP/doctrees" doc build/manual
+          test -f build/manual/index.html
 
       - name: PyInstaller
         run: |

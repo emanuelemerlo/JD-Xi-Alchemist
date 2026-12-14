@@ -22,6 +22,12 @@ def documentation_file_path(file_name: str) -> str:
     return resource_path(os.path.join("doc", "_build", "html", file_name))
 
 
+def bundled_manual_path() -> str:
+    """The manual inside the app's packages (manual/index.html, built by the
+    release workflows with JDXI_DOCS_OFFLINE=1): there only in a packaged app."""
+    return resource_path(os.path.join("manual", "index.html"))
+
+
 def os_file_open(file_name: str) -> None:
     """Open file using the OS default handler (non-blocking)."""
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Scrivi allo sviluppatore (senza account GitHub) / Write to the developer (no GitHub account)
+    url: https://github.com/emanuelemerlo/JD-Xi-Alchemist#-support
+    about: "Per e-mail: software@emanuelemerlo.it / By e-mail: software@emanuelemerlo.it"
+  - name: Manuale / Manual
+    url: https://emanuelemerlo.github.io/JD-Xi-Alchemist/
+    about: Il manuale di JD-Xi Alchemist / The JD-Xi Alchemist manual

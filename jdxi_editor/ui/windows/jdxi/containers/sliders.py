@@ -23,6 +23,7 @@ from jdxi_editor.ui.widgets.midi.slider.lfo import (
 )
 from jdxi_editor.ui.widgets.midi.slider.lfo.shape import LFOShapeSlider
 from jdxi_editor.i18n import tr
+from jdxi_editor.ui.windows.jdxi.panel_look import PANEL_SLIDER, SLIDER_NAME, SectionTitle
 
 
 def add_slider_container(central_widget, midi_helper):
@@ -73,7 +74,7 @@ def add_slider_container(central_widget, midi_helper):
                     break
         if own is not None:
             label.setText(own.text())
-            label.setStyleSheet(own.styleSheet())
+            label.setStyleSheet(SLIDER_NAME)  # printed red, as on the panel
             font = own.font()  # a little smaller: ten names side by side must not touch
             if font.pointSizeF() > 0:
                 font.setPointSizeF(font.pointSizeF() * 0.85)
@@ -87,32 +88,28 @@ def add_slider_container(central_widget, midi_helper):
                 child = inner.itemAt(i).widget()
                 if isinstance(child, QSlider):
                     inner.setAlignment(child, Qt.AlignmentFlag.AlignHCenter)
+                    child.setStyleSheet(PANEL_SLIDER)  # red-ringed cap (see PANEL_SLIDER)
             slider_widget.setMinimumWidth(0)
             slider_widget.setSizePolicy(QSizePolicy.Policy.Ignored, slider_widget.sizePolicy().verticalPolicy())
-            slider_widget.setFixedHeight(slider_height - label.sizeHint().height() - 2)
+            # short enough for its column under the section's title (taller, it was
+            # cut at the bottom and the cap at its lowest showed only in half)
+            slider_widget.setFixedHeight(slider_height - label.sizeHint().height() - 10)
             layout.addWidget(label)
         layout.addWidget(slider_widget)
 
         return container
 
-    def create_columns_with_label(label_text, container1, container2):
-        """create a column with a label"""
+    def create_columns_with_label(label_text, *columns):
+        """A section of the panel: its name over a red rule, then its sliders."""
         container = QWidget()
         layout = QVBoxLayout(container)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(2)
-
-        label = QLabel(label_text)
-        label.setAlignment(Qt.AlignmentFlag.AlignHCenter)
-        label.setMaximumHeight(20)
-
-        layout.addWidget(label)
+        layout.setSpacing(1)
+        layout.addWidget(SectionTitle(label_text))
         row_layout = QHBoxLayout()
         layout.addLayout(row_layout)
-
-        row_layout.addWidget(container1)
-        row_layout.addWidget(container2)
-
+        for column in columns:
+            row_layout.addWidget(column)
         return container
 
     # Create sliders with tooltips
@@ -202,14 +199,16 @@ def add_slider_container(central_widget, midi_helper):
             "Filter", filter_cutoff_container, filter_resonance_container
         )
     )
+    # as the JD-Xi's sections: AMP/ENV, and one LFO over its rate and three depths
     slider_row_layout.addWidget(
-        create_columns_with_label("Amp", amp_level_container, amp_env_container)
+        create_columns_with_label("Amp/Env", amp_level_container, amp_env_container)
     )
     slider_row_layout.addWidget(
-        create_columns_with_label("LFO", lfo_rate_container, lfo_pitch_container)
-    )
-    slider_row_layout.addWidget(
-        create_columns_with_label("LFO", lfo_filter_container, lfo_amp_container)
+        create_columns_with_label(
+            "LFO", lfo_rate_container, lfo_pitch_container,
+            lfo_filter_container, lfo_amp_container,
+        ),
+        2,  # four sliders: twice the room of a two-slider section
     )
     slider_row_layout.addWidget(
         create_columns_with_label("Effects", delay_container, reverb_container)

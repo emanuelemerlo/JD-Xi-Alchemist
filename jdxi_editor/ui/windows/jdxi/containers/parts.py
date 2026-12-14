@@ -4,6 +4,7 @@ from PySide6.QtWidgets import QButtonGroup, QLabel, QVBoxLayout, QWidget
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.core.synth.type import JDXiSynth
 from jdxi_editor.ui.windows.jdxi.helpers.button_row import create_button_row
+from jdxi_editor.ui.windows.jdxi.panel_look import apply_look
 from picoui.specs.widgets import ButtonSpec
 from jdxi_editor.i18n import tr
 
@@ -68,6 +69,8 @@ def create_parts_container(
         parts_layout.addLayout(row)
 
     parts_container.setStyleSheet(JDXi.UI.Style.TRANSPARENT)
+    # drawn as the JD-Xi's: light rims, red when selected
+    apply_look("rim", digital1_button, digital2_button, drums_button, analog_button, arp_button)
 
     return parts_container, {
         "digital1": digital1_button,
