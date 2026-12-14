@@ -3,6 +3,7 @@ Slider container
 """
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QFont, QFontInfo, QFontMetrics
 from PySide6.QtWidgets import QHBoxLayout, QSizePolicy, QSlider, QLabel, QVBoxLayout, QWidget
 
 from jdxi_editor.core.jdxi import JDXi
@@ -26,6 +27,26 @@ from jdxi_editor.i18n import tr
 from jdxi_editor.ui.windows.jdxi.panel_look import PANEL_SLIDER, SLIDER_NAME, SectionTitle
 
 
+SLIDER_COUNT = 10  # Filter 2, Amp/Env 2, LFO 4, Effects 2
+SECTION_GAP = 8  # between two sections, so their red rules stay apart
+
+
+SLIDER_NAMES = ("Cutoff", "Reson.", "Level", "Env", "Rate", "Pitch", "Filter", "Amp",
+                "Delay", "Reverb")
+
+
+def _fitting(font: QFont, names, width: int) -> QFont:
+    """*font*, smaller where one of *names* would be wider than its column (Reverb,
+    Cutoff with larger text or wider system fonts were cut at the sides)."""
+    fitted = QFont(font)
+    size = QFontInfo(fitted).pixelSize()
+    fitted.setPixelSize(size)
+    while size > 8 and max(QFontMetrics(fitted).horizontalAdvance(n) for n in names) > width:
+        size -= 1
+        fitted.setPixelSize(size)
+    return fitted
+
+
 def add_slider_container(central_widget, midi_helper):
     """ad slider container"""
     slider_container = QWidget(central_widget)
@@ -43,7 +64,11 @@ def add_slider_container(central_widget, midi_helper):
     slider_row_container = QWidget(slider_container)
     slider_row_layout = QHBoxLayout(slider_row_container)
     slider_row_layout.setContentsMargins(0, 0, 0, 0)
-    slider_row_layout.setSpacing(3)
+    # Every slider in a column of the same width, the sections a fixed gap apart:
+    # evenly spaced, whatever the names' widths (the columns took their width from
+    # the names and the sections' stretch, so the spacing came out uneven)
+    slider_row_layout.setSpacing(SECTION_GAP)
+    column_width = (JDXi.UI.Dimensions.SLIDER.CONTAINER.WIDTH - 3 * SECTION_GAP) // SLIDER_COUNT
 
     slider_height = JDXi.UI.Dimensions.SLIDER.HEIGHT
     slider_style = JDXi.UI.Style.ADSR_DISABLED
@@ -51,6 +76,7 @@ def add_slider_container(central_widget, midi_helper):
     def create_slider_with_label(label_text, slider_widget):
         """create a slider with a label"""
         container = QWidget()
+        container.setFixedWidth(column_width)
         layout = QVBoxLayout(container)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(2)
@@ -80,7 +106,8 @@ def add_slider_container(central_widget, midi_helper):
                 font.setPointSizeF(font.pointSizeF() * 0.85)
             else:
                 font.setPixelSize(max(9, int(font.pixelSize() * 0.85)))
-            label.setFont(font)
+            # one size for every name: the largest at which all of them fit
+            label.setFont(_fitting(font, SLIDER_NAMES, column_width - 2))
             own.hide()
             # the slider sits in the middle of the column (its wrapper is wider
             # than the column and kept the slider at its left edge)
@@ -107,6 +134,7 @@ def add_slider_container(central_widget, midi_helper):
         layout.setSpacing(1)
         layout.addWidget(SectionTitle(label_text))
         row_layout = QHBoxLayout()
+        row_layout.setSpacing(0)  # the columns side by side: their width is the spacing
         layout.addLayout(row_layout)
         for column in columns:
             row_layout.addWidget(column)
@@ -194,6 +222,7 @@ def add_slider_container(central_widget, midi_helper):
     delay_container = create_slider_with_label("Dely.", delay_slider)
     reverb_container = create_slider_with_label("Revb.", reverb_slider)
 
+    slider_row_layout.addStretch(1)  # what the columns leave, half each side
     slider_row_layout.addWidget(
         create_columns_with_label(
             "Filter", filter_cutoff_container, filter_resonance_container
@@ -208,11 +237,11 @@ def add_slider_container(central_widget, midi_helper):
             "LFO", lfo_rate_container, lfo_pitch_container,
             lfo_filter_container, lfo_amp_container,
         ),
-        2,  # four sliders: twice the room of a two-slider section
     )
     slider_row_layout.addWidget(
         create_columns_with_label("Effects", delay_container, reverb_container)
     )
+    slider_row_layout.addStretch(1)
 
     # Add to main layout
     slider_row_container.setStyleSheet(JDXi.UI.Style.ADSR_DISABLED)

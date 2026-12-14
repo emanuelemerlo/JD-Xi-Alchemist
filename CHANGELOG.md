@@ -47,6 +47,9 @@ connection; and a problem, a suggestion or a question reaches the developer from
   for a problem and for a suggestion.
 
 ### Fixes
+- The panel's sliders are evenly spaced: every slider in a column of the same width, the
+  sections the same distance apart; the names share one size that fits (Reverb, Cutoff were
+  cut at the sides with larger text).
 - The Mod wheel rests at the bottom and turns back down to 0: it was drawn from the middle up,
   so it could be turned up but not back down. The notch is now where the mouse puts it, on
   both wheels.
