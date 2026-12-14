@@ -32,7 +32,8 @@ ending in «…» opens a dialog.
 * **JD-Xi** — done on the instrument: **Save the program…** (the guided WRITE into a user slot),
   **Send all…** (every value of the open editors into its current program; asks first, writes
   nothing in its memory), **Read the user programs (E–H)…** (loads the 256 user slots one by one
-  and keeps their names in the library), **MIDI Configuration…**, **Self-test…**.
+  and keeps their names in the library), **MIDI Configuration…** (the JD-Xi's ports and a MIDI
+  controller: :doc:`midi-controller`), **Self-test…**.
 * **Tools** — MIDI Monitor, SysEx Debugger, Log Viewer.
 * **Window** — show the editors (Ctrl+Shift+W) or the keyboard (Ctrl+Shift+K), keyboard always on
   top.

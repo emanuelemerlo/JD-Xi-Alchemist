@@ -18,6 +18,7 @@ JD-Xi Alchemist
    additional-editors
    recipes
    playing-midi-files
+   midi-controller
    troubleshooting
    legal
 

@@ -60,9 +60,13 @@ def kind_names() -> dict[str, str]:
 
 
 def _private(text: str) -> str:
-    """The user's home folder (with their name) written "~"."""
-    home = str(Path.home())
-    return text.replace(home, "~") if home and home != "/" else text
+    """The user's home folder (with their name) written "~", however it is written:
+    on Windows both C:\\Users\\name and C:/Users/name appear in the logs."""
+    home = Path.home()
+    for form in sorted({str(home), home.as_posix()}, key=len, reverse=True):
+        if form and form not in ("/", "\\"):
+            text = text.replace(form, "~")
+    return text
 
 
 def system_report(midi_state: str = "") -> str:
@@ -156,6 +160,10 @@ class ReportDialog(QDialog):
         self.setObjectName("reportDialog")
         self.setWindowTitle(tr("Report a Problem or Contact the Developer"))
         self.setMinimumSize(620, 560)
+        # black, as the rest of the app (the editors' and the MIDI connection's look)
+        from jdxi_editor.core.jdxi import JDXi
+
+        JDXi.UI.Theme.apply_editor_style(self)
         layout = QVBoxLayout(self)
         layout.setSpacing(8)
 

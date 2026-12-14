@@ -7,10 +7,22 @@ JDXI-Editor) are documented in this file.
 
 # [1.2.0] - 2026-12-14
 
-The main window looks like the JD-Xi; the manual is in the app, also without a connection; and a
-problem, a suggestion or a question reaches the developer from the Help menu.
+Play the JD-Xi with any MIDI controller connected to the computer, with MIDI Learn on the app's
+controls; the main window looks like the JD-Xi; the manual is in the app, also without a
+connection; and a problem, a suggestion or a question reaches the developer from the Help menu.
 
 ### Changes
+- **Play the JD-Xi with a MIDI controller** connected to the computer, any model, while the app
+  keeps its connection with the instrument (JD-Xi › MIDI Configuration… › MIDI Controller):
+  - a second MIDI input, beside the JD-Xi's: what the controller plays (notes, velocity, pitch
+    bend, modulation, aftertouch, sustain, program change) goes at once to the part selected in
+    the app, or to a part chosen, whatever channel it sends on; the window's keys and wheels show
+    it; a note held while the part changes ends where it started; a controller plugged in later
+    is picked up;
+  - **MIDI Learn**: right-click a control (an editor's knob or switch, a panel slider, Part
+    Select, Octave, Arpeggio, Program and Tone − +, the MIDI Player's Play, Stop and Pause) ›
+    Assign to MIDI Controller…, then move a knob or press a button; assignments are kept, listed
+    in MIDI Configuration and removed from there or from the control's menu.
 - **The instrument panel drawn as the JD-Xi** (the controls are the same, in the same places):
   - round buttons with a light rim that glows red when lit (Part Select, Octave, Arpeggio,
     Favorite); Vocoder and Effects plain black; Program and Tone − + small and black;
@@ -31,9 +43,12 @@ problem, a suggestion or a question reaches the developer from the Help menu.
   question; version, system, MIDI ports and, if wanted, the last lines of the log are added (your
   home folder written «~»). It goes, filled in, to a new issue on GitHub (a GitHub account is
   needed), into an e-mail to software@emanuelemerlo.it, or to the clipboard; you see everything
-  before it is sent. On GitHub the new-issue page has forms for a problem and for a suggestion.
+  before it is sent, in a dialog with the app's black look. On GitHub the new-issue page has forms
+  for a problem and for a suggestion.
 
 ### Fixes
+- The manual's Analog Synth page promised controller profiles and MIDI Learn that did not exist:
+  it now points to *Playing with a MIDI Controller*.
 - The weekly macOS test run is stopped (it runs on demand); a test of a tempo change while
   playing no longer fails on a slow runner.
 

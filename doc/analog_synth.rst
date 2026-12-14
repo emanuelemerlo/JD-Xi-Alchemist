@@ -179,19 +179,9 @@ Advanced Features
       - **Delete**: Remove unwanted presets
 
 **MIDI Integration**
-   Full support for external MIDI controllers and keyboards:
-
-   **Controller Support**
-      - **MIDI Learn**: Assign any parameter to any controller
-      - **Controller Mapping**: Save and recall controller mappings
-      - **Multiple Controllers**: Support for multiple MIDI controllers
-      - **Controller Profiles**: Different profiles for different setups
-
-   **Keyboard Integration**
-      - **Note Input**: Play notes using MIDI keyboard
-      - **Velocity Sensitivity**: Respond to playing dynamics
-      - **Aftertouch**: Support for pressure sensitivity
-      - **Pitch Bend**: Pitch bend wheel support
+   A keyboard or controller connected to the computer plays the Analog Synth (notes, velocity,
+   pitch bend, modulation, aftertouch), and its knobs can be assigned to the editor's controls
+   with MIDI Learn: see :doc:`midi-controller`.
 
 Performance Features
 ====================

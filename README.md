@@ -25,6 +25,9 @@ computer screen instead of the JD-Xi's menus.
 
 - **Keyboard window** laid out as the instrument: part select, program and tone, octave, arpeggio,
   the panel's sliders and the 37 keys; keep it in front of the other windows with the pin.
+- **Play with any MIDI controller** connected to the computer, while the app keeps talking to the
+  JD-Xi: notes, bend, modulation, sustain and aftertouch go to the part selected; **MIDI Learn**
+  ties its knobs, faders and buttons to any control of the app.
 - **Digital Synth 1 and 2**: every SuperNATURAL parameter, the three partials with drawn waveforms,
   filter curves, envelopes and LFOs; link the partials, copy, paste and swap them (also between
   Digital 1 and 2), randomize, and browse the 160 PCM waves by family, trying each by ear.

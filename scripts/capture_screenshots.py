@@ -257,7 +257,8 @@ def capture(out_dir: Path) -> list[Path]:
 
     from jdxi_editor.ui.windows.midi.config_dialog import MIDIConfigDialog
 
-    dialog = MIDIConfigDialog(window.midi_helper, parent=window)
+    dialog = MIDIConfigDialog(window.midi_helper, parent=window,
+                              controller=getattr(window, "controller", None))
     dialog.show()
     _settle(app)
     hint = dialog.sizeHint()

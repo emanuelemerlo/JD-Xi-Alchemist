@@ -280,6 +280,11 @@ class JDXiInstrument(JDXiWindow):
         self._splash_step(90, tr("Following the JD-Xi…"))
         self.follower = InstrumentFollower(self)
         self.follower.start()
+        # a MIDI controller connected to the computer plays the JD-Xi (its own
+        # input, beside the JD-Xi's), and MIDI Learn on the app's controls
+        from jdxi_editor.ui.windows.jdxi.controller_hookup import ControllerHookup
+
+        self.controller = ControllerHookup(self, self.settings)
         self.on_closed = None  # set by main(): quits the application
         self._link_arpeggio_button()
         self._setup_connection()
@@ -500,6 +505,8 @@ class JDXiInstrument(JDXiWindow):
         follower = getattr(self, "follower", None)
         steps = (
             ("stop following the JD-Xi", lambda: follower and follower.stop()),
+            ("release the MIDI controller",
+             lambda: getattr(self, "controller", None) and self.controller.close()),
             ("wait for USB recording", self._wait_for_usb_recording_threads),
             ("save the window layout", self._save_window_layout),
             ("close the MIDI ports", self.midi_helper.close_ports),
@@ -729,6 +736,9 @@ class JDXiInstrument(JDXiWindow):
         follower = getattr(self, "follower", None)
         if follower is not None:
             follower.poll_now()  # the part's tone, octave and slider values
+        controller = getattr(self, "controller", None)
+        if controller is not None:
+            controller.update_target()  # the MIDI controller plays the part selected
         self._update_synth_button_styles()  # the lit button stays the editor shown
         previous = getattr(self, "preset_helper", None)
         self.preset_helper = self.get_preset_helper_for_current_synth()
@@ -1723,7 +1733,8 @@ class JDXiInstrument(JDXiWindow):
                 self._midi_config_dialog.raise_()
                 self._midi_config_dialog.activateWindow()
                 return
-            dialog = MIDIConfigDialog(self.midi_helper, parent=self)
+            dialog = MIDIConfigDialog(self.midi_helper, parent=self,
+                                      controller=getattr(self, "controller", None))
             dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
             # MIDIConfigDialog.accept() reopens the ports after finished is
             # emitted, so read the port state once that has returned

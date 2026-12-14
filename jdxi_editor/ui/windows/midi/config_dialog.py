@@ -34,6 +34,8 @@ from PySide6.QtWidgets import (
     QGroupBox,
     QHBoxLayout,
     QLabel,
+    QListWidget,
+    QListWidgetItem,
     QPushButton,
     QVBoxLayout,
 )
@@ -146,8 +148,10 @@ def parse_identity_reply(data) -> Optional[dict]:
 class MIDIConfigDialog(QDialog):
     """Ports of the JD-Xi and the connection test."""
 
-    def __init__(self, midi_helper=MidiIOHelper, parent=None):
+    def __init__(self, midi_helper=MidiIOHelper, parent=None, controller=None):
         super().__init__(parent)
+        # the MIDI controller (ControllerHookup), or None: no controller section
+        self.controller = controller
         self.setWindowTitle(tr("MIDI connection"))
         self.setMinimumWidth(JDXiUIDimensions.Config.WIDTH)
         JDXi.UI.Theme.apply_editor_style(self)
@@ -231,6 +235,9 @@ class MIDIConfigDialog(QDialog):
         jdxi_layout.addWidget(self.help_label)
         layout.addWidget(jdxi_box)
 
+        if self.controller is not None:
+            layout.addWidget(self._build_controller_box())
+
         # --- OK / Cancel (Qt translates the standard buttons)
         self.button_box = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
@@ -275,6 +282,112 @@ class MIDIConfigDialog(QDialog):
             return
         self._fill_ports(*result)
 
+    # ------------------------------------------------------- the controller
+    def _build_controller_box(self) -> QGroupBox:
+        """A MIDI controller connected to the computer: it plays the JD-Xi, whose
+        ports stay as they are; its knobs and buttons can drive the app's controls."""
+        from jdxi_editor.ui.windows.jdxi.controller_hookup import part_names
+
+        box = QGroupBox(tr("MIDI Controller"))
+        box_layout = QVBoxLayout(box)
+        intro = QLabel(tr(
+            "A keyboard or controller connected to the computer plays the JD-Xi, which stays "
+            "connected as above. To have one of its knobs, faders or buttons move a control of "
+            "the app, right-click the control › Assign to MIDI Controller…"))
+        intro.setWordWrap(True)
+        box_layout.addWidget(intro)
+        form = QFormLayout()
+        self.controller_combo = QComboBox()
+        self.controller_combo.setMinimumContentsLength(28)
+        self.controller_combo.addItem(tr("None"), "")
+        current = self.controller.port
+        if current:
+            self.controller_combo.addItem(current, current)
+            self.controller_combo.setCurrentIndex(1)
+        form.addRow(tr("Controller (MIDI input):"), self.controller_combo)
+        self.controller_part = QComboBox()
+        for key, name in part_names().items():
+            self.controller_part.addItem(name, key)
+        index = self.controller_part.findData(self.controller.part)
+        self.controller_part.setCurrentIndex(max(index, 0))
+        form.addRow(tr("It plays:"), self.controller_part)
+        box_layout.addLayout(form)
+        self.controller_status = QLabel()
+        self.controller_status.setWordWrap(True)
+        box_layout.addWidget(self.controller_status)
+        self._show_controller_status()
+
+        box_layout.addWidget(QLabel(tr("Assigned controls:")))
+        self.assignment_list = QListWidget()
+        self.assignment_list.setMaximumHeight(110)
+        box_layout.addWidget(self.assignment_list)
+        row = QHBoxLayout()
+        self.remove_assignment = QPushButton(tr("Remove"))
+        self.remove_assignment.clicked.connect(self._remove_assignment)
+        self.remove_all_assignments = QPushButton(tr("Remove All"))
+        self.remove_all_assignments.clicked.connect(self._remove_all_assignments)
+        row.addWidget(self.remove_assignment)
+        row.addWidget(self.remove_all_assignments)
+        row.addStretch()
+        box_layout.addLayout(row)
+        self._fill_assignments()
+        return box
+
+    def _show_controller_status(self) -> None:
+        if self.controller.input.is_open:
+            text = tr("Connected: {port}").format(port=self.controller.input.open_name)
+        elif self.controller.port:
+            text = tr("{port} is not connected: it is used as soon as it appears.").format(
+                port=self.controller.port)
+        else:
+            text = tr("No controller: only the JD-Xi plays.")
+        self.controller_status.setText(text)
+
+    def _fill_controller_ports(self, inputs: list[str]) -> None:
+        if self.controller is None:
+            return
+        chosen = self.controller_combo.currentData() or ""
+        jdxi_in = self.get_input_port()
+        self.controller_combo.blockSignals(True)
+        self.controller_combo.clear()
+        self.controller_combo.addItem(tr("None"), "")
+        # not the JD-Xi's own input: that one is used above
+        ports = [p for p in inputs if p != jdxi_in and not find_jdxi_port([p])]
+        if chosen and chosen not in ports:
+            ports.append(chosen)  # kept, though not connected now
+        for port in ports:
+            self.controller_combo.addItem(port, port)
+        self.controller_combo.setCurrentIndex(max(self.controller_combo.findData(chosen), 0))
+        self.controller_combo.blockSignals(False)
+
+    def _fill_assignments(self) -> None:
+        self.assignment_list.clear()
+        for assignment in self.controller.assignments.all():
+            item = QListWidgetItem(f"{assignment.source_text()}  →  {assignment.label or assignment.target}")
+            item.setData(Qt.ItemDataRole.UserRole, assignment.target)
+            self.assignment_list.addItem(item)
+        has = self.assignment_list.count() > 0
+        self.remove_assignment.setEnabled(has)
+        self.remove_all_assignments.setEnabled(has)
+
+    def _remove_assignment(self) -> None:
+        item = self.assignment_list.currentItem()
+        if item is not None:
+            self.controller.assignments.remove(item.data(Qt.ItemDataRole.UserRole))
+            self._fill_assignments()
+
+    def _remove_all_assignments(self) -> None:
+        self.controller.assignments.clear()
+        self._fill_assignments()
+
+    def _apply_controller(self) -> None:
+        if self.controller is None:
+            return
+        port = self.controller_combo.currentData() or ""
+        part = self.controller_part.currentData() or ""
+        if (port, part) != (self.controller.port, self.controller.part):
+            self.controller.configure(port, part)
+
     def _fill_ports(self, inputs: list[str], outputs: list[str]) -> None:
         chosen_in = self.input_combo.currentText() or self.current_in
         chosen_out = self.output_combo.currentText() or self.current_out
@@ -294,6 +407,7 @@ class MIDIConfigDialog(QDialog):
                 index = combo.findData(jdxi)
             combo.setCurrentIndex(max(index, 0) if combo.count() else -1)
             combo.blockSignals(False)
+        self._fill_controller_ports(self.input_ports)
         found = bool(find_jdxi_port(self.input_ports) and find_jdxi_port(self.output_ports))
         self.find_button.setEnabled(found)
         self.help_label.setVisible(not found)
@@ -403,6 +517,7 @@ class MIDIConfigDialog(QDialog):
     def accept(self) -> None:
         self._stop_listening()
         changed = self._ports_changed()
+        self._apply_controller()
         super().accept()
         if changed:
             self._apply_ports()  # after the dialog has closed
