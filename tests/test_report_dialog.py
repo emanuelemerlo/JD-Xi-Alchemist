@@ -83,3 +83,12 @@ def test_dialog_buttons_wait_for_a_description_and_fields_follow_the_kind():
     text = dialog.report()
     assert "MIDI: in: JD-Xi · out: JD-Xi" in text
     dialog.close()
+
+
+def test_a_windows_home_folder_is_hidden_in_both_spellings(monkeypatch):
+    from pathlib import PureWindowsPath
+
+    home = PureWindowsPath(r"C:\Users\Mario")
+    monkeypatch.setattr(report.Path, "home", classmethod(lambda cls: home))
+    text = report._private(r"C:\Users\Mario\.jdxi_alchemist\logs\a.log; C:/Users/Mario/song.mid")
+    assert text == r"~\.jdxi_alchemist\logs\a.log; ~/song.mid"

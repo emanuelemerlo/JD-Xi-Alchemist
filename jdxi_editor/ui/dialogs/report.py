@@ -60,9 +60,13 @@ def kind_names() -> dict[str, str]:
 
 
 def _private(text: str) -> str:
-    """The user's home folder (with their name) written "~"."""
-    home = str(Path.home())
-    return text.replace(home, "~") if home and home != "/" else text
+    """The user's home folder (with their name) written "~", however it is written:
+    on Windows both C:\\Users\\name and C:/Users/name appear in the logs."""
+    home = Path.home()
+    for form in sorted({str(home), home.as_posix()}, key=len, reverse=True):
+        if form and form not in ("/", "\\"):
+            text = text.replace(form, "~")
+    return text
 
 
 def system_report(midi_state: str = "") -> str:
