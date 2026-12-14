@@ -22,6 +22,9 @@ def _add_label(grid: QGridLayout, text: str, row: int, col: int):
     grid.addWidget(label, row, col)
 
 
+PANEL_BUTTON_BOTTOM = 14  # free space between the buttons and the panel's lower edge
+
+
 def add_octave_and_arp_buttons(container: QWidget, send_octave: Callable):
     """Add octave and arpeggiator controls on a single aligned grid."""
 
@@ -38,7 +41,8 @@ def add_octave_and_arp_buttons(container: QWidget, send_octave: Callable):
     grid = QGridLayout(root)
     grid.setHorizontalSpacing(6)
     # the headers away from the display and close to their labels: one group each
-    grid.setContentsMargins(0, 25, 0, 0)
+    # and a margin under the buttons: they stood on the panel's edge
+    grid.setContentsMargins(0, 22, 0, PANEL_BUTTON_BOTTOM)
     grid.setVerticalSpacing(1)
     grid.setRowStretch(3, 1)  # rows at their own height, the space above the headers
 

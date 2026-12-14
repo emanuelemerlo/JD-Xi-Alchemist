@@ -47,6 +47,12 @@ connection; and a problem, a suggestion or a question reaches the developer from
   for a problem and for a suggestion.
 
 ### Fixes
+- The main window's display showed «Oct 0» cut off on its right: it now has its whole place.
+- The Window menu, and the Favorite and MIDI controller menus, are dark as the app's other menus
+  (they were drawn by the system, grey on Windows).
+- The editors' displays: every line the same orange (the middle one looked paler).
+- The panel's round buttons are all the same size, a little smaller; Octave and Arpeggio have
+  room under them, and the Part Select buttons stand next to the part names.
 - The main window's display: the tone name no longer runs into «Oct» where the system gives a
   wider face (Consolas on Windows); the letters are a little smaller and a name too long ends
   with «…»; the editors' displays do the same.

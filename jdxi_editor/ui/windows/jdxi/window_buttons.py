@@ -15,15 +15,20 @@ from PySide6.QtWidgets import QHBoxLayout, QMenuBar, QToolButton, QWidget
 
 from jdxi_editor.i18n import tr
 
-MENU_BAR_STYLE = (
-    "QMenuBar { background: #111111; color: #e6e6e6; border-bottom: 1px solid #2a2a2a; }"
-    "QMenuBar::item { background: transparent; }"
-    "QMenuBar::item:selected { background: #333333; }"
+# a menu in the app's colours: also for menus that are not children of the menu bar
+# (a QMenu with another parent, or none, is drawn by the system: grey on Windows)
+MENU_STYLE = (
     "QMenu { background: #111111; color: #e6e6e6; border: 1px solid #333333; }"
     "QMenu::item:selected { background: #333333; }"
     # what cannot be done now looks so (dim, no highlight); its tooltip says why
     "QMenu::item:disabled { color: #5c5f66; }"
     "QMenu::item:disabled:selected { background: transparent; }"
+)
+MENU_BAR_STYLE = (
+    "QMenuBar { background: #111111; color: #e6e6e6; border-bottom: 1px solid #2a2a2a; }"
+    "QMenuBar::item { background: transparent; }"
+    "QMenuBar::item:selected { background: #333333; }"
+    + MENU_STYLE
 )
 
 
