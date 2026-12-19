@@ -30,9 +30,9 @@ from jdxi_editor.project import __organization_name__, __program__, __version__
 REPOSITORY = "emanuelemerlo/JD-Xi-Alchemist"  # this fork has its own releases
 RELEASES_API_URL = f"https://api.github.com/repos/{REPOSITORY}/releases?per_page=10"
 RELEASES_PAGE_URL = f"https://github.com/{REPOSITORY}/releases"
-PIP_UPGRADE_COMMAND = (
-    f"pip install -U git+https://github.com/{REPOSITORY}.git"
-)  # the fork is not on PyPI
+# on PyPI as jdxi-alchemist since 1.2.0 (JDXI-Editor there is the original)
+PYPI_PACKAGE = "jdxi-alchemist"
+PIP_UPGRADE_COMMAND = f"pip install -U {PYPI_PACKAGE}"
 
 AUTO_CHECK_KEY = "update/auto_check"
 LAST_CHECK_KEY = "update/last_check"
