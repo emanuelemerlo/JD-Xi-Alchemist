@@ -5,6 +5,10 @@ JDXI-Editor) are documented in this file.
 
 # [Unreleased]
 
+### Fixes
+- The update notice tells a copy installed with pip to run `pip install -U jdxi-alchemist`
+  (it still gave the install from GitHub, from before the package was on PyPI).
+
 # [1.2.0] - 2026-12-14
 
 Play the JD-Xi with any MIDI controller connected to the computer, with MIDI Learn on the app's

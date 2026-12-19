@@ -248,3 +248,8 @@ def test_pre_releases_are_offered_only_to_pre_release_copies():
 def test_the_fork_checks_its_own_releases():
     assert upd.REPOSITORY == "emanuelemerlo/JD-Xi-Alchemist"
     assert "emanuelemerlo/JD-Xi-Alchemist" in upd.RELEASES_API_URL
+
+
+def test_pip_copies_are_told_to_upgrade_from_pypi():
+    # on PyPI as jdxi-alchemist since 1.2.0; JDXI-Editor there is the original project
+    assert upd.PIP_UPGRADE_COMMAND == "pip install -U jdxi-alchemist"
