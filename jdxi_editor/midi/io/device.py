@@ -102,6 +102,9 @@ class JDXiDevice:
         self.memory = memory or SynthMemory()
         from jdxi_editor.midi.io.synth_state import SynthState
 
+        from jdxi_editor.midi.io.loaded_program import LoadedProgram
+
+        self.loaded = LoadedProgram()  # the slot loaded, for the program catalogue
         self.state = SynthState()  # what the JD-Xi confirmed, apart from what was sent
         # Shared by default: the scope is per thread, and the input handler
         # and output handler must agree on it
@@ -138,6 +141,8 @@ class JDXiDevice:
         cleared.
         """
         data = [int(b) for b in message]
+        if data and 0x80 <= data[0] < SYSEX_START:
+            self.loaded.received(data, self._sequence)
         if _is_program_change(data):
             self._program_changed(data[0] & 0x0F)
             return
@@ -150,6 +155,7 @@ class JDXiDevice:
     def _program_changed(self, channel: int) -> None:
         """Forget what a program change on *channel* replaced (review: a tone
         change on one part used to forget the whole program)."""
+        self.requests.ask_again()  # the reply on its way is the previous program's
         if channel not in PROGRAM_CHANGE_AREAS:
             return  # a channel the JD-Xi does not play
         ranges = PROGRAM_CHANGE_AREAS[channel]
@@ -166,6 +172,8 @@ class JDXiDevice:
     def send_failed(self, message: Sequence[int]) -> None:
         """*message* was recorded by sent() but did not go out: what it would
         have written is not known any more (not «held»), nothing is pending."""
+        if message and int(message[0]) & 0xF0 in (0xB0, PROGRAM_CHANGE_STATUS):
+            self.loaded.forget(self._sequence)
         body = _roland_body([int(b) for b in message])
         if body is None or body[6] != DT1_COMMAND:
             return
@@ -183,6 +191,7 @@ class JDXiDevice:
     def sent(self, message: Sequence[int]) -> None:
         """A message the editor sent: what the synth now holds."""
         data = [int(b) for b in message]
+        self.loaded.sent(data, self._sequence)
         if _is_program_change(data):
             self._program_changed(data[0] & 0x0F)
             return
@@ -202,6 +211,23 @@ class JDXiDevice:
                 self._written[start + offset] = (int(value), order, now)
             if len(self._written) > 4096:  # only recent writes matter
                 self._written = {k: v for k, v in self._written.items() if now - v[2] < 10.0}
+
+    def sent_directly(self, message: Sequence[int]) -> None:
+        """A message sent straight to the port (playback, a controller): only
+        what tells which program is loaded is noted."""
+        if message and (message[0] == SYSEX_START or message[0] & 0xF0 in (0xB0, PROGRAM_CHANGE_STATUS)):
+            self.loaded.sent(message, self._sequence)
+
+    def is_old_reply(self, message: Sequence[int]) -> bool:
+        """A reply to a request made before the loaded program was selected (it
+        holds the previous one). To ask before fresh(), which settles the request."""
+        body = _roland_body(message)
+        if body is None or body[6] != DT1_COMMAND:
+            return False
+        request = self._requested.get(address_to_linear(body[7:11]))
+        if request is None or self.clock() - request[1] > REPLY_WINDOW_S:
+            return False
+        return self.loaded.is_old(request[0])
 
     def fresh(self, message: Sequence[int]) -> Optional[list]:
         """
@@ -230,6 +256,15 @@ class JDXiDevice:
             return None
         checksum = (128 - sum(body[7:11] + values) % 128) % 128
         return body[:11] + values + [checksum]
+
+
+def play_message(helper: Any, message: Sequence[int]) -> None:
+    """Send a message of a file or pattern being played straight to the port (no
+    per-message logging); a program change in it is taken into account."""
+    device = getattr(helper, "device", None)
+    if isinstance(device, JDXiDevice):
+        device.sent_directly(message)
+    helper.midi_out.send_message(message)
 
 
 def device_for(owner: Any) -> JDXiDevice:

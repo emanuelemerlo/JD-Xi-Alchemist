@@ -214,6 +214,7 @@ class MidiOutHandler(MidiIOController):
             try:
                 if not self.midi_out.is_port_open():
                     return False
+                self.device.sent_directly(message)
                 self.midi_out.send_message(message)
                 return True
             except Exception:

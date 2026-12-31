@@ -167,6 +167,11 @@ class WriteSession(QObject):
             from jdxi_editor.midi.io.input_handler import add_or_replace_program_and_save
             from jdxi_editor.midi.program.program import JDXiProgram
 
+            from jdxi_editor.ui.programs.database import get_database
+
+            read = get_database().get_program_by_id(self.slot)
+            if read is not None and read.name.strip() == self.name.strip():
+                return  # the check just read it back into the list, with its tones
             old = self.programs.get(self.slot)
             program = replace(old, name=self.name.strip()) if old is not None else JDXiProgram(
                 id=self.slot, name=self.name.strip())

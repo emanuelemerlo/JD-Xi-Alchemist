@@ -23,6 +23,7 @@ Dependencies:
 import json
 import logging
 import os
+from dataclasses import replace
 from typing import Any, Callable, Dict, List, Optional
 
 import mido
@@ -32,6 +33,7 @@ from PySide6.QtCore import Signal
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.midi.data.address.address import JDXiSysExAddressStartMSB as AreaMSB
 from jdxi_editor.midi.io.controller import MidiIOController
+from jdxi_editor.midi.io.loaded_program import ReadProgram, slot_name
 
 # handle_identity_request moved to JDXiSysExParser.parse_identity_request
 from jdxi_editor.midi.map.synth_type import JDXiMapSynthType
@@ -66,6 +68,18 @@ def add_or_replace_program_and_save(new_program: JDXiProgram) -> bool:
     except Exception as e:
         log.error(f"❌ Failed to add or replace program: {e}")
         return False
+
+
+def _with_the_users_labels(program: JDXiProgram) -> JDXiProgram:
+    """*program* with what the JD-Xi does not report (genre, tempo...) kept from
+    the catalogue, when the slot still holds the program of that name."""
+    from jdxi_editor.ui.programs.database import get_database
+
+    known = get_database().get_program_by_id(program.id)
+    if known is None or known.name != program.name:
+        return program
+    return replace(program, genre=known.genre or program.genre, tempo=known.tempo,
+                   measure_length=known.measure_length, scale=known.scale)
 
 
 def add_or_replace_program_and_save_old(new_program: JDXiProgram) -> bool:
@@ -175,7 +189,6 @@ class MidiInHandler(MidiIOController):
         self.midi_in.ignore_types(sysex=False, timing=True, active_sense=True)
         self.sysex_parser = JDXiSysExParser()
         self._incoming_preset_data = IncomingPresetData()
-        self._incoming_preset_data.msb = 85  # default to Preset Bank
         self._device_sysex_json.connect(self._emit_device_sysex_json)
 
     def midi_callback(self, message: list[Any], data: Any) -> None:
@@ -288,14 +301,17 @@ class MidiInHandler(MidiIOController):
             if message.type == MidoMessageType.SYSEX.value:
                 # A reply asked for before the editor wrote some of its
                 # parameters: those bytes are the editor's (see JDXiDevice.fresh)
+                self._old_reply = self.device.is_old_reply(message.data)
                 fixed = self.device.fresh(message.data)
                 if fixed is not None:
                     message = mido.Message("sysex", data=fixed)
                 # Lets the request queue send the next RQ1 and keeps the
                 # memory mirror that patches are saved from
                 self.device.received(message.data)
-            elif message.type == MidoMessageType.PROGRAM_CHANGE.value:
-                # The temporary program is replaced; the editors read it again
+            elif message.type in (MidoMessageType.PROGRAM_CHANGE.value,
+                                  MidoMessageType.CONTROL_CHANGE.value):
+                # A program change replaces the temporary program (the editors read
+                # it again); the bank select before it tells which one
                 self.device.received(message.bytes())
 
             handler = handler_map.get(message.type)
@@ -519,18 +535,6 @@ class MidiInHandler(MidiIOController):
         log.message(
             f"Control Change - Channel: {channel}, Control: {control}, Value: {value}"
         )
-        if value in [
-            JDXi.Midi.CC.BANK_SELECT.LSB.BANK_E_AND_F,
-            JDXi.Midi.CC.BANK_SELECT.LSB.BANK_G_AND_H,
-        ]:
-            log.parameter(
-                "control", control, scope=self.__class__.__name__
-            )  # Bank Select LSB 00 or 01
-            log.parameter(
-                "value", value, scope=self.__class__.__name__
-            )  # Bank Select LSB 00 or 01
-            self._incoming_preset_data.lsb = value
-
         self.midi_control_changed.emit(channel, control, value)
         if control == Midi.cc.NRPN.MSB:  # NRPN MSB
             self.nrpn_msb = value
@@ -561,18 +565,11 @@ class MidiInHandler(MidiIOController):
         """
         channel = message.channel + 1
         program_number = message.program
-        # A program or tone chosen on the JD-Xi: what the memory mirror holds is
-        # from before (it was cleared only when the app sent the change), and a
-        # patch saved now would take sections of the previous sound from it
-        self.device.received(message.bytes())
         log.message(
             f"Program Change - Channel: {channel}, Program: {program_number}",
             scope=self.__class__.__name__,
         )
 
-        # Store for later use
-        self._incoming_preset_data.channel = channel
-        self._incoming_preset_data.program_number = program_number
         self.midi_program_changed.emit(channel, program_number)
 
     def _emit_program_or_tone_name(self, parsed: ParsedSysExMessage | dict) -> None:
@@ -613,6 +610,10 @@ class MidiInHandler(MidiIOController):
         }
 
         section = section_map.get(address)
+        # The catalogue takes the names of the loaded program only (see LoadedProgram)
+        if not getattr(self, "_old_reply", False):
+            self.device.loaded.name_read(
+                "program" if address == "12180000" else section, tone_name)
         if section and tone_name:
             self._incoming_preset_data.set_tone_name(section, tone_name)
 
@@ -627,16 +628,17 @@ class MidiInHandler(MidiIOController):
         # --- Auto-add program ---
         auto_add_enabled = getattr(self, "_auto_add_enabled", True)
 
-        if auto_add_enabled and all(
-                k in self._incoming_preset_data.tone_names
-                for k in ("digital_1", "digital_2", "analog", "drum")
-        ):
-            self._auto_add_current_program()
+        if auto_add_enabled:
+            loaded = self.device.loaded.complete()
+            if loaded is not None:
+                self._auto_add_current_program(loaded)
 
-    def _auto_add_current_program(self):
+    def _auto_add_current_program(self, data: Optional[ReadProgram] = None):
         """
-        _auto_add_current_program
+        Put a program read from the JD-Xi into the catalogue (user and extra
+        banks; the factory programs A-D are not written there).
 
+        :param data: the program; the last names received when not given
         :return: None
 
         For reference:
@@ -657,7 +659,7 @@ class MidiInHandler(MidiIOController):
         | : | : | : | :
         085 | 103 | 001 - 064 | Extra Bank Program (Z) | Z01 - Z64      Banks to 1024
         """
-        data = self._incoming_preset_data
+        data = data or self._incoming_preset_data
         log.parameter("preset data", data, scope=self.__class__.__name__, silent=True)
 
         if data.program_number is None:
@@ -670,51 +672,17 @@ class MidiInHandler(MidiIOController):
 
         try:
             program_number = data.program_number
-            # Default MSB to 85 (standard for JD-Xi programs) if not set
-            msb = data.msb if data.msb is not None else 85
-            # Default LSB to 0 (User Bank E/F) if not set
-            # This is the most common case for user programs
-            lsb = data.lsb if data.lsb is not None else 0
-            prefix = None
-
-            # Guard against None values (should not happen after defaults, but keep as safety check)
-            if msb is None:
-                log.message(
-                    f"❌ Missing MSB (msb={msb}); cannot auto-add program",
-                    scope=self.__class__.__name__,
-                )
-                return
-
-            index_in_bank = program_number % 64
-
-            # === User Banks ===
-            if msb == 85:
-                if lsb == 0:
-                    prefix = "E" if program_number < 64 else "F"
-                elif lsb == 1:
-                    prefix = "G" if program_number < 64 else "H"
-                elif 96 <= lsb <= 103:
-                    prefix = chr(ord("S") + (lsb - 96))
-                else:
-                    log.message(
-                        f"❌ Unsupported LSB {lsb} for user/extra banks",
-                        scope=self.__class__.__name__,
-                    )
-                    return
-            else:
-                log.message(
-                    f"❌ Unsupported MSB {msb} (expected 85)",
-                    scope=self.__class__.__name__,
-                )
-                return
+            slot = slot_name(data.msb, data.lsb, program_number)
+            if slot is None or slot[0] in "ABCD" or not data.program_name:
+                return  # not known for certain, or a factory program
 
             program = JDXiProgram(
-                id=f"{prefix}{index_in_bank + 1:02d}",
-                name=f"{data.program_name}",
+                id=slot,
+                name=data.program_name,
                 genre="Unknown",
                 pc=program_number,
-                msb=msb,
-                lsb=lsb,
+                msb=data.msb,
+                lsb=data.lsb,
                 digital_1=data.tone_names.get("digital_1"),
                 digital_2=data.tone_names.get("digital_2"),
                 analog=data.tone_names.get("analog"),
@@ -735,7 +703,7 @@ class MidiInHandler(MidiIOController):
                  program.digital_1, program.digital_2, program.analog, program.drums)
         if known == getattr(self, "_last_auto_added", None):
             return
-        if add_or_replace_program_and_save(program):
+        if add_or_replace_program_and_save(_with_the_users_labels(program)):
             self._last_auto_added = known
             log.message(
                 f"✅ Auto-added program: {program.id}", scope=self.__class__.__name__

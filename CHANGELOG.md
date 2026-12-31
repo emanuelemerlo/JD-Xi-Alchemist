@@ -6,6 +6,13 @@ JDXI-Editor) are documented in this file.
 # [Unreleased]
 
 ### Fixes
+- **The list of user programs kept the wrong program in a slot**: it knew only the programs
+  selected on the JD-Xi. A program loaded from the app, a factory one (A-D), or a control change
+  with value 0 or 1 (the mod wheel) could be written over another slot's entry, which could then
+  show as «probably free» in Save on the JD-Xi. The slot is now followed both ways, bank included;
+  a program is listed once its name and four tones were all read after it was selected, and not
+  after a tone change on a part. A program with no name read is not listed as «None», and one read
+  again keeps its genre.
 - The update notice tells a copy installed with pip to run `pip install -U jdxi-alchemist`
   (it still gave the install from GitHub, from before the package was on PyPI).
 
