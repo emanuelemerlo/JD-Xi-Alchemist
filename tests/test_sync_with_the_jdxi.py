@@ -74,14 +74,18 @@ def test_the_previous_programs_reply_is_not_taken(jdxi, change, digital_too, fro
         helper.midi_message_incoming.disconnect(shown.append)
 
 
-def test_the_queue_goes_on_after_an_old_reply(jdxi):  # noqa: F811
-    device = jdxi.helper.device
+def test_the_queue_goes_on_after_an_old_reply():
+    """The reply ends the queue's wait, though nothing is taken from it."""
+    from jdxi_editor.midi.io.device import JDXiDevice
+
+    device = JDXiDevice(lambda _m: None)
     device.sent(rq1(ADDRESSES["analog"]))
     device.requests._awaiting = ADDRESSES["analog"]
-    device.requests._reply.clear()
-    jdxi.feed(mido.Message("program_change", channel=15, program=1))
-    jdxi.name("analog", "Old")
-    assert device.requests._reply.is_set()
+    device.received([0xCF, 1])
+    reply = analog(1).data
+    assert device.is_old_reply(reply)
+    device.old_reply(reply)
+    assert device.requests._reply.is_set() and device.memory.sections() == []
 
 
 def test_a_program_change_that_fails_forgets_nothing(jdxi):  # noqa: F811

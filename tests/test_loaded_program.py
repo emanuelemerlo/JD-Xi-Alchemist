@@ -73,7 +73,11 @@ def jdxi(monkeypatch, tmp_path):
     helper = MidiIOHelper()  # shared by the tests: its state is replaced, then put back
     db = database.ProgramDatabase(tmp_path / "programs.db")
     monkeypatch.setattr(database, "_db_instance", db)
-    monkeypatch.setattr(helper, "device", JDXiDevice(helper.send_raw_message))
+    device = JDXiDevice(helper.send_raw_message)
+    # windows left by other tests listen to the shared helper and ask for the new
+    # program: here only the test makes requests
+    monkeypatch.setattr(device.requests, "submit", lambda _messages: 0)
+    monkeypatch.setattr(helper, "device", device)
     monkeypatch.setattr(helper, "midi_out", Port())
     monkeypatch.setattr(helper, "_incoming_preset_data", IncomingPresetData())
     monkeypatch.setattr(helper, "_last_auto_added", None, raising=False)
