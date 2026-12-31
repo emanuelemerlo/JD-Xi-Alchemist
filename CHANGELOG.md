@@ -13,6 +13,12 @@ JDXI-Editor) are documented in this file.
   a program is listed once its name and four tones were all read after it was selected, and not
   after a tone change on a part. A program with no name read is not listed as «None», and one read
   again keeps its genre.
+- **Read the user programs (E–H)**: a slot that answered late made the next ones be skipped. Each
+  slot now has its own time and is tried three times; those not read stay as they were in the list
+  and are named at the end. Slots are saved with all their names or not at all, the genre is kept,
+  the reading is quicker, and the names in the windows go on being updated after it.
+- **Playlist**: a cheat preset waiting to be loaded (2 s after its program) could go onto the next
+  program, if that one had none or was chosen elsewhere.
 - The update notice tells a copy installed with pip to run `pip install -U jdxi-alchemist`
   (it still gave the install from GitHub, from before the package was on PyPI).
 

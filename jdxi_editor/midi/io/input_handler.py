@@ -680,7 +680,7 @@ class MidiInHandler(MidiIOController):
                 id=slot,
                 name=data.program_name,
                 genre="Unknown",
-                pc=program_number,
+                pc=program_number + 1,  # 1-128, as in the factory list
                 msb=data.msb,
                 lsb=data.lsb,
                 digital_1=data.tone_names.get("digital_1"),

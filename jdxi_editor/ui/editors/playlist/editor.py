@@ -1096,7 +1096,6 @@ class PlaylistEditor(QWidget):
                 f"🔍 Cheat preset ID from combo: {cheat_preset_id} (type: {type(cheat_preset_id)})"
             )
             if cheat_preset_id is not None:
-                self._cheat_preset_play_generation += 1
                 generation = self._cheat_preset_play_generation
                 log.message(
                     f"🎹 Scheduling cheat preset load: {cheat_preset_id} "
@@ -1104,8 +1103,8 @@ class PlaylistEditor(QWidget):
                 )
                 QTimer.singleShot(
                     CHEAT_PRESET_AFTER_PROGRAM_MS,
-                    lambda pid=cheat_preset_id, gen=generation: (
-                        self._load_cheat_preset_after_program(pid, gen)
+                    lambda pid=cheat_preset_id, gen=generation, slot=program.id: (
+                        self._load_cheat_preset_after_program(pid, gen, slot)
                     ),
                 )
             else:
@@ -1374,6 +1373,8 @@ class PlaylistEditor(QWidget):
 
         :param row: Row index in the table
         """
+        # Whatever is loaded now, a cheat preset still waiting was for the one before
+        self._cheat_preset_play_generation += 1
         if (
             not self.playlist_programs_table
             or row < 0
@@ -1414,13 +1415,21 @@ class PlaylistEditor(QWidget):
         if self.on_program_loaded_callback:
             self.on_program_loaded_callback(program)
 
-    def _load_cheat_preset_after_program(self, preset_id: int, generation: int) -> None:
-        """Send cheat preset only if this play action is still current."""
+    def _load_cheat_preset_after_program(
+        self, preset_id: int, generation: int, slot: Optional[str] = None
+    ) -> None:
+        """Send cheat preset only if this play action is still current, and its
+        program (*slot*) is still the one loaded (not another chosen elsewhere)."""
         if generation != self._cheat_preset_play_generation:
             log.message(
                 f"ℹ️ Skipping stale cheat preset {preset_id} "
                 f"(generation {generation} != {self._cheat_preset_play_generation})"
             )
+            return
+        loaded = getattr(getattr(self.midi_helper, "device", None), "loaded", None)
+        now = getattr(loaded, "slot", None)
+        if slot and isinstance(now, str) and now != slot:
+            log.message(f"ℹ️ Skipping cheat preset {preset_id}: {now} is loaded, not {slot}")
             return
         self._load_cheat_preset(preset_id)
 

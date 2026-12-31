@@ -96,6 +96,7 @@ def test_no_names_of_the_previous_program(jdxi):
     assert "F01" not in jdxi.catalogue()  # Digital 2 not read yet
     jdxi.names("F01", ("digital_2",))
     program = jdxi.db.get_program_by_id("F01")
+    assert program.pc == 65  # 1-128, as in the factory list
     assert (program.name, program.digital_1, program.digital_2, program.analog, program.drums) == (
         "F01 progm", "F01 digi1", "F01 digi2", "F01 analg", "F01 drumm")
 
