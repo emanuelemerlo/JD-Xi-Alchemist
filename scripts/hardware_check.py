@@ -356,6 +356,59 @@ def program_change(session: Session) -> None:
             session.human_check("Display del JD-Xi", f"Il display del JD-Xi mostra il programma {label} «{expected}»?")
 
 
+def listen(session: Session, quiet: float = 1.5) -> list:
+    """I Bank Select e i Program Change arrivati dal JD-Xi (dopo l'ultimo, *quiet* secondi)."""
+    found, last = [], time.monotonic()
+    while time.monotonic() - last < quiet:
+        for msg in session.inport.iter_pending():
+            if msg.type == "program_change" or (msg.type == "control_change" and msg.control in (0, 32)):
+                found.append(msg)
+                last = time.monotonic()
+        time.sleep(0.01)
+    return found
+
+
+def describe(messages: list) -> str:
+    return ", ".join(
+        f"ch{m.channel + 1} PC {m.program}" if m.type == "program_change"
+        else f"ch{m.channel + 1} CC{m.control}={m.value}" for m in messages) or "nessun messaggio"
+
+
+def from_the_panel(session: Session) -> None:
+    """Cosa trasmette il JD-Xi quando si sceglie dal pannello: il catalogo dell'app si basa su questo."""
+    from jdxi_editor.midi.io import program_channel
+    from jdxi_editor.midi.io.loaded_program import LoadedProgram
+
+    if session.ask("Provo cosa trasmette il JD-Xi quando scegli tu dal pannello?",
+                   "cambierai quattro volte: il suono corrente non salvato si perde") != "s":
+        session.record("Scelte dal pannello", "SALTATO")
+        return
+    channel = receive_settings(session)
+    program_channel.reset()
+    if channel is not None:
+        program_channel.set_from_system(channel, 1, 1)
+    loaded = LoadedProgram()
+    for slot in ("E02", "F03", "G01", "A01"):
+        input(f"   ⏎ Sul JD-Xi scegli un programma qualsiasi, poi {slot}, aspetta un secondo e premi Invio ")
+        messages = listen(session, quiet=0.5)
+        # with a Program Ctrl Ch shared with a part, only the last choice counts
+        for message in messages:
+            loaded.received(message.bytes())
+        after = messages[max((n for n, m in enumerate(messages) if m.type == "program_change"
+                              and m.channel == program_channel.channel()), default=-1) + 1:]
+        extra = any(m.type == "program_change" for m in after)
+        session.record(f"Dal pannello: {slot}", "OK" if loaded.slot == slot and not extra else "KO",
+                       f"riconosciuto {loaded.slot}; ricevuti {describe(messages)}"
+                       + (" — dopo il programma arrivano anche cambi di tono" if extra else ""))
+    input("   ⏎ Sul JD-Xi cambia il tono della parte Analog, aspetta un secondo e premi Invio ")
+    messages = listen(session, quiet=0.5)
+    for message in messages:
+        loaded.received(message.bytes())
+    session.record("Dal pannello: tono dell'Analog", "OK" if loaded.slot == "A01" else "KO",
+                   f"programma {loaded.slot}; ricevuti {describe(messages)}")
+    program_channel.reset()
+
+
 # ---------------------------------------------------------------- report
 def write_report(session: Session) -> Path:
     from jdxi_editor.project import __data_name__, release_name
@@ -410,6 +463,8 @@ def main(argv: Optional[list[str]] = None) -> int:
             listening(session, found)
             print("\n5. Cambio di programma")
             program_change(session)
+            print("\n6. Scelte dal pannello del JD-Xi")
+            from_the_panel(session)
     finally:
         for port in (session.inport, session.outport):
             try:

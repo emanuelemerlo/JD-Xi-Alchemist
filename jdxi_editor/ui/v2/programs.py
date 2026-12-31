@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
     QDialogButtonBox,
     QInputDialog,
     QMenu,
+    QMessageBox,
     QStyle,
     QStyledItemDelegate,
     QButtonGroup,
@@ -436,12 +437,19 @@ class ProgramLibrary(QWidget):
                           else tr("Load the program first: only the loaded program can be renamed"))
         rename.triggered.connect(lambda: self.rename_requested.emit(program_id))
         genre = menu.addAction(tr("Genre…"))
-        genre.setEnabled(user)
-        genre.setToolTip(tr("Your label for this program, kept by JD-Xi Alchemist") if user
+        known = self.program(program_id) is not None
+        not_read = tr("Not read yet: load it, or use JD-Xi › Read the user programs")
+        genre.setEnabled(user and known)
+        genre.setToolTip(not_read if not known
+                         else tr("Your label for this program, kept by JD-Xi Alchemist") if user
                          else tr("Preset programs keep their genre"))
         genre.triggered.connect(lambda: self.edit_genre(program_id))
         playlists = menu.addMenu(tr("Add to playlist"))
-        self._fill_playlists(playlists, program_id)
+        if known:
+            self._fill_playlists(playlists, program_id)
+        else:
+            playlists.setEnabled(False)
+            playlists.menuAction().setToolTip(not_read)
         export = menu.addAction(tr("Export…"))
         export.setEnabled(loaded)
         export.setToolTip(tr("Save the loaded program as a file") if loaded
@@ -473,6 +481,9 @@ class ProgramLibrary(QWidget):
         ok = bool(get_database().add_program_to_playlist(playlist_id, program_id))
         if ok:
             self.playlists_changed.emit()
+        else:
+            QMessageBox.warning(self, tr("Add to playlist"),
+                                tr("{program} was not added to the playlist.").format(program=program_id))
         return ok
 
     def edit_genre(self, program_id: str, genre: Optional[str] = None) -> bool:

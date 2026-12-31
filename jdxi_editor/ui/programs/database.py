@@ -16,6 +16,9 @@ from jdxi_editor.midi.program.program import JDXiProgram
 from jdxi_editor.ui.programs.playlist_orm import PlaylistORM
 
 
+JSON_IMPORTED = 1  # PRAGMA user_version once the old JSON list was imported
+
+
 class ProgramDatabase:
     """SQLite database for storing user programs."""
 
@@ -137,6 +140,7 @@ class ProgramDatabase:
         """Get a database connection with proper error handling."""
         conn = sqlite3.connect(str(self.db_path))
         conn.row_factory = sqlite3.Row  # Return rows as dict-like objects
+        conn.execute("PRAGMA foreign_keys = ON")  # as the playlists' connection (DatabaseSession)
         try:
             yield conn
         except Exception as e:
@@ -155,24 +159,21 @@ class ProgramDatabase:
         """
         try:
             with self._get_connection() as conn:
-                # Remove any existing entries with same ID only
-                # Note: We don't delete by PC because PC values can overlap between banks
-                # (e.g., E01 and F01 might have the same PC value)
-                conn.execute(
-                    """
-                    DELETE FROM programs 
-                    WHERE id = ?
-                """,
-                    (program.id,),
-                )
-
-                # Insert new program
+                # By ID only: PC values repeat between banks. Updated in place: with
+                # DELETE + INSERT the row a playlist refers to would go
                 conn.execute(
                     """
                     INSERT INTO programs (
                         id, name, genre, pc, msb, lsb, tempo,
                         measure_length, scale, analog, digital_1, digital_2, drums
                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(id) DO UPDATE SET
+                        name = excluded.name, genre = excluded.genre, pc = excluded.pc,
+                        msb = excluded.msb, lsb = excluded.lsb, tempo = excluded.tempo,
+                        measure_length = excluded.measure_length, scale = excluded.scale,
+                        analog = excluded.analog, digital_1 = excluded.digital_1,
+                        digital_2 = excluded.digital_2, drums = excluded.drums,
+                        updated_at = CURRENT_TIMESTAMP
                 """,
                     (
                         program.id,
@@ -367,8 +368,10 @@ class ProgramDatabase:
         """
         if self.get_program_by_id(program_id) is None:
             factory = self.program_anywhere(program_id)  # a playlist item needs the program's row
-            if factory is not None:
-                self.add_or_replace_program(factory)
+            if factory is None:
+                log.warning(f"{program_id} is not in the list yet: not added to the playlist")
+                return False
+            self.add_or_replace_program(factory)
         return self.playlist_orm.add_program_to_playlist(
             playlist_id, program_id, position
         )
@@ -436,35 +439,47 @@ class ProgramDatabase:
             playlist_id, program_id, cheat_preset_id
         )
 
+    def json_imported(self) -> bool:
+        """The old JSON list was already looked at (kept in the database file)."""
+        with self._get_connection() as conn:
+            return conn.execute("PRAGMA user_version").fetchone()[0] >= JSON_IMPORTED
+
     def migrate_from_json(self, json_file: Path) -> int:
         """
-        Migrate programs from JSON file to SQLite database.
+        Add the programs of the old JSON list that this database does not have.
+
+        Done once: programs already here are never touched, and one deleted later
+        does not come back. A file that cannot be read is tried again next time.
 
         :param json_file: Path to JSON file
-        :return: Number of programs migrated
+        :return: Number of programs added
         """
         import json
 
         if not json_file.exists():
             log.warning(f"JSON file not found: {json_file}", scope="migrate_from_json")
             return 0
-
         try:
             with open(json_file, "r", encoding="utf-8") as f:
                 data = json.load(f)
-
-            migrated = 0
+            known = {program.id for program in self.get_all_programs()}
+            migrated, failed = 0, 0
             for program_dict in data:
                 try:
                     program = JDXiProgram.from_dict(program_dict)
+                    if program.id in known:
+                        continue
                     if self.add_or_replace_program(program):
                         migrated += 1
-                except Exception as e:
-                    log.error(
-                        f"Error migrating program {program_dict.get('id', 'unknown')}: {e}",
-                        scope="migrate_from_json",
-                    )
-
+                        known.add(program.id)
+                    else:
+                        failed += 1
+                except Exception as e:  # an entry that is no program: it never will be
+                    log.error(f"Error migrating program {program_dict}: {e}", scope="migrate_from_json")
+            if not failed:
+                with self._get_connection() as conn:
+                    conn.execute(f"PRAGMA user_version = {JSON_IMPORTED}")
+                    conn.commit()
             log.message(f"✅ Migrated {migrated} programs from JSON to SQLite")
             return migrated
         except Exception as e:
@@ -483,25 +498,7 @@ def get_database() -> ProgramDatabase:
         from jdxi_editor.project import __data_name__, __package_name__
 
         _db_instance = ProgramDatabase()
-        # Migrate from JSON only if:
-        # 1. JSON file exists AND
-        # 2. Database is empty (hasn't been migrated yet)
         json_file = Path.home() / f".{__data_name__}" / "user_programs.json"
-        if json_file.exists():
-            # Check if database already has programs
-            existing_programs = _db_instance.get_all_programs()
-            if len(existing_programs) == 0:
-                # Database is empty, safe to migrate
-                migrated_count = _db_instance.migrate_from_json(json_file)
-                if migrated_count > 0:
-                    log.message(
-                        f"✅ Migrated {migrated_count} programs from JSON to database on first run",
-                        scope="get_database",
-                    )
-            else:
-                # Database already has programs, skip migration to avoid overwriting
-                log.message(
-                    f"⚠️  Database already contains {len(existing_programs)} programs. Skipping JSON migration to prevent data loss.",
-                    scope="get_database",
-                )
+        if json_file.exists() and not _db_instance.json_imported():
+            _db_instance.migrate_from_json(json_file)
     return _db_instance

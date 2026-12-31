@@ -301,13 +301,18 @@ class MidiInHandler(MidiIOController):
             if message.type == MidoMessageType.SYSEX.value:
                 # A reply asked for before the editor wrote some of its
                 # parameters: those bytes are the editor's (see JDXiDevice.fresh)
-                self._old_reply = self.device.is_old_reply(message.data)
+                if self.device.is_old_reply(message.data):
+                    # the previous program's: not for the memory nor the editors
+                    self.device.old_reply(message.data)
+                    return
+                original = None
                 fixed = self.device.fresh(message.data)
                 if fixed is not None:
+                    original = message.data
                     message = mido.Message("sysex", data=fixed)
                 # Lets the request queue send the next RQ1 and keeps the
                 # memory mirror that patches are saved from
-                self.device.received(message.data)
+                self.device.received(message.data, original)
             elif message.type in (MidoMessageType.PROGRAM_CHANGE.value,
                                   MidoMessageType.CONTROL_CHANGE.value):
                 # A program change replaces the temporary program (the editors read
@@ -611,9 +616,8 @@ class MidiInHandler(MidiIOController):
 
         section = section_map.get(address)
         # The catalogue takes the names of the loaded program only (see LoadedProgram)
-        if not getattr(self, "_old_reply", False):
-            self.device.loaded.name_read(
-                "program" if address == "12180000" else section, tone_name)
+        self.device.loaded.name_read(
+            "program" if address == "12180000" else section, tone_name)
         if section and tone_name:
             self._incoming_preset_data.set_tone_name(section, tone_name)
 

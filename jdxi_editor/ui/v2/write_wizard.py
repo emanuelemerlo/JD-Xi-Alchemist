@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from typing import Callable, Optional
 
+from decologr import Decologr as log
 from PySide6.QtCore import QObject, Qt, Signal
 from PySide6.QtWidgets import (
     QComboBox,
@@ -145,12 +146,16 @@ class WriteSession(QObject):
 
     def _end(self, saved: bool, message: str) -> None:
         self.saved, self.message = saved, message
-        if saved:
-            self._remember()
+        if saved and self._remember() is False:
+            # the save is good; only the app's own list is behind
+            self.message = message = message + " " + tr(
+                "The list of programs in the app was not updated: "
+                "use JD-Xi › Read the user programs before saving again.")
         self.finished.emit(saved, message)
 
-    def _remember(self) -> None:
-        """The slot is the reference now; the user-program list gets the new name."""
+    def _remember(self) -> bool:
+        """The slot is the reference now; the user-program list gets the new name.
+        False if the list could not be updated (it decides which slots look free)."""
         try:
             from jdxi_editor.ui.v2 import history
             from jdxi_editor.ui.v2.context import sound_context
@@ -159,8 +164,8 @@ class WriteSession(QObject):
             context = sound_context()
             context.slot_saved(self.slot)
             context.set_program_name(self.name.strip())
-        except Exception:
-            pass
+        except Exception as ex:
+            log.error(f"After the save, the editors were not marked as saved: {ex}")
         try:
             from dataclasses import replace
 
@@ -171,13 +176,14 @@ class WriteSession(QObject):
 
             read = get_database().get_program_by_id(self.slot)
             if read is not None and read.name.strip() == self.name.strip():
-                return  # the check just read it back into the list, with its tones
+                return True  # the check just read it back into the list, with its tones
             old = self.programs.get(self.slot)
             program = replace(old, name=self.name.strip()) if old is not None else JDXiProgram(
                 id=self.slot, name=self.name.strip())
-            add_or_replace_program_and_save(program)
-        except Exception:
-            pass
+            return bool(add_or_replace_program_and_save(program))
+        except Exception as ex:
+            log.error(f"After the save, the program list was not updated: {ex}")
+            return False
 
 
 def user_programs_updated() -> str:

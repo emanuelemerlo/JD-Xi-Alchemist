@@ -184,8 +184,9 @@ def test_a_program_change_that_failed(jdxi):
     jdxi.select(85, 0, 0)
     jdxi.helper.midi_out.error = OSError("unplugged")
     assert not jdxi.helper.send_raw_message([0xCF, 5])
-    jdxi.names("X")
-    assert jdxi.catalogue() == {}
+    assert jdxi.helper.device.loaded.slot == "E01"  # still there
+    jdxi.names("E01")
+    assert list(jdxi.catalogue()) == ["E01"]
 
 
 def test_a_program_change_the_jdxi_does_not_take(jdxi):

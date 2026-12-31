@@ -12,6 +12,7 @@ in doubt the slot is unknown, and nothing goes into the catalogue.
   new slot, no names. Its bank is the last bank select in the same direction,
   dropped when a program is selected from the other side
 - replies to requests made before it are the previous program's: not taken
+  (JDXiDevice.is_old_reply)
 - a tone change on a part, or a name written by the app, leaves the slot as it
   is on the JD-Xi but not what is played: nothing more is taken from it
 - complete() gives the program once per selection: from then on edits change
@@ -86,44 +87,42 @@ class LoadedProgram:
         self._lock = threading.RLock()  # the MIDI input, the send queue, the GUI
         self._received_bank: dict[int, int] = {}  # controller (0, 32) -> value
         self._sent_bank: dict[int, int] = {}
-        self._since = 0  # requests up to this one were for the previous program
         self.forget()
 
-    def forget(self, order: int = 0) -> None:
-        """The slot is not known (disconnected, a program change that failed)."""
+    def forget(self) -> None:
+        """The slot is not known (disconnected, a program change not taken)."""
         with self._lock:
             self._received_bank.clear()
             self._sent_bank.clear()
-            self._start(None, None, None, order)
+            self._start(None, None, None)
 
-    def _start(self, msb, lsb, program, order: int) -> None:
+    def _start(self, msb, lsb, program) -> None:
         self._msb, self._lsb, self._program = msb, lsb, program
         self._names: dict[str, str] = {}
-        self._since = max(self._since, order)
         self.slot: Optional[str] = slot_name(msb, lsb, program)
         self._open = self.slot is not None  # names are still taken
 
     # --- traffic ----------------------------------------------------------
-    def received(self, message: Sequence[int], order: int = 0) -> None:
-        """A channel message from the JD-Xi; *order*: the last request sent."""
-        self._channel_message(message, order, self._received_bank, self._sent_bank)
+    def received(self, message: Sequence[int]) -> None:
+        """A channel message from the JD-Xi."""
+        self._channel_message(message, self._received_bank, self._sent_bank)
 
-    def sent(self, message: Sequence[int], order: int = 0) -> None:
+    def sent(self, message: Sequence[int]) -> None:
         """A message sent to the JD-Xi."""
         if message and message[0] == 0xF0:
             self._sysex_sent(message)
             return
         if (self._is_program_change(message) and program_channel.problem()):
-            self.forget(order)  # the JD-Xi does not take it: which one plays is not known
+            self.forget()  # the JD-Xi does not take it: which one plays is not known
             return
-        self._channel_message(message, order, self._sent_bank, self._received_bank)
+        self._channel_message(message, self._sent_bank, self._received_bank)
 
     @staticmethod
     def _is_program_change(message: Sequence[int]) -> bool:
         return (len(message) >= 2 and message[0] & 0xF0 == 0xC0
                 and message[0] & 0x0F == program_channel.channel())
 
-    def _channel_message(self, message, order, bank, other_bank) -> None:
+    def _channel_message(self, message, bank, other_bank) -> None:
         if len(message) < 2:
             return
         kind, channel = message[0] & 0xF0, message[0] & 0x0F
@@ -134,7 +133,7 @@ class LoadedProgram:
             elif kind == 0xC0:
                 with self._lock:
                     other_bank.clear()
-                    self._start(bank.get(0), bank.get(32), int(message[1]), order)
+                    self._start(bank.get(0), bank.get(32), int(message[1]))
         elif kind == 0xC0 and channel in PART_CHANNELS:
             with self._lock:
                 self._open = False  # another tone in the temporary program
@@ -148,11 +147,6 @@ class LoadedProgram:
                 self._open = False
 
     # --- names ------------------------------------------------------------
-    def is_old(self, request_order: Optional[int]) -> bool:
-        """The request was made before the program was selected."""
-        with self._lock:
-            return request_order is not None and request_order <= self._since
-
     def name_read(self, part: str, name: Optional[str]) -> None:
         """The name of the program or of a part, read from the JD-Xi."""
         with self._lock:

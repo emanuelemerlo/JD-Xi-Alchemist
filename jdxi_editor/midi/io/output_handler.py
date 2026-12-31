@@ -184,8 +184,12 @@ class MidiOutHandler(MidiIOController):
                 # What the synth will hold: recorded only when the message really
                 # goes out (not with the port closed), and before sending, so a
                 # fast reply to a request always finds it
+                # A channel message gets no reply: recorded once it is out, so a
+                # program change that fails leaves what is known as it was
                 data = [int(x) for x in message]
-                self.device.sent(data)
+                is_sysex = bool(data) and data[0] == Midi.sysex.START
+                if is_sysex:
+                    self.device.sent(data)
                 # Send the message
                 try:
                     self.midi_out.send_message(message)
@@ -194,6 +198,8 @@ class MidiOutHandler(MidiIOController):
                     self.device.send_failed(data)
                     self.midi_send_failed.emit(str(send_error))
                     raise
+                if not is_sysex:
+                    self.device.sent(data)
                 self.midi_message_outgoing.emit(message)
                 return True
 
@@ -214,8 +220,8 @@ class MidiOutHandler(MidiIOController):
             try:
                 if not self.midi_out.is_port_open():
                     return False
-                self.device.sent_directly(message)
                 self.midi_out.send_message(message)
+                self.device.sent_directly(message)
                 return True
             except Exception:
                 return False

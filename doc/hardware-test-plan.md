@@ -44,7 +44,9 @@ poi ti guida, aspettando le tue risposte:
 
 4. suona tre note su ogni parte (Drums: kick, snare, charleston) e chiede se le hai sentite;
 5. abbassa e rialza il livello di Digital 1 e sposta il cutoff (CC 74): chiede se hai sentito la differenza;
-6. **solo se rispondi sì**, cambia programma (A01, poi A02) e verifica che i nomi letti cambino.
+6. **solo se rispondi sì**, cambia programma (A01, poi A02) e verifica che i nomi letti cambino;
+7. **solo se rispondi sì**, ti fa scegliere dal pannello E02, F03, G01, A01 e un tono dell'Analog, e
+   registra i Bank Select e Program Change che il JD-Xi trasmette: il catalogo dei programmi si basa su questi.
 
 Il resoconto va in `~/.jdxi_alchemist/hardware-checks/<data>-<versione>.md`.
 Senza domande (solo i punti 1–3): `--auto`. Solo le porte: `--list`.
@@ -213,6 +215,26 @@ TC-xx della proposta; gli stessi casi girano in automatico con un JD-Xi simulato
 | 6.13 | Nel mixer sposta il fader di Digital 1, poi apri la scheda Digital 1; torna in Programmi e premi **Annulla** | Il Tone Level di Digital 1 segue il fader e la scheda ha la matita; Annulla (suggerimento «Annulla: Tone Level (Digital 1)») riporta fader, manopola e suono com'erano |
 | 6.11 ★ | Carica un programma; nel mixer guarda Pan, Delay e Reverb di ogni parte, poi gira il Pan di Digital 1 e il Reverb di Drums | All'avvio i valori sono quelli del JD-Xi; lo senti spostarsi e cambiare; **Impostazioni programma** (subito dopo Programmi) mostra gli stessi valori |
 | 6.12 | In **Impostazioni programma › Principale** metti il Part Output di Analog su REV, poi DIR | Nel mixer, con REV il Delay di Analog si spegne; con DIR anche il Reverb |
+
+## 6a. Catalogo dei programmi (15 minuti) ★
+
+Prima salva con WRITE il suono che ti serve e fai una copia della cartella `~/.jdxi_alchemist`
+(c'è il catalogo). Nella Libreria guarda numero, nome e i quattro toni.
+
+| | Fai | Deve succedere |
+|---|---|---|
+| 6a.1 ★ | JD-Xi › **Leggi i programmi utente (E–H)…** | I numeri scorrono senza salti; alla fine 256 letti (o l'elenco dei non letti); E01, F01, G01, H64 hanno nome e toni del JD-Xi; il JD-Xi resta su H64 |
+| 6a.2 | Subito dopo scegli un programma sul JD-Xi | Nomi del programma e dei toni aggiornati nella finestra |
+| 6a.3 ★ | Dal pannello scegli E01, poi F02 | Ognuno resta con il suo nome e i suoi toni |
+| 6a.4 ★ | Con E01 scelto dal pannello, carica **dall'app** E10 | E10 al suo posto; E01 invariato |
+| 6a.5 ★ | Dal pannello scegli A01, poi C01 | E01 e G01 invariati |
+| 6a.6 | Muovi la rotella Mod fino a zero, poi scegli G01 | Aggiornato G01, non E01 |
+| 6a.7 ★ | Con E01 caricato cambia il tono dell'Analog, dal pannello e poi dall'app | In E01 resta il tono salvato nel JD-Xi; nessuna voce nuova |
+| 6a.8 | Dai un genere a E01, scegli E02 e di nuovo E01 | Il genere resta |
+| 6a.9 | Playlist: un brano con cheat preset; avvialo e, **entro due secondi**, avviane uno senza | L'Analog del secondo resta il suo |
+| 6a.10 | Gira in fretta il Cutoff di Analog nella finestra mentre arrivano le letture | Non torna indietro; fermandoti vale lo stesso valore sul JD-Xi |
+| 6a.11 | Cambia programma cinque volte in fretta, dall'app e dal pannello, poi aspetta tre secondi | Editor e JD-Xi mostrano l'ultimo, senza parti dei precedenti |
+| 6a.12 | Leggi i programmi utente, e a metà premi Annulla; ripeti staccando il cavo | Si ferma; staccando il cavo un avviso lo dice; le voci già lette restano |
 
 ## 6b. Nuovo suono e aiuti (5 minuti)
 

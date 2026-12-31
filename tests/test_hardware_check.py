@@ -42,3 +42,35 @@ def test_the_same_checksum_as_the_editor():
     if data and data[0] == 0xF0:
         data = data[1:-1]
     assert data == hc.rq1((0x19, 0x01, 0x00, 0x00), 0x40)
+
+
+def test_what_the_panel_transmits(monkeypatch):
+    """Each choice on the panel is recognised from the messages it sends."""
+    import mido
+
+    from jdxi_editor.midi.io import program_channel
+
+    def program(lsb, number, channel=15):
+        return [mido.Message("control_change", channel=channel, control=0, value=85),
+                mido.Message("control_change", channel=channel, control=32, value=lsb),
+                mido.Message("program_change", channel=channel, program=number)]
+
+    tone = [mido.Message("program_change", channel=2, program=4)]
+    sent = [program(0, 0) + program(0, 1), program(0, 66), [mido.Message("program_change", channel=15, program=0)],
+            program(64, 0) + tone, tone]
+    session = hc.Session()
+    session.inport = type("Port", (), {"waiting": [], "iter_pending": lambda self: [
+        self.waiting.pop(0) for _ in range(len(self.waiting))]})()
+
+    def answer(prompt=""):
+        if "[s = " in prompt:
+            return "s"
+        session.inport.waiting.extend(sent.pop(0))
+        return ""
+
+    monkeypatch.setattr("builtins.input", answer)
+    monkeypatch.setattr(hc, "receive_settings", lambda _s: 15)
+    hc.from_the_panel(session)
+    assert [r.outcome for r in session.results] == ["OK", "OK", "KO", "KO", "OK"]  # G01: no bank; A01: a tone too
+    assert "ch16 PC 66" in session.results[1].note
+    program_channel.reset()
