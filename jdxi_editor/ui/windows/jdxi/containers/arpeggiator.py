@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QGridLayout, QLabel, QWidget
 
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.ui.widgets.editor.helper import create_button_with_tooltip
-from jdxi_editor.ui.windows.jdxi.panel_look import SectionTitle, apply_look
+from jdxi_editor.ui.windows.jdxi.panel_look import PRINT, SectionTitle, apply_look
 
 
 def _add_header(grid: QGridLayout, text: str, row: int, col: int, span: int):
@@ -17,7 +17,7 @@ def _add_header(grid: QGridLayout, text: str, row: int, col: int, span: int):
 def _add_label(grid: QGridLayout, text: str, row: int, col: int):
     """add a label"""
     label = QLabel(text)
-    label.setStyleSheet(JDXi.UI.Style.LABEL_SUB)
+    label.setStyleSheet(JDXi.UI.Style.LABEL_SUB + PRINT)
     label.setAlignment(Qt.AlignCenter)
     grid.addWidget(label, row, col)
 
