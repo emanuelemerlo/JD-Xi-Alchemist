@@ -5,6 +5,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout
 
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.ui.widgets.label_click import make_label_clickable
+from jdxi_editor.ui.windows.jdxi.panel_look import PRINT
 from picoui.specs.widgets import ButtonSpec
 
 # Fallback tooltips when not using ButtonSpec
@@ -47,7 +48,7 @@ def create_button_row(
 
     # Add label with color based on text
     label = QLabel(text)
-    label.setStyleSheet(JDXi.UI.Style.LABEL_SYNTH_PART)  # every part the same colour
+    label.setStyleSheet(JDXi.UI.Style.LABEL_SYNTH_PART + PRINT)  # printed red, as the rest
     row.addWidget(label)
 
     # Add spacer to push button to right

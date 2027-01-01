@@ -4,7 +4,7 @@ from PySide6.QtWidgets import QButtonGroup, QLabel, QVBoxLayout, QWidget
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.core.synth.type import JDXiSynth
 from jdxi_editor.ui.windows.jdxi.helpers.button_row import create_button_row
-from jdxi_editor.ui.windows.jdxi.panel_look import ROUND_BUTTON, apply_look
+from jdxi_editor.ui.windows.jdxi.panel_look import PRINT, ROUND_BUTTON, apply_look
 from picoui.specs.widgets import ButtonSpec
 from jdxi_editor.i18n import tr
 
@@ -32,7 +32,7 @@ def create_parts_container(
     parts_layout.setSpacing(3)
 
     parts_label = QLabel("Part Select")  # as printed on the JD-Xi panel (and in the manual)
-    parts_label.setStyleSheet(JDXi.UI.Style.PARTS_SELECT)
+    parts_label.setStyleSheet(JDXi.UI.Style.PARTS_SELECT + PRINT)
     parts_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
     parts_layout.addWidget(parts_label)
 

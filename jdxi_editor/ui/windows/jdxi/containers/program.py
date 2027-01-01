@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.i18n import tr
-from jdxi_editor.ui.windows.jdxi.panel_look import apply_look
+from jdxi_editor.ui.windows.jdxi.panel_look import PRINT, apply_look
 
 
 def add_program_container(central_widget, create_program_buttons_row):
@@ -71,7 +71,7 @@ def nav_block(container, label_text: str, down_button, up_button) -> None:
     layout.setSpacing(4)
     label = QLabel(label_text)
     label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-    label.setStyleSheet(JDXi.UI.Style.TRANSPARENT)
+    label.setStyleSheet(PRINT)
     layout.addWidget(label)
     layout.addLayout(nav_row(down_button, up_button))
     layout.addStretch()

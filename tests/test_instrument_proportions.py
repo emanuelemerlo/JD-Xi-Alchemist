@@ -142,3 +142,22 @@ def test_displays_on_solid_black():
     from jdxi_editor.ui.style.editor_style import AppEditorStyle
 
     assert AppEditorStyle.LCD_BG_EDGE == AppEditorStyle.LCD_BG_MID == AppEditorStyle.LCD_BG_GLOW == "#000000"
+
+
+def test_panel_labels_are_printed_in_one_red(window):
+    """They were in three reds, the darkest hard to read on the black panel."""
+    from PySide6.QtWidgets import QLabel
+
+    from jdxi_editor.ui.windows.jdxi.panel_look import PRINT_RED
+
+    printed = {
+        "Part Select", "Digital Synth 1", "Digital Synth 2", "Drums", "Analog Synth",
+        "Arpeggiator", "Program", "Tone", "Down", "Up", "On", "Key Hold", "Vocoder",
+        "Effects", "Cutoff", "Fav.", "MIDI IN:", "MIDI OUT:",
+    }
+    colours = {
+        label.text(): label.palette().windowText().color().name()
+        for label in window.findChildren(QLabel)
+        if label.text() in printed and label.isVisible()  # not the hidden editors' labels
+    }
+    assert colours == dict.fromkeys(printed, PRINT_RED)

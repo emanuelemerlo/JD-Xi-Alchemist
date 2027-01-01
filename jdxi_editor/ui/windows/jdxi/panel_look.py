@@ -35,6 +35,9 @@ from PySide6.QtWidgets import QAbstractButton, QSizePolicy, QWidget
 
 # The panel's print and lights
 PRINT_RED = "#e8321f"  # text and rules printed on the panel
+# The colour of every printed label. Added after a label's own style, whose font
+# stays: a label's rank is told by its type (size, weight, capitals), not by its red
+PRINT = f"color: {PRINT_RED}; background: transparent;"
 DISPLAY_RED = "#ff5a3c"  # the display's text: red, light enough to read on black
 LIGHT_RED = QColor(255, 48, 28)  # a lit button
 LIGHT_CORE = QColor(255, 140, 110)

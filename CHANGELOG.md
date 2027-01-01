@@ -6,6 +6,8 @@ JDXI-Editor) are documented in this file.
 # [Unreleased]
 
 ### Fixes
+- **Main window**: the labels of the panel are all printed in the same red. They were in three, with
+  no meaning to the difference, and the darkest (part names, Vocoder, Effects) was hard to read.
 - **The list of user programs kept the wrong program in a slot**: it knew only the programs
   selected on the JD-Xi. A program loaded from the app, a factory one (A-D), or a control change
   with value 0 or 1 (the mod wheel) could be written over another slot's entry, which could then

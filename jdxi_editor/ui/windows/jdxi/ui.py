@@ -62,6 +62,7 @@ from jdxi_editor.ui.windows.jdxi.containers import (
     create_tone_buttons_row,
 )
 from jdxi_editor.i18n import tr
+from jdxi_editor.ui.windows.jdxi.panel_look import PRINT
 from jdxi_editor.ui.windows.jdxi.window_buttons import add_window_buttons
 
 
@@ -477,10 +478,13 @@ class JDXiWindow(QMainWindow):
         row = QHBoxLayout()
         row.setSpacing(6)
         row.addStretch()  # centred under the wheels
-        row.addWidget(QLabel("MIDI IN:"))
+        midi_in_label, midi_out_label = QLabel("MIDI IN:"), QLabel("MIDI OUT:")
+        for label in (midi_in_label, midi_out_label):
+            label.setStyleSheet(PRINT)  # the same red as the panel's labels
+        row.addWidget(midi_in_label)
         row.addWidget(self.midi_in_indicator)
         row.addSpacing(18)
-        row.addWidget(QLabel("MIDI OUT:"))
+        row.addWidget(midi_out_label)
         row.addWidget(self.midi_out_indicator)
         row.addStretch()
         self.midi_indicator_row = row  # the connection badge joins it (Off-line, …)
