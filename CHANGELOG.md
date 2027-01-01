@@ -3,11 +3,12 @@
 All notable changes to JD-Xi Alchemist (called JD-Xi Studio up to 1.1.0 and, before 1.0, a fork of
 JDXI-Editor) are documented in this file.
 
-# [Unreleased]
+# [1.2.1] - 2027-01-01
+
+Fixes only: the app's list of user programs, which could show a used slot as «probably free» when
+saving on the JD-Xi, and replies arriving late after a program change.
 
 ### Fixes
-- **Main window**: the labels of the panel are all printed in the same red. They were in three, with
-  no meaning to the difference, and the darkest (part names, Vocoder, Effects) was hard to read.
 - **The list of user programs kept the wrong program in a slot**: it knew only the programs
   selected on the JD-Xi. A program loaded from the app, a factory one (A-D), or a control change
   with value 0 or 1 (the mod wheel) could be written over another slot's entry, which could then
@@ -33,6 +34,8 @@ JDXI-Editor) are documented in this file.
   program, if that one had none or was chosen elsewhere.
 - The update notice tells a copy installed with pip to run `pip install -U jdxi-alchemist`
   (it still gave the install from GitHub, from before the package was on PyPI).
+- **Main window**: the labels of the panel are all printed in the same red. They were in three, with
+  no meaning to the difference, and the darkest (part names, Vocoder, Effects) was hard to read.
 
 # [1.2.0] - 2026-12-14
 
