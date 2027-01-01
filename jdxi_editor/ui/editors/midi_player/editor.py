@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
     QSizePolicy,
 )
 
+from jdxi_editor.midi.io.device import play_message
 from jdxi_editor.midi.channel.channel import MidiChannel
 from jdxi_editor.midi.file.trim import trim_midi_file, trim_track
 from jdxi_editor.midi.data.address.address import (
@@ -152,7 +153,7 @@ class MidiFilePlayer(SynthEditor):
         self.midi_total_ticks: int | None = None
         self.midi_port = self.midi_helper.midi_out
         self.transport_controller = TransportController(
-            send=lambda msg: self.midi_helper.midi_out.send_message(msg.bytes()),
+            send=lambda msg: play_message(self.midi_helper, msg.bytes()),
             parent=self,
         )
         self.playback_engine: PlaybackEngine = self.transport_controller.engine

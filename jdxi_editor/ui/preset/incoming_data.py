@@ -25,5 +25,6 @@ class IncomingPresetData:
 
     def clear(self) -> None:
         self.program_number = None
+        self.program_name = None
         self.channel = None
         self.tone_names.clear()

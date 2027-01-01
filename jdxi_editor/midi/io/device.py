@@ -37,6 +37,7 @@ from contextlib import AbstractContextManager
 import time
 from typing import Any, Callable, Iterable, Optional, Sequence, Union
 
+from jdxi_editor.midi.io import program_channel
 from jdxi_editor.midi.io.echo_guard import DEFAULT_ECHO_GUARD, EchoGuard
 from jdxi_editor.midi.io.request_queue import (
     DT1_COMMAND,
@@ -102,6 +103,9 @@ class JDXiDevice:
         self.memory = memory or SynthMemory()
         from jdxi_editor.midi.io.synth_state import SynthState
 
+        from jdxi_editor.midi.io.loaded_program import LoadedProgram
+
+        self.loaded = LoadedProgram()  # the slot loaded, for the program catalogue
         self.state = SynthState()  # what the JD-Xi confirmed, apart from what was sent
         # Shared by default: the scope is per thread, and the input handler
         # and output handler must agree on it
@@ -114,6 +118,9 @@ class JDXiDevice:
         # ~16 ms, to order a request and a write sent one after the other)
         self._sequence = 0
         self._requested: dict[int, tuple[int, float]] = {}  # RQ1 start -> (order, when sent)
+        # what program changes replaced -> the last request made before it: a range
+        # of a part's, or None for the whole program (see is_old_reply)
+        self._replaced: dict[Optional[tuple[int, int]], int] = {}
         self._written: dict[int, tuple[int, int, float]] = {}  # address -> (value, order, when)
         self.clock: Callable[[], float] = time.monotonic
 
@@ -129,15 +136,20 @@ class JDXiDevice:
 
     # --- Traffic ----------------------------------------------------------
 
-    def received(self, message: Sequence[int]) -> None:
+    def received(self, message: Sequence[int], original: Optional[Sequence[int]] = None) -> None:
         """
         A message from the JD-Xi (SysEx with or without F0/F7, or channel data).
 
         A DT1 reply lets the queue send its next request and is recorded in
         memory; a program change replaces the temporary program, so memory is
         cleared.
+
+        :param original: the reply as it came, when *message* is it with the
+            editor's later writes put back (fresh()): those stay to be verified
         """
         data = [int(b) for b in message]
+        if data and 0x80 <= data[0] < SYSEX_START:
+            self.loaded.received(data)
         if _is_program_change(data):
             self._program_changed(data[0] & 0x0F)
             return
@@ -145,22 +157,29 @@ class JDXiDevice:
             return  # other channel messages
         self.requests.notify_reply(data)
         self.memory.record_dt1(data)
-        self.state.received(data)
+        self.state.received(data, original)
 
     def _program_changed(self, channel: int) -> None:
         """Forget what a program change on *channel* replaced (review: a tone
         change on one part used to forget the whole program)."""
-        if channel not in PROGRAM_CHANGE_AREAS:
+        self.requests.ask_again()  # the reply on its way is the previous program's
+        if channel == program_channel.channel():
+            ranges = None  # its Program Ctrl Ch, which may be a part's channel
+        elif channel in PROGRAM_CHANGE_AREAS:
+            ranges = PROGRAM_CHANGE_AREAS[channel]
+        else:
             return  # a channel the JD-Xi does not play
-        ranges = PROGRAM_CHANGE_AREAS[channel]
+        for area in ranges or [None]:
+            self._replaced[area] = self._sequence
         if ranges is None:
             self.memory.clear()
             self._written.clear()
             self.state.program_changed()
             return
         self.memory.forget(ranges)
-        self._written = {k: v for k, v in self._written.items()
-                         if not any(s <= k < e for s, e in ranges)}
+        for address in list(self._written):  # (playback comes here on its own thread)
+            if any(s <= address < e for s, e in ranges):
+                self._written.pop(address, None)
         self.state.program_changed(ranges)
 
     def send_failed(self, message: Sequence[int]) -> None:
@@ -183,6 +202,7 @@ class JDXiDevice:
     def sent(self, message: Sequence[int]) -> None:
         """A message the editor sent: what the synth now holds."""
         data = [int(b) for b in message]
+        self.loaded.sent(data)
         if _is_program_change(data):
             self._program_changed(data[0] & 0x0F)
             return
@@ -201,7 +221,35 @@ class JDXiDevice:
             for offset, value in enumerate(body[11:-1]):
                 self._written[start + offset] = (int(value), order, now)
             if len(self._written) > 4096:  # only recent writes matter
-                self._written = {k: v for k, v in self._written.items() if now - v[2] < 10.0}
+                self._written = {k: v for k, v in list(self._written.items()) if now - v[2] < 10.0}
+
+    def sent_directly(self, message: Sequence[int]) -> None:
+        """A message sent straight to the port (playback, a controller): only
+        what tells which program is loaded, and what it replaced, is noted."""
+        if message and (message[0] == SYSEX_START or message[0] & 0xF0 in (0xB0, PROGRAM_CHANGE_STATUS)):
+            self.loaded.sent(message)
+        if message and _is_program_change(message):
+            self._program_changed(int(message[0]) & 0x0F)
+
+    def is_old_reply(self, message: Sequence[int]) -> bool:
+        """A reply to a request made before a program change replaced what it reads
+        (it holds the previous program's, or part's, bytes). To ask before fresh(), which settles the request."""
+        body = _roland_body(message)
+        if body is None or body[6] != DT1_COMMAND:
+            return False
+        start = address_to_linear(body[7:11])
+        request = self._requested.get(start)
+        if request is None or self.clock() - request[1] > REPLY_WINDOW_S:
+            return False
+        return any(request[0] <= order and (area is None or area[0] <= start < area[1])
+                   for area, order in list(self._replaced.items()))
+
+    def old_reply(self, message: Sequence[int]) -> None:
+        """An old reply (is_old_reply): the queue goes on, nothing is recorded."""
+        body = _roland_body(message)
+        if body is not None:
+            self._requested.pop(address_to_linear(body[7:11]), None)
+        self.requests.notify_reply(message)
 
     def fresh(self, message: Sequence[int]) -> Optional[list]:
         """
@@ -230,6 +278,15 @@ class JDXiDevice:
             return None
         checksum = (128 - sum(body[7:11] + values) % 128) % 128
         return body[:11] + values + [checksum]
+
+
+def play_message(helper: Any, message: Sequence[int]) -> None:
+    """Send a message of a file or pattern being played straight to the port (no
+    per-message logging); a program change in it is taken into account."""
+    device = getattr(helper, "device", None)
+    helper.midi_out.send_message(message)
+    if isinstance(device, JDXiDevice):
+        device.sent_directly(message)
 
 
 def device_for(owner: Any) -> JDXiDevice:

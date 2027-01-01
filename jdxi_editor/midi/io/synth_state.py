@@ -88,16 +88,23 @@ class SynthState:
                 self._pending[start + offset] = int(value) & 0x7F
                 self._different.pop(start + offset, None)
 
-    def received(self, message: Sequence[int]) -> None:
-        """A DT1 from the JD-Xi: confirmed; it settles what was pending there."""
+    def received(self, message: Sequence[int], original: Optional[Sequence[int]] = None) -> None:
+        """A DT1 from the JD-Xi: confirmed; it settles what was pending there.
+
+        *original*: the reply as it came, when bytes written after it was asked for
+        were put back in *message* (JDXiDevice.fresh). It says nothing about those:
+        they stay pending until a later reply, neither confirmed nor different."""
         found = _dt1_payload(message)
         if found is None:
             return
         self.confirmed.record_dt1(message)
         start, values = found
+        came = _dt1_payload(original) if original is not None else None
         with self._lock:
             for offset, value in enumerate(values):
                 linear = start + offset
+                if came is not None and came[1][offset] != value:
+                    continue
                 sent = self._pending.pop(linear, None)
                 if sent is not None and sent != (int(value) & 0x7F):
                     self._different[linear] = (sent, int(value) & 0x7F)

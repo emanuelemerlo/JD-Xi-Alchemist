@@ -6,6 +6,29 @@ JDXI-Editor) are documented in this file.
 # [Unreleased]
 
 ### Fixes
+- **The list of user programs kept the wrong program in a slot**: it knew only the programs
+  selected on the JD-Xi. A program loaded from the app, a factory one (A-D), or a control change
+  with value 0 or 1 (the mod wheel) could be written over another slot's entry, which could then
+  show as «probably free» in Save on the JD-Xi. The slot is now followed both ways, bank included;
+  a program is listed once its name and four tones were all read after it was selected, and not
+  after a tone change on a part. A program with no name read is not listed as «None», and one read
+  again keeps its genre.
+- **Read the user programs (E–H)**: a slot that answered late made the next ones be skipped. Each
+  slot now has its own time and is tried three times; those not read stay as they were in the list
+  and are named at the end. Slots are saved with all their names or not at all, the genre is kept,
+  the reading is quicker, and the names in the windows go on being updated after it.
+- **Changing program while the JD-Xi is answering**: a reply to a request made before the change is
+  the previous program's (or part's) and is no longer taken by the editors, the memory patches are
+  saved from, or the list. With another Program Ctrl Ch than 16, the whole program is forgotten.
+- **A value written while its reading was on the way** is no longer taken for verified: it stays
+  «sent» until the JD-Xi gives it back.
+- A program change that could not be sent leaves what is known of the JD-Xi as it was.
+- **Save on the JD-Xi** says when the save is good but the app's list of programs was not updated.
+- **Library**: Genre and Add to playlist are off, with the reason, for a slot not read yet.
+- The programs of the old `user_programs.json` are added also to a database already in use (once,
+  only those missing); the database applies the same rules on every connection.
+- **Playlist**: a cheat preset waiting to be loaded (2 s after its program) could go onto the next
+  program, if that one had none or was chosen elsewhere.
 - The update notice tells a copy installed with pip to run `pip install -U jdxi-alchemist`
   (it still gave the install from GitHub, from before the package was on PyPI).
 

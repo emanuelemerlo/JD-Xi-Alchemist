@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
 
 from jdxi_editor.core.jdxi import JDXi
 from jdxi_editor.ui.style.editor_style import mark_editor_body
+from jdxi_editor.midi.io.device import play_message
 from jdxi_editor.midi.conversion.note import MidiNoteConverter
 from jdxi_editor.midi.file.controller import (
     MidiFileController,
@@ -1758,7 +1759,7 @@ class PatternSequenceEditor(PatternUI):
     def _send_playback_message(self, msg) -> None:
         """Send straight to the port, like the MIDI File Player (no per-message logging)."""
         if self.midi_helper and self.midi_helper.midi_out:
-            self.midi_helper.midi_out.send_message(msg.bytes())
+            play_message(self.midi_helper, msg.bytes())
 
     def _on_transport_state_changed(self, state: TransportState) -> None:
         """Transport buttons follow the transport, including at the end of the pattern."""

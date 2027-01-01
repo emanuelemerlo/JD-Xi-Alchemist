@@ -132,6 +132,13 @@ class SysExRequestQueue:
                     self._pending.discard(self._awaiting_data)
             self._reply.set()
 
+    def ask_again(self) -> None:
+        """Another program was selected: the request awaiting its reply may be
+        queued again (its reply is the previous program's), not dropped as a duplicate."""
+        with self._cond:
+            if self._awaiting_data is not None:
+                self._pending.discard(self._awaiting_data)
+
     def clear(self) -> int:
         """
         Drop everything not yet sent (e.g. on disconnect); a request awaiting

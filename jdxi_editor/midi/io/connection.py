@@ -116,6 +116,10 @@ class Connection(QObject):
         if state == ONLINE:
             self.ever_online = True
             self.heard()  # it just answered: silence counts from now
+        elif state == OFFLINE:
+            device = getattr(self.helper, "device", None)
+            if device is not None:
+                device.loaded.forget()  # it may come back with another program
         self.changed.emit(state)
 
     def poll(self) -> None:
