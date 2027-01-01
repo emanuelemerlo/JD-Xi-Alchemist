@@ -1,3 +1,19 @@
+What's New in 1.2.1
+===================
+
+Fixes only; updating is advised if you save programs on the JD-Xi from the app.
+
+* **Saving on the JD-Xi**: a slot in use could be shown as «probably free», because the app's list
+  of user programs could keep a program in the wrong slot. The list now follows the slot really
+  loaded. To put right a list made with an earlier version, run **JD-Xi › Read the user programs
+  (E–H)…** once.
+* **Read the user programs (E–H)** no longer skips slots after one that answers late, and names at
+  the end those it could not read.
+* **Changing program**: replies still on their way for the previous program no longer reach the
+  editors or the patches saved.
+* **Playlist**: a cheat preset no longer goes onto the next program when you move on quickly.
+* **Main window**: the labels of the panel are all in the same, clearer red.
+
 What's New in 1.2.0
 ===================
 

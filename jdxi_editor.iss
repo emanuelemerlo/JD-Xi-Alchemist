@@ -6,7 +6,7 @@
 ; that installation; its folder and shortcuts are removed (see [InstallDelete]).
 #define MyAppName "JD-Xi Alchemist"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.2.0"
+  #define MyAppVersion "1.2.1"
 #endif
 #define MyAppPublisher "Emanuele Merlo"
 #define MyAppURL "https://github.com/emanuelemerlo/JD-Xi-Alchemist"
