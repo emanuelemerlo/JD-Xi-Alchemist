@@ -57,6 +57,32 @@ from jdxi_editor.resources import resource_path
 from jdxi_editor.ui.v2.widgets import Card
 
 ACCENT = "#27ae60"
+
+
+# The recipe files keep the template's words (Italian); the editor shows them in the
+# interface's language and keeps the file's word as the menus' data
+def column_titles() -> list[str]:
+    """The names of model.COLUMNS, in the same order."""
+    return [tr("Step"), tr("Step name"), tr("Part"), tr("Group"), tr("Target"), tr("Parameter"),
+            tr("Value type"), tr("Value"), tr("From"), tr("To"), tr("Note")]
+
+
+def kind_title(kind: str) -> str:
+    return {VALUE: tr("value"), RANGE: tr("range"), EAR: tr("by ear")}.get(kind, kind)
+
+
+def part_title(part: str) -> str:
+    return {"EFFETTI": tr("EFFECTS"), "VOCE": tr("VOCAL")}.get(part, part)
+
+
+def part_name(part: str) -> str:
+    """«EFFECTS · Effects (…)»: a part in the menus that say what it is."""
+    names = {"PROG": tr("Program (PROG: COMMON, MAIN, PITCH, OFFSET)"),
+             "EFFETTI": tr("Effects (Effect 1, Effect 2, Delay, Reverb)"),
+             "VOCE": tr("Vocal effect (Auto Pitch, Vocoder)")}
+    return f"{part_title(part)} · {names.get(part) or dict(catalog.vocabulary.PARTS).get(part, part)}"
+
+
 CAPTURE_DELAY_MS = 800  # the editors read the JD-Xi before the values are taken
 TEMPLATE_DIR = Path("resources") / "recipes"
 # The template files in the interface's language (Italian, or English for any other)
@@ -274,7 +300,7 @@ class RecipesEditor(QWidget):
         if not self.info_panel.isVisible():
             self._set_panel(True)  # a row chosen: its explanation
         t = c.target
-        group = f"{t.part}: {t.group}" if t is not None else (c.row.group or tr("Not understood"))
+        group = f"{part_title(t.part)}: {t.group}" if t is not None else (c.row.group or tr("Not understood"))
         name = (t.label if t is not None else c.row.param) or c.row.source or "—"
         note = c.row.note or (c.message if c.status != check.OK else "")
         if c.status == check.EARS:
@@ -747,7 +773,7 @@ class RecipesEditor(QWidget):
         self.detail_counts.setText(tr("{steps} steps · {rows} parameters").format(steps=len(steps), rows=len(recipe.rows)))
         self.detail_steps.clear()
         for number, name, rows in steps:
-            groups = ", ".join(dict.fromkeys(f"{r.part} {r.group}".strip() for r in rows))
+            groups = ", ".join(dict.fromkeys(f"{part_title(r.part)} {r.group}".strip() for r in rows))
             self.detail_steps.addItem(f"{number} · {name or tr('Step {n}').format(n=number)}   —   "
                                       + tr("{n} parameters").format(n=len(rows)) + (f"   ({groups})" if groups else ""))
         self.home_stack.setCurrentWidget(self.detail_card)
@@ -877,8 +903,8 @@ class RecipesEditor(QWidget):
         line.addWidget(_label(tr("Rows without a part are for:"), 12))
         self.default_part = QComboBox()
         self.default_part.addItem(tr("(none)"), "")
-        for code, name in catalog.vocabulary.PARTS:
-            self.default_part.addItem(f"{code} · {name}", code)
+        for code in catalog.PARTS:
+            self.default_part.addItem(part_name(code), code)
         self.default_part.currentIndexChanged.connect(self._recheck)
         line.addWidget(self.default_part)
         line.addStretch()
@@ -954,7 +980,7 @@ class RecipesEditor(QWidget):
                 value = c.target.proto.info.format(c.parsed.value) if c.parsed and c.parsed.kind == "value" and c.target.proto else recipe_value_text(r)
                 if c.parsed and c.parsed.kind == "range":
                     value = f"{t.proto.info.format(c.parsed.lo)}–{t.proto.info.format(c.parsed.hi)}"
-                understood = " · ".join(x for x in (t.part, t.group, r.su, t.label, value) if x)
+                understood = " · ".join(x for x in (part_title(t.part), t.group, r.su, t.label, value) if x)
             items = [read, understood, status_text(c.status) if not c.excluded else tr("excluded"), c.message]
             for col, text in enumerate(items):
                 item = QTableWidgetItem(text)
@@ -1155,7 +1181,7 @@ class RecipesEditor(QWidget):
             su = f" ({c.row.su})" if c.row.su else ""
             current = recipe_apply.current_text(c, self.editors) if t is not None else "—"
             recipe_text = recipe_value_text(c.row)
-            cells = [f"{t.part}: {t.group}" if t else c.row.group, (t.label if t else c.row.param) + su, recipe_text, current, state]
+            cells = [f"{part_title(t.part)}: {t.group}" if t else c.row.group, (t.label if t else c.row.param) + su, recipe_text, current, state]
             for col, text in enumerate(cells):
                 item = QTableWidgetItem(text)
                 if col == 4:
@@ -1317,7 +1343,7 @@ class RecipesEditor(QWidget):
         steps_col.addLayout(step_buttons)
         work.addLayout(steps_col)
         self.ed_table = QTableWidget(0, len(COLUMNS) + 1)
-        self.ed_table.setHorizontalHeaderLabels(COLUMNS + [tr("Check")])
+        self.ed_table.setHorizontalHeaderLabels(column_titles() + [tr("Check")])
         self.ed_table.setStyleSheet(TABLE)
         self.ed_table.verticalHeader().setVisible(False)
         self.ed_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -1414,6 +1440,14 @@ class RecipesEditor(QWidget):
     def editor_has_changes(self) -> bool:
         return self._editor_state() != getattr(self, "_editor_snapshot", None)
 
+    def _titled_combo(self, items: list[str], current: str, title) -> QComboBox:
+        """A menu that shows title(item) and keeps the item, the file's word, as data."""
+        combo = QComboBox()
+        for item in items + ([current] if current and current not in items else []):
+            combo.addItem(title(item), item)
+        combo.setCurrentIndex(max(0, combo.findData(current)))
+        return combo
+
     def _combo(self, items: list[str], current: str, editable: bool = False) -> QComboBox:
         combo = QComboBox()
         combo.setEditable(editable)
@@ -1431,10 +1465,10 @@ class RecipesEditor(QWidget):
             if col in (2, 3, 5, 6):
                 continue
             table.setItem(i, col, QTableWidgetItem(value))
-        part = self._combo(list(catalog.PARTS), row.part)
+        part = self._titled_combo(list(catalog.PARTS), catalog.find_part(row.part) or row.part, part_title)
         group = self._combo(catalog.groups_of(row.part) if row.part in catalog.PARTS else [], row.group)
         param = self._combo(catalog.labels_of(row.part, row.group) if row.part in catalog.PARTS else [], row.param, editable=True)
-        kind = self._combo([VALUE, RANGE, EAR], row.kind)
+        kind = self._titled_combo([VALUE, RANGE, EAR], row.kind, kind_title)
         table.setCellWidget(i, 2, part)
         table.setCellWidget(i, 3, group)
         table.setCellWidget(i, 5, param)
@@ -1443,7 +1477,7 @@ class RecipesEditor(QWidget):
         def part_changed(_=None, part=part, group=group, param=param):
             group.blockSignals(True)
             group.clear()
-            group.addItems(catalog.groups_of(part.currentText()))
+            group.addItems(catalog.groups_of(part.currentData()))
             group.blockSignals(False)
             group_changed(group=group, param=param, part=part)
 
@@ -1451,8 +1485,8 @@ class RecipesEditor(QWidget):
             current = param.currentText()
             param.blockSignals(True)
             param.clear()
-            param.addItems(catalog.labels_of(part.currentText(), group.currentText()))
-            if current in catalog.labels_of(part.currentText(), group.currentText()):
+            param.addItems(catalog.labels_of(part.currentData(), group.currentText()))
+            if current in catalog.labels_of(part.currentData(), group.currentText()):
                 param.setCurrentText(current)
             param.blockSignals(False)
             self._editor_changed()
@@ -1469,6 +1503,8 @@ class RecipesEditor(QWidget):
             def text(col):
                 widget = table.cellWidget(i, col)
                 if isinstance(widget, QComboBox):
+                    if col in (2, 6):  # part and value type: the file's word, not the title shown
+                        return widget.currentData() or ""
                     return widget.currentText().strip()
                 item = table.item(i, col)
                 return item.text().strip() if item else ""
@@ -1809,14 +1845,13 @@ class RecipesEditor(QWidget):
         """Which part to take whole from the JD-Xi ("" if none)."""
         from PySide6.QtWidgets import QInputDialog
 
-        names = {code: name for code, name in catalog.vocabulary.PARTS}
-        items = [f"{code} · {names.get(code, code)}" for code in self.CAPTURE_PARTS]
+        items = [part_name(code) for code in self.CAPTURE_PARTS]
         item, ok = QInputDialog.getItem(
             self, tr("Take the values from the JD-Xi"),
             tr("The editor is empty: which part do you want to take whole, every parameter with its value?"),
             items, 0, False,
         )
-        return item.split(" · ")[0] if ok and item else ""
+        return self.CAPTURE_PARTS[items.index(item)] if ok and item in items else ""
 
     def add_part_rows(self, part: str) -> int:
         """A row for every parameter of *part* (partial 1, drum BD1 where one must be chosen)."""
@@ -1849,7 +1884,7 @@ class RecipesEditor(QWidget):
                 table.setItem(i, 7, QTableWidgetItem(text.split(" / ")[0]))
                 kind = table.cellWidget(i, 6)
                 if isinstance(kind, QComboBox):
-                    kind.setCurrentText(VALUE)
+                    kind.setCurrentIndex(kind.findData(VALUE))
         table.blockSignals(False)
         self._editor_changed()
         self.ed_status.setText(tr("Values taken from the JD-Xi: {n}").format(n=filled))

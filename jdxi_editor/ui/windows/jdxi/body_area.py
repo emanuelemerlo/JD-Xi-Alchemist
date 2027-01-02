@@ -4,14 +4,14 @@ The main window's background around the instrument.
 At its own size the window is the instrument: all body colour. In a bigger
 (maximised) window the instrument keeps its size, centred; the room around it
 was the same body colour, so the instrument had no edge. There the room is a
-darker surface and the instrument a body with rounded corners, a light top edge
-and a soft shadow, as a JD-Xi on a desk.
+darker surface and the instrument a body with square corners, a light top
+edge and a soft shadow, as a JD-Xi on a desk.
 """
 
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF, Qt
-from PySide6.QtGui import QBrush, QColor, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap
+from PySide6.QtGui import QBrush, QColor, QLinearGradient, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QWidget
 
 from jdxi_editor.ui.image.instrument import BODY_COLOR, instrument_body_texture
@@ -20,7 +20,6 @@ SURFACE = "#26262a"  # the room around the instrument (lighter than its black bo
 EDGE = "#38383c"  # the body's outline
 HIGHLIGHT = "#55555a"  # its top edge, lit from above
 PAD = 22  # body around the panel and keys
-RADIUS = 18
 SHADOW = 14  # how far the shadow spreads
 SIDE = 9  # the red sides at the body's ends
 
@@ -77,14 +76,9 @@ class BodyArea(QWidget):
             alpha = int(70 * (1 - step / SHADOW) ** 2) + 6
             painter.setBrush(QColor(0, 0, 0, alpha))
             ring = body.adjusted(-step, -step + 4, step, step + 4)
-            painter.drawRoundedRect(ring, RADIUS + step, RADIUS + step)
-        path = QPainterPath()
-        path.addRoundedRect(body, RADIUS, RADIUS)
-        painter.fillPath(path, self._grain_brush())
-        painter.save()
-        painter.setClipPath(path)
+            painter.drawRoundedRect(ring, step, step)
+        painter.fillRect(body, self._grain_brush())
         self._paint_sides(painter, body)
-        painter.restore()
         # the outline, its top edge lit from above
         outline = QLinearGradient(body.topLeft(), body.bottomLeft())
         outline.setColorAt(0.0, QColor(HIGHLIGHT))
@@ -92,7 +86,7 @@ class BodyArea(QWidget):
         outline.setColorAt(1.0, QColor("#2a2a2d"))
         painter.setBrush(Qt.BrushStyle.NoBrush)
         painter.setPen(QPen(QBrush(outline), 1.2))
-        painter.drawPath(path)
+        painter.drawRect(body)
 
 
 __all__ = ["BodyArea", "BODY_COLOR"]

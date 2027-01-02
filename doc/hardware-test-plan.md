@@ -322,7 +322,7 @@ Ripeti 4.1, 4.5, 4.7, 6.1 e 8.1 su ogni schermo che usi (es. 1080p al 125%, 2496
 | 12.2 | Testo leggibile, manopole usabili col mouse (sullo schermo basso sono più piccole) |
 | 12.3 | Scorrimento verticale al massimo in Digital, Analog e Pattern, e breve |
 | 12.4 | Preferenze › Dimensione del testo: Grande, poi Più grande (riavvia ogni volta) | Il testo cresce, manopole e grafici no; nel pannello dei preset menu, ricerca e scheda della categoria non sono tagliati; i display LCD crescono con il testo; nessuno scorrimento orizzontale |
-| 12.5 | Massimizza la finestra principale | Lo strumento resta della sua misura, al centro, con un corpo dagli angoli arrotondati e un bordo su un fondo più scuro; tornando alla misura normale il bordo sparisce |
+| 12.5 | Massimizza la finestra principale | Lo strumento resta della sua misura, al centro, con un corpo dagli angoli vivi e un bordo su un fondo più scuro; tornando alla misura normale il bordo sparisce |
 
 ---
 

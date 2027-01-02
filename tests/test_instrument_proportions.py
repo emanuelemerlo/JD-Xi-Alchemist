@@ -161,3 +161,21 @@ def test_panel_labels_are_printed_in_one_red(window):
         if label.text() in printed and label.isVisible()  # not the hidden editors' labels
     }
     assert colours == dict.fromkeys(printed, PRINT_RED)
+
+
+def test_the_maximised_body_has_square_corners(window):
+    """As the instrument's: the body's own pixels reach its corners (they were rounded off)."""
+    from jdxi_editor.ui.windows.jdxi.body_area import SURFACE
+
+    window.resize(window.width() + 600, window.height() + 300)
+    for _ in range(10):
+        _APP.processEvents()
+    area = window.centralWidget()
+    body = area.body_rect().toRect()
+    image = area.grab().toImage()
+    ratio = image.devicePixelRatio()
+    for x, y in ((body.left() + 3, body.top() + 3), (body.right() - 3, body.top() + 3),
+                 (body.left() + 3, body.bottom() - 3), (body.right() - 3, body.bottom() - 3)):
+        colour = image.pixelColor(round(x * ratio), round(y * ratio))
+        assert colour.red() > 2 * colour.blue() and colour.name() != SURFACE  # the red sides, up to the corner
+    window.fit_to_instrument()
