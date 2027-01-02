@@ -259,7 +259,7 @@ def check_row(row: Row, default_part: str = "") -> Checked:
         part_text = default_part
     part = catalog.find_part(part_text) if part_text else None
     if part is None:
-        return Checked(row, FIX, tr("Unknown part \"{part}\": use AN, D1, D2, DR, PROG, EFFETTI, VOCE or ARP.").format(part=part_text)
+        return Checked(row, FIX, tr("Unknown part \"{part}\": use AN, D1, D2, DR, PROG, EFFECTS, VOCAL or ARP.").format(part=part_text)
                        if part_text else tr("The part is missing."))
     target, guesses = catalog.find_loose(part, group, row.param)
     status, message = OK, ""

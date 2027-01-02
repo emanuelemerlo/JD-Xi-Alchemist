@@ -355,8 +355,8 @@
         </message>
         <message>
             <location filename="../../jdxi_editor/i18n/ui_strings.py" line="26" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="488" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1280" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="514" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1306" />
             <source>Description</source>
             <translation>Descrizione</translation>
         </message>
@@ -376,7 +376,7 @@
         <message>
             <location filename="../../jdxi_editor/i18n/ui_strings.py" line="26" />
             <location filename="../../jdxi_editor/ui/v2/programs.py" line="214" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="483" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="509" />
             <source>Name</source>
             <translation>Nome</translation>
         </message>
@@ -450,6 +450,7 @@
         </message>
         <message>
             <location filename="../../jdxi_editor/midi/io/controller_assignments.py" line="40" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="67" />
             <source>Note</source>
             <translation>Nota</translation>
         </message>
@@ -521,7 +522,7 @@
         </message>
         <message>
             <location filename="../../jdxi_editor/recipes/check.py" line="262" />
-            <source>Unknown part "{part}": use AN, D1, D2, DR, PROG, EFFETTI, VOCE or ARP.</source>
+            <source>Unknown part "{part}": use AN, D1, D2, DR, PROG, EFFECTS, VOCAL or ARP.</source>
             <translation>Parte sconosciuta "{part}": usa AN, D1, D2, DR, PROG, EFFETTI, VOCE o ARP.</translation>
         </message>
         <message>
@@ -554,8 +555,8 @@
             <location filename="../../jdxi_editor/ui/dialogs/report.py" line="229" />
             <location filename="../../jdxi_editor/ui/v2/ab_compare.py" line="961" />
             <location filename="../../jdxi_editor/ui/v2/randomize_dialog.py" line="104" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="453" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="384" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="479" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="410" />
             <location filename="../../jdxi_editor/ui/v2/write_wizard.py" line="382" />
             <location filename="../../jdxi_editor/ui/windows/jdxi/window_buttons.py" line="124" />
             <location filename="../../jdxi_editor/ui/windows/selftest.py" line="788" />
@@ -1748,8 +1749,8 @@ Maiusc+clic: aggiungi/togli la nota scelta · Clic destro: modifica le note</tra
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/editors/preset/editor.py" line="356" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="483" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1286" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="509" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1312" />
             <source>Category</source>
             <translation>Categoria</translation>
         </message>
@@ -3967,7 +3968,7 @@ Maiusc+clic: aggiungi/togli la nota scelta · Clic destro: modifica le note</tra
             <location filename="../../jdxi_editor/ui/v2/effects.py" line="460" />
             <location filename="../../jdxi_editor/ui/v2/names.py" line="16" />
             <location filename="../../jdxi_editor/ui/windows/jdxi/controller_hookup.py" line="126" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="380" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="381" />
             <source>Effects</source>
             <translation>Effetti</translation>
         </message>
@@ -4397,8 +4398,8 @@ Maiusc+clic: aggiungi/togli la nota scelta · Clic destro: modifica le note</tra
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/history.py" line="506" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="547" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="905" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="573" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="931" />
             <location filename="../../jdxi_editor/ui/v2/write_wizard.py" line="288" />
             <location filename="../../jdxi_editor/ui/v2/write_wizard.py" line="312" />
             <location filename="../../jdxi_editor/ui/v2/write_wizard.py" line="353" />
@@ -4460,10 +4461,10 @@ Maiusc+clic: aggiungi/togli la nota scelta · Clic destro: modifica le note</tra
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/names.py" line="24" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="134" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="152" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1039" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="268" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="160" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="178" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1065" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="294" />
             <source>Recipes</source>
             <translation>Ricette</translation>
         </message>
@@ -5007,7 +5008,7 @@ Per tenerle, salvale ora in un file: potrai caricarlo e inviarlo al JD-Xi in seg
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/players.py" line="462" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="383" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="384" />
             <source>Playback</source>
             <translation>Riproduzione</translation>
         </message>
@@ -5170,6 +5171,7 @@ Per tenerle, salvale ora in un file: potrai caricarlo e inviarlo al JD-Xi in seg
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/players.py" line="341" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="66" />
             <location filename="../../jdxi_editor/ui/windows/selftest.py" line="754" />
             <location filename="../../jdxi_editor/ui/windows/selftest.py" line="315" />
             <source>Step</source>
@@ -5633,9 +5635,9 @@ Per tenerle, salvale ora in un file: potrai caricarlo e inviarlo al JD-Xi in seg
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/programs.py" line="453" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="449" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1362" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="383" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="475" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1388" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="409" />
             <source>Export…</source>
             <translation>Esporta…</translation>
         </message>
@@ -5760,9 +5762,9 @@ Per tenerle, salvale ora in un file: potrai caricarlo e inviarlo al JD-Xi in seg
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/programs.py" line="852" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="363" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="445" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="381" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="389" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="471" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="407" />
             <source>Edit</source>
             <translation>Modifica</translation>
         </message>
@@ -5975,158 +5977,222 @@ Per tenerle, salvale ora in un file: potrai caricarlo e inviarlo al JD-Xi in seg
             <translation>del partial {n}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="121" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="93" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1150" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="66" />
+            <source>Step name</source>
+            <translation>Nome del passo</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="66" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="599" />
+            <source>Part</source>
+            <translation>Parte</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="66" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1090" />
+            <source>Group</source>
+            <translation>Gruppo</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="66" />
+            <source>Target</source>
+            <translation>Su</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="66" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1090" />
+            <source>Parameter</source>
+            <translation>Parametro</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="67" />
+            <source>Value type</source>
+            <translation>Tipo di valore</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="67" />
+            <source>Value</source>
+            <translation>Valore</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="67" />
+            <source>From</source>
+            <translation>Da</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="67" />
+            <source>To</source>
+            <translation>A</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="80" />
+            <source>Program (PROG: COMMON, MAIN, PITCH, OFFSET)</source>
+            <translation>Programma (PROG: COMMON, MAIN, PITCH, OFFSET)</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="81" />
+            <source>Effects (Effect 1, Effect 2, Delay, Reverb)</source>
+            <translation>Effetti (Effect 1, Effect 2, Delay, Reverb)</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="82" />
+            <source>Vocal effect (Auto Pitch, Vocoder)</source>
+            <translation>Effetto voce (Auto Pitch, Vocoder)</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="147" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="71" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="119" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1176" />
             <source>by ear</source>
             <translation>a orecchio</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="158" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="184" />
             <source>Back to the library of recipes (Esc)</source>
             <translation>Torna alla libreria delle ricette (Esc)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="165" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="191" />
             <source>Details</source>
             <translation>Dettagli</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="167" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="193" />
             <source>Show or hide the panel on the right, that explains what is chosen</source>
             <translation>Mostra o nasconde il pannello a destra, che spiega ciò che è selezionato</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="195" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="427" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="221" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="453" />
             <source>RECIPE</source>
             <translation>RICETTA</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="326" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="352" />
             <source>Import recipe…</source>
             <translation>Importa ricetta…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="327" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="353" />
             <source>A recipe file: the template filled in (by an AI or by hand), a .csv, a text, a PDF; every row is checked before it is kept</source>
             <translation>Un file di ricetta: il modello compilato (da un'IA o a mano), un .csv, un testo, un PDF; ogni riga viene controllata prima di tenerla</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="331" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="357" />
             <source>With an AI, from scratch, from a document or from a pasted text</source>
             <translation>Con un'IA, da zero, da un documento o da un testo incollato</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="340" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="366" />
             <source>Search…</source>
             <translation>Cerca…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="360" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="381" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="386" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="407" />
             <source>Open</source>
             <translation>Apri</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="361" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="387" />
             <source>The guide: step by step on the JD-Xi</source>
             <translation>La guida: passo per passo sul JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="366" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="392" />
             <source>Duplicate, export, delete</source>
             <translation>Duplica, esporta, elimina</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="413" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="439" />
             <source>Import a recipe…</source>
             <translation>Importa una ricetta…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="415" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="441" />
             <source>Create a new recipe</source>
             <translation>Crea una nuova ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="442" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="468" />
             <source>Open the guide</source>
             <translation>Apri la guida</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="443" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="469" />
             <source>Step by step: the recipe's values next to the JD-Xi's; nothing is sent until you set it</source>
             <translation>Passo per passo: i valori della ricetta accanto a quelli del JD-Xi; non viene inviato nulla finché non lo imposti</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="447" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="382" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="473" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="408" />
             <source>Duplicate</source>
             <translation>Duplica</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="451" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="383" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="477" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="409" />
             <source>Delete…</source>
             <translation>Elimina…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="454" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="480" />
             <source>Back to the start: no recipe chosen</source>
             <translation>Torna all'inizio: nessuna ricetta scelta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="474" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="500" />
             <source>NEW RECIPE</source>
             <translation>NUOVA RICETTA</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="477" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="503" />
             <source>Needed to save it; an imported file brings its own</source>
             <translation>Serve per salvarla; un file importato porta il suo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="496" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="522" />
             <source>FROM SCRATCH</source>
             <translation>DA ZERO</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="499" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="525" />
             <source>Continue in the editor</source>
             <translation>Continua nell'editor</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="505" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="531" />
             <source>FROM A DOCUMENT</source>
             <translation>DA UN DOCUMENTO</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="508" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="534" />
             <source>Choose a file…</source>
             <translation>Scegli un file…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="517" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="543" />
             <source>Template .xlsx…</source>
             <translation>Modello .xlsx…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="519" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="545" />
             <source>Template .csv…</source>
             <translation>Modello .csv…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="521" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="547" />
             <source>Parameter list .csv…</source>
             <translation>Elenco parametri .csv…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="529" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="555" />
             <source>FROM A TEXT</source>
             <translation>DA UN TESTO</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="531" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="557" />
             <source>…or paste a table copied from a document or a web page, e.g.
 TONE: FILTER	Cutoff	55–65
 TONE: FILTER	Cutoff KF	+50</source>
@@ -6135,307 +6201,322 @@ TONE: FILTER	Cutoff	55–65
 TONE: FILTER	Cutoff KF	+50</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="534" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="560" />
             <source>Read the text</source>
             <translation>Leggi il testo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="560" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="586" />
             <source>WITH AN AI</source>
             <translation>CON UN'IA</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="566" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="592" />
             <source>e.g. the lead of «Jungle Gardenia» by Peter Gabriel: soft, flute-like, legato, with vibrato</source>
             <translation>es. il lead di «Jungle Gardenia» di Peter Gabriel: morbido, flautato, legato, con vibrato</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="589" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="615" />
             <source>Copy the request</source>
             <translation>Copia la richiesta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="590" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="616" />
             <source>The sound, the part, the format, the rules and the list of the parameters the AI may set</source>
             <translation>Il suono, la parte, il formato, le regole e l'elenco dei parametri che l'IA può impostare</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="593" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="619" />
             <source>Save the request…</source>
             <translation>Salva la richiesta…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="594" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="620" />
             <source>As a text file, to attach to the chat</source>
             <translation>Come file di testo, da allegare alla chat</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="596" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="622" />
             <source>Paste the answer</source>
             <translation>Incolla la risposta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="597" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="623" />
             <source>Reads the AI's answer from the clipboard (the CSV in it)</source>
             <translation>Legge la risposta dell'IA dagli appunti (il CSV che contiene)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="618" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="644" />
             <source>Request copied: paste it into the AI's chat.</source>
             <translation>Richiesta copiata: incollala nella chat dell'IA.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="842" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="868" />
             <source>Pasted recipe</source>
             <translation>Ricetta incollata</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="852" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1897" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="330" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="256" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="878" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1932" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="356" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="282" />
             <source>New recipe</source>
             <translation>Nuova ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="879" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="905" />
             <source>(none)</source>
             <translation>(nessuna)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="907" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="933" />
             <source>Correct in the editor</source>
             <translation>Correggi nell'editor</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="909" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="935" />
             <source>Exclude the rows to fix and import</source>
             <translation>Escludi le righe da correggere e importa</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="911" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="937" />
             <source>Import the recipe</source>
             <translation>Importa la ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1052" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1078" />
             <source>Edit the recipe</source>
             <translation>Modifica la ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1076" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1102" />
             <source>Set the missing values of the step</source>
             <translation>Imposta i valori mancanti del passo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1078" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1104" />
             <source>Read the JD-Xi again</source>
             <translation>Rileggi il JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1080" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1106" />
             <source>Next step</source>
             <translation>Passo successivo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1087" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1113" />
             <source>To keep the sound, save the program on the JD-Xi with [Menu/Write] (the JD-Xi cannot be written to via MIDI); the recipe suggests user program {program}.</source>
             <translation>Per conservare il suono salva il programma sul JD-Xi con [Menu/Write] (via MIDI non si può scrivere nella sua memoria); la ricetta suggerisce il programma utente {program}.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1239" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1265" />
             <source>recipe</source>
             <translation>ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1285" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1311" />
             <source>Lead, Pad, Bass…</source>
             <translation>Lead, Pad, Basso…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1297" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1323" />
             <source>Double-click a step to rename it</source>
             <translation>Doppio clic su un passo per rinominarlo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1340" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1366" />
             <source>Add row</source>
             <translation>Aggiungi riga</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1342" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1368" />
             <source>Remove row</source>
             <translation>Togli riga</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1359" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1815" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1385" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1850" />
             <source>Take the values from the JD-Xi</source>
             <translation>Prendi i valori dal JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1360" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1386" />
             <source>Writes in each row the value the parameter has now</source>
             <translation>Scrive in ogni riga il valore che il parametro ha adesso</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1364" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1390" />
             <source>Try the recipe</source>
             <translation>Prova la ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1366" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1392" />
             <source>Save recipe</source>
             <translation>Salva ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1368" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1732" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1394" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1768" />
             <source>Save as…</source>
             <translation>Salva con nome…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1369" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1395" />
             <source>Save as a new recipe, the original as it was</source>
             <translation>Salva come nuova ricetta, l'originale resta com'era</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1371" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1716" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1397" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1752" />
             <source>Undo changes</source>
             <translation>Annulla modifiche</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1372" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1398" />
             <source>Back to the recipe as it was saved</source>
             <translation>Torna alla ricetta com'era salvata</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1803" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1839" />
             <source>Reading the JD-Xi…</source>
             <translation>Lettura dal JD-Xi…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1816" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1851" />
             <source>The editor is empty: which part do you want to take whole, every parameter with its value?</source>
             <translation>L'editor è vuoto: quale parte vuoi prendere per intero, ogni parametro con il suo valore?</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1898" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1933" />
             <source>Check before importing</source>
             <translation>Controllo prima dell'importazione</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1899" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="251" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1934" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="277" />
             <source>Guide</source>
             <translation>Guida</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1900" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="263" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1935" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="289" />
             <source>Editor</source>
             <translation>Editor</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1918" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1953" />
             <source>Recipe not saved</source>
             <translation>Ricetta non salvata</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1919" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1954" />
             <source>The changes to this recipe are not saved. Leave the editor anyway?</source>
             <translation>Le modifiche a questa ricetta non sono salvate. Uscire comunque dall'editor?</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="92" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="71" />
+            <source>value</source>
+            <translation>valore</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="71" />
+            <source>range</source>
+            <translation>intervallo</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="75" />
+            <source>EFFECTS</source>
+            <translation>EFFETTI</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="75" />
+            <source>VOCAL</source>
+            <translation>VOCE</translation>
+        </message>
+        <message>
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="118" />
             <source>recognized</source>
             <translation>riconosciuta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="92" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="118" />
             <source>to confirm</source>
             <translation>da confermare</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="92" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="118" />
             <source>to fix</source>
             <translation>da correggere</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="157" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="183" />
             <source>All recipes</source>
             <translation>Tutte le ricette</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="245" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1320" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="271" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1346" />
             <source>Check</source>
             <translation>Controllo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="245" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="271" />
             <source>What the editor understood</source>
             <translation>Cosa ha capito l'editor</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="246" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="272" />
             <source>Each row of the file, as read and as understood. Recognized: ready. To confirm: a likely meaning, choose it. To fix: not understood, correct it or exclude it. By ear: the recipe says to tune it listening. Choose a row to see its explanation here.</source>
             <translation>Ogni riga del file, come è stata letta e come è stata capita. Riconosciuta: pronta. Da confermare: c'è un significato probabile, sceglilo. Da correggere: non capita, correggila o escludila. A orecchio: la ricetta dice di regolarla ascoltando. Scegli una riga per vederne qui la spiegazione.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="277" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="303" />
             <source>Not understood</source>
             <translation>Non capita</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="281" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1193" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="307" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1219" />
             <source>Values "by ear" are not set automatically: the editor opens the control and leaves the tuning to you.</source>
             <translation>I valori "a orecchio" non vengono impostati in automatico: l'editor apre il controllo e lascia a te la regolazione.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="324" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="350" />
             <source>MY RECIPES</source>
             <translation>LE MIE RICETTE</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="497" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="523" />
             <source>The editor: Part, Group and Parameter have menus with only the names that exist, and every row is checked while you write.</source>
             <translation>L'editor: Parte, Gruppo e Parametro hanno menu con i soli nomi che esistono, e ogni riga viene controllata mentre scrivi.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="506" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="532" />
             <source>A filled-in template, a .csv, a Markdown or text file, a PDF: each row is read and checked before it becomes the recipe.</source>
             <translation>Un modello compilato, un .csv, un file Markdown o di testo, un PDF: ogni riga viene letta e controllata prima di diventare la ricetta.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="513" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="539" />
             <source>No document yet? The template: menus with the valid names, a sheet with every parameter and the Jungle Gardenia lead as an example.</source>
             <translation>Nessun documento? Il modello: menu con i nomi validi, un foglio con tutti i parametri e il lead di Jungle Gardenia come esempio.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="537" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="563" />
             <source>From PDFs and texts only the lines that look like Group · Parameter · Value are taken; the rest is kept as notes.</source>
             <translation>Dai PDF e dai testi l'editor prende solo le righe che sembrano Gruppo · Parametro · Valore; il resto lo conserva come note.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="564" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="590" />
             <source>Which sound should the JD-Xi reproduce?</source>
             <translation>Quale suono deve riprodurre il JD-Xi?</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="573" />
-            <source>Part</source>
-            <translation>Parte</translation>
-        </message>
-        <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="575" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="601" />
             <source>as the AI chooses</source>
             <translation>a scelta dell'IA</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="585" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="611" />
             <source>1. Copy the request and paste it into an AI's chat (Claude, ChatGPT…).
 2. Copy its answer and paste it here: every row is checked.
 3. Import, then fine-tune by ear with the guide and save.</source>
@@ -6444,552 +6525,542 @@ TONE: FILTER	Cutoff KF	+50</translation>
 3. Importa, poi rifinisci a orecchio con la guida e salva.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="622" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="648" />
             <source>Save the request</source>
             <translation>Salva la richiesta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="624" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="650" />
             <source>Text (*.txt *.md)</source>
             <translation>Testo (*.txt *.md)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="635" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="661" />
             <source>The clipboard is empty: copy the AI's answer first.</source>
             <translation>Gli appunti sono vuoti: copia prima la risposta dell'IA.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="641" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="667" />
             <source>No recipe in the clipboard: copy the AI's whole answer (the CSV in it).</source>
             <translation>Negli appunti non c'è una ricetta: copia tutta la risposta dell'IA (con il CSV).</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="682" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="708" />
             <source>No recipes yet: import one, or create a new one.</source>
             <translation>Ancora nessuna ricetta: importane una, o creane una nuova.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="782" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="808" />
             <source>Delete recipe</source>
             <translation>Elimina ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="810" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="836" />
             <source>Save template</source>
             <translation>Salva il modello</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="818" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="826" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="844" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="852" />
             <source>Import a recipe</source>
             <translation>Importa una ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="819" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="845" />
             <source>Recipes (*.xlsx *.csv *.md *.txt *.pdf *.json)</source>
             <translation>Ricette (*.xlsx *.csv *.md *.txt *.pdf *.json)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="844" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="870" />
             <source>pasted text</source>
             <translation>testo incollato</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="877" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="903" />
             <source>Rows without a part are for:</source>
             <translation>Le righe senza parte sono per:</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="891" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="917" />
             <source>Row read in the file</source>
             <translation>Riga letta nel file</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="891" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="917" />
             <source>Understood</source>
             <translation>L'editor ha capito</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="891" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1064" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="917" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1090" />
             <source>Status</source>
             <translation>Stato</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="891" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="917" />
             <source>Explanation</source>
             <translation>Spiegazione</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="891" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="917" />
             <source>Action</source>
             <translation>Azione</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="985" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1011" />
             <source>Use</source>
             <translation>Usa</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="990" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1016" />
             <source>Fine</source>
             <translation>Va bene così</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="993" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1019" />
             <source>Include</source>
             <translation>Includi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="993" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1019" />
             <source>Exclude</source>
             <translation>Escludi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1064" />
-            <source>Group</source>
-            <translation>Gruppo</translation>
-        </message>
-        <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1064" />
-            <source>Parameter</source>
-            <translation>Parametro</translation>
-        </message>
-        <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1064" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1090" />
             <source>Recipe</source>
             <translation>Ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1064" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1090" />
             <source>On the JD-Xi</source>
             <translation>Sul JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1064" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1090" />
             <source>Actions</source>
             <translation>Azioni</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1103" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1129" />
             <source>To keep the sound, save the program on the JD-Xi with [Menu/Write] (the JD-Xi cannot be written to via MIDI).</source>
             <translation>Per conservare il suono salva il programma sul JD-Xi con [Menu/Write] (via MIDI non si può scrivere nella sua memoria).</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1171" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1197" />
             <source>Go to the control</source>
             <translation>Vai al controllo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1183" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1209" />
             <source>All values of the step are set</source>
             <translation>Tutti i valori del passo sono impostati</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1274" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1300" />
             <source>Title</source>
             <translation>Titolo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1274" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1300" />
             <source>Starting tone</source>
             <translation>Tono di partenza</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1274" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1300" />
             <source>User program</source>
             <translation>Programma utente</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1292" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1318" />
             <source>STEPS</source>
             <translation>PASSI</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1305" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1331" />
             <source>Add a step</source>
             <translation>Aggiungi un passo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1306" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1332" />
             <source>Duplicate the step</source>
             <translation>Duplica il passo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1307" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1333" />
             <source>Move the step up</source>
             <translation>Sposta su il passo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1308" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1334" />
             <source>Move the step down</source>
             <translation>Sposta giù il passo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1309" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1335" />
             <source>Delete the step and its rows</source>
             <translation>Elimina il passo e le sue righe</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1337" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1363" />
             <source>The menus show only what exists: choosing the part AN, the group offers COMMON, OSC, PITCH, FILTER, AMP, LFO, and the parameter shows its range. The check is the same as for imported files, while you write.</source>
             <translation>I menu mostrano solo ciò che esiste: scegliendo la parte AN, il gruppo offre COMMON, OSC, PITCH, FILTER, AMP, LFO, e il parametro mostra il suo intervallo. Il controllo è lo stesso dell'importazione da file, ma qui gira mentre scrivi.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1344" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1370" />
             <source>Rows</source>
             <translation>Righe</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1348" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1374" />
             <source>Duplicate the rows</source>
             <translation>Duplica le righe</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1349" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1375" />
             <source>Move up</source>
             <translation>Sposta su</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1350" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1376" />
             <source>Move down</source>
             <translation>Sposta giù</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1352" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1378" />
             <source>Copy the rows (Ctrl+C)</source>
             <translation>Copia le righe (Ctrl+C)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1353" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1379" />
             <source>Paste rows (Ctrl+V)</source>
             <translation>Incolla righe (Ctrl+V)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1516" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1552" />
             <source>No rows yet: «Add row» to start</source>
             <translation>Ancora nessuna riga: «Aggiungi riga» per iniziare</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1689" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1725" />
             <source>No rows in the clipboard</source>
             <translation>Negli appunti non ci sono righe</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1716" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1752" />
             <source>Undo the changes not saved?</source>
             <translation>Annullare le modifiche non salvate?</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1732" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1768" />
             <source>Name of the new recipe:</source>
             <translation>Nome della nuova ricetta:</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1859" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1894" />
             <source>A name is needed to save the recipe.</source>
             <translation>Per salvare la ricetta serve un nome.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1874" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1909" />
             <source>Export the recipe</source>
             <translation>Esporta la ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1875" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1910" />
             <source>Excel (*.xlsx);;CSV (*.csv);;Markdown (*.md)</source>
             <translation>Excel (*.xlsx);;CSV (*.csv);;Markdown (*.md)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="251" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="277" />
             <source>Step by step</source>
             <translation>Passo per passo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="252" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="278" />
             <source>Set the values of each step (one by one or all the missing ones), listen, then go to the next step. Choose a row to see the recipe's note for it.</source>
             <translation>Imposta i valori di ogni passo (uno alla volta o tutti quelli mancanti), ascolta, poi passa al successivo. Scegli una riga per vedere la nota della ricetta.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="285" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="311" />
             <source>Recipe: {value}</source>
             <translation>Ricetta: {value}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="628" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="654" />
             <source>Request saved in {path}.</source>
             <translation>Richiesta salvata in {path}.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="728" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="754" />
             <source>No recipes yet</source>
             <translation>Ancora nessuna ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="728" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="754" />
             <source>Choose a recipe</source>
             <translation>Scegli una ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="730" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="756" />
             <source>A recipe says, step by step, which parameters to set and to what value. Create one from scratch, from a document or from a pasted text.</source>
             <translation>Una ricetta dice, passo per passo, quali parametri impostare e a che valore. Creane una da zero, da un documento o da un testo incollato.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="732" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="758" />
             <source>The recipes are on the left: choose one to see it here, or create a new one.</source>
             <translation>Le ricette sono a sinistra: scegline una per vederla qui, o creane una nuova.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="747" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="773" />
             <source>{steps} steps · {rows} parameters</source>
             <translation>{steps} passi · {rows} parametri</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="796" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1733" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="822" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1769" />
             <source>{title} (copy)</source>
             <translation>{title} (copia)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="938" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="964" />
             <source>Check of "{name}"</source>
             <translation>Controllo di "{name}"</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="940" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="966" />
             <source>{ok} recognized · {confirm} to confirm · {fix} to fix · {ear} by ear · {notes} lines kept as notes</source>
             <translation>{ok} riconosciute · {confirm} da confermare · {fix} da correggere · {ear} a orecchio · {notes} righe tenute come note</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="958" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="984" />
             <source>excluded</source>
             <translation>esclusa</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1154" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1180" />
             <source>to set</source>
             <translation>da impostare</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1168" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1194" />
             <source>Set</source>
             <translation>Imposta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1547" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1583" />
             <source>All steps ({n})</source>
             <translation>Tutti i passi ({n})</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1635" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1671" />
             <source>Delete step</source>
             <translation>Elimina passo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1683" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1719" />
             <source>{n} rows copied</source>
             <translation>{n} righe copiate</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1699" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1735" />
             <source>{n} rows pasted</source>
             <translation>{n} righe incollate</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1746" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1782" />
             <source>Saved as «{title}»</source>
             <translation>Salvata come «{title}»</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1784" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1820" />
             <source>No row to fill: add rows with Part, Group and Parameter, or choose a part to take whole.</source>
             <translation>Nessuna riga da compilare: aggiungi righe con Parte, Gruppo e Parametro, oppure scegli una parte da prendere per intero.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1855" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1890" />
             <source>Values taken from the JD-Xi: {n}</source>
             <translation>Valori presi dal JD-Xi: {n}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1866" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1901" />
             <source>Saved in the library: {path}</source>
             <translation>Salvata nella libreria: {path}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="256" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="282" />
             <source>Three ways to start</source>
             <translation>Tre modi per iniziare</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="257" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="283" />
             <source>From scratch: the editor, with menus that offer only what exists. From a document: a filled-in template, a .csv, a text or a PDF. From a text: a table copied from a page. Whichever you choose, every row is checked before the recipe is kept; the name can wait until it is saved.</source>
             <translation>Da zero: l'editor, con menu che offrono solo ciò che esiste. Da un documento: un modello compilato, un .csv, un testo o un PDF. Da un testo: una tabella copiata da una pagina. In ogni caso ogni riga viene controllata prima di tenere la ricetta; il nome può aspettare fino al salvataggio.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="287" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="313" />
             <source>On the JD-Xi: {value}</source>
             <translation>Sul JD-Xi: {value}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="623" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="649" />
             <source>JD-Xi recipe request.txt</source>
             <translation>Richiesta ricetta JD-Xi.txt</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="680" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="706" />
             <source>No recipe matches «{text}».</source>
             <translation>Nessuna ricetta corrisponde a «{text}».</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="738" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="764" />
             <source>created {date}</source>
             <translation>creata il {date}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="740" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="766" />
             <source>changed {date}</source>
             <translation>modificata il {date}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="742" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="768" />
             <source>from {tone}</source>
             <translation>da {tone}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="782" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="808" />
             <source>Delete "{name}"?</source>
             <translation>Eliminare "{name}"?</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="942" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="968" />
             <source>The recipe starts from {tone}: load it on the JD-Xi first to get the same result.</source>
             <translation>La ricetta parte da {tone}: caricalo prima sul JD-Xi per avere lo stesso risultato.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="972" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="998" />
             <source>Notes: {notes}</source>
             <translation>Note: {notes}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1136" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1162" />
             <source>STEP {n}</source>
             <translation>PASSO {n}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1152" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1178" />
             <source>in range</source>
             <translation>nell'intervallo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1152" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1178" />
             <source>done</source>
             <translation>fatto</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1182" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1208" />
             <source>Set the {n} missing values of the step</source>
             <translation>Imposta i {n} valori mancanti del passo</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1243" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1269" />
             <source>recipe «{title}»</source>
             <translation>ricetta «{title}»</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1518" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1554" />
             <source>All {n} rows are valid</source>
             <translation>Tutte le {n} righe sono valide</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1519" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1555" />
             <source>{bad} of {n} rows to fix</source>
             <translation>{bad} righe su {n} da correggere</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1553" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1589" />
             <source>Step {n} · {rows} rows</source>
             <translation>Passo {n} · {rows} righe</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1599" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1551" />
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="751" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1635" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1587" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="777" />
             <source>Step {n}</source>
             <translation>Passo {n}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1910" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1945" />
             <source>not saved</source>
             <translation>non salvata</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="263" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="289" />
             <source>Write or correct a recipe</source>
             <translation>Scrivi o correggi una ricetta</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="264" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="290" />
             <source>The menus offer only the parts, groups and parameters that exist; the Check column says at once if a row is understood.</source>
             <translation>I menu propongono solo parti, gruppi e parametri che esistono; la colonna Controllo dice subito se una riga è capita.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="268" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="294" />
             <source>Sounds as lists of steps</source>
             <translation>Suoni come elenchi di passi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="269" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="295" />
             <source>A recipe says, step by step, which parameters to set and to what value. Fill in the template, import a file or a pasted text, or write one in the editor: it is checked row by row, and nothing goes to the JD-Xi until you decide.</source>
             <translation>Una ricetta dice, passo per passo, quali parametri impostare e a che valore. Compila il modello, importa un file o un testo incollato, o scrivila nell'editor: viene controllata riga per riga, e niente va al JD-Xi finché non lo decidi tu.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="826" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="852" />
             <source>Could not read the file: {error}</source>
             <translation>Non riesco a leggere il file: {error}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="851" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="877" />
             <source>Step 1</source>
             <translation>Passo 1</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1039" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1065" />
             <source>Could not save the recipe: {error}</source>
             <translation>Non è stato possibile salvare la ricetta: {error}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1635" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1671" />
             <source>Delete the step and its {n} rows?</source>
             <translation>Eliminare il passo e le sue {n} righe?</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="752" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="778" />
             <source>{n} parameters</source>
             <translation>{n} parametri</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1104" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1130" />
             <source>The recipe suggests user program {program}.</source>
             <translation>La ricetta suggerisce il programma utente {program}.</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1506" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1542" />
             <source>Range: {lo} … {hi}</source>
             <translation>Intervallo: {lo} … {hi}</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1101" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1127" />
             <source>{n} parameters in {steps} steps</source>
             <translation>{n} parametri in {steps} passi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1609" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1645" />
             <source>{name} (copy)</source>
             <translation>{name} (copia)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1100" />
+            <location filename="../../jdxi_editor/ui/v2/recipes.py" line="1126" />
             <source>starting tone {tone}</source>
             <translation>tono di partenza {tone}</translation>
         </message>
@@ -7460,7 +7531,7 @@ Le modifiche che non avevi salvato andrebbero perse. Le rimando al JD-Xi?</trans
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/settings.py" line="164" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="363" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="364" />
             <source>Language, startup and the editor's options</source>
             <translation>Lingua, avvio e opzioni dell'editor</translation>
         </message>
@@ -7471,7 +7542,7 @@ Le modifiche che non avevi salvato andrebbero perse. Le rimando al JD-Xi?</trans
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/settings.py" line="165" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="436" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="437" />
             <source>Look for a newer release on GitHub</source>
             <translation>Cerca una versione più recente su GitHub</translation>
         </message>
@@ -7482,7 +7553,7 @@ Le modifiche che non avevi salvato andrebbero perse. Le rimando al JD-Xi?</trans
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/settings.py" line="166" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="422" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="423" />
             <source>Every MIDI message in and out</source>
             <translation>Ogni messaggio MIDI in entrata e in uscita</translation>
         </message>
@@ -7493,7 +7564,7 @@ Le modifiche che non avevi salvato andrebbero perse. Le rimando al JD-Xi?</trans
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/settings.py" line="167" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="424" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="425" />
             <source>Decode and send SysEx messages</source>
             <translation>Decodifica e invia messaggi SysEx</translation>
         </message>
@@ -7504,7 +7575,7 @@ Le modifiche che non avevi salvato andrebbero perse. Le rimando al JD-Xi?</trans
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/v2/settings.py" line="168" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="425" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="426" />
             <source>The editor's log</source>
             <translation>Il registro dell'editor</translation>
         </message>
@@ -8678,37 +8749,37 @@ Posizione prevista: {path}</translation>
             <translation>Il JD-Xi non accetta i cambi di programma ({problem}): sul JD-Xi, MENU › SYSTEM › MIDI</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="12" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="13" />
             <source>Digital Synth 1: Open the Digital Synth 1 editor</source>
             <translation>Digital Synth 1: apre l'editor del Digital Synth 1</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="13" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="14" />
             <source>Digital Synth 2: Open the Digital Synth 2 editor</source>
             <translation>Digital Synth 2: apre l'editor del Digital Synth 2</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="14" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="15" />
             <source>Drums: Open the Drums editor</source>
             <translation>Drums: apre l'editor Drums</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="15" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="16" />
             <source>Analog Synth: Open the Analog Synth editor</source>
             <translation>Analog Synth: apre l'editor dell'Analog Synth</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="16" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="17" />
             <source>Arpeggiator: Open the Arpeggiator editor</source>
             <translation>Arpeggio: apre l'editor Arpeggio</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="17" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="18" />
             <source>Vocoder: Open the Vocal Effects editor</source>
             <translation>Vocoder: apre l'editor Vocal FX</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="18" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/helpers/button_row.py" line="19" />
             <source>Effects: Open the Effects editor</source>
             <translation>Effects: apre l'editor degli effetti</translation>
         </message>
@@ -8866,19 +8937,19 @@ Può richiedere alcuni minuti. Continuare?</translation>
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2008" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="349" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="350" />
             <source>Save the MIDI file open in the MIDI Player</source>
             <translation>Salva il file MIDI aperto nel MIDI Player</translation>
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2009" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="351" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="352" />
             <source>Save the MIDI file open in the MIDI Player under another name</source>
             <translation>Salva con un altro nome il file MIDI aperto nel MIDI Player</translation>
         </message>
         <message>
             <location filename="../../jdxi_editor/ui/windows/jdxi/instrument.py" line="2010" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="355" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="356" />
             <source>Close the MIDI file open in the MIDI Player (asks first if it has unsaved changes)</source>
             <translation>Chiudi il file MIDI aperto nel MIDI Player (se ha modifiche non salvate chiede prima)</translation>
         </message>
@@ -9004,264 +9075,264 @@ Sostituisce il suono che il JD-Xi sta suonando; la sua memoria non viene scritta
             <translation>Preparazione dell'editor del kit Drums...</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="335" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="336" />
             <source>&amp;File</source>
             <translation>&amp;File</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="336" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="337" />
             <source>&amp;Patch</source>
             <translation>&amp;Patch</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="338" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="345" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="339" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="346" />
             <source>&amp;Open…</source>
             <translation>&amp;Apri…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="339" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="340" />
             <source>Load a program and its tones from a .jsz / .msz file and send them to the JD-Xi</source>
             <translation>Carica un programma e i suoi toni da un file .jsz / .msz e li invia al JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="341" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="342" />
             <source>&amp;Save…</source>
             <translation>&amp;Salva…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="342" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="343" />
             <source>Save the program and the tones in the editors to a .jsz / .msz file</source>
             <translation>Salva il programma e i toni degli editor in un file .jsz / .msz</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="343" />
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="386" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="344" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="387" />
             <source>&amp;MIDI Player</source>
             <translation>&amp;MIDI Player</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="346" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="347" />
             <source>Open a .mid file in the MIDI Player</source>
             <translation>Apre un file .mid nel MIDI Player</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="354" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="355" />
             <source>&amp;Close</source>
             <translation>C&amp;hiudi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="362" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="363" />
             <source>&amp;Preferences…</source>
             <translation>&amp;Preferenze…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="365" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="366" />
             <source>&amp;Quit</source>
             <translation>&amp;Esci</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="368" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="369" />
             <source>&amp;Editor</source>
             <translation>&amp;Editor</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="369" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="370" />
             <source>Pro&amp;grams</source>
             <translation>Pro&amp;grammi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="370" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="371" />
             <source>The library of the JD-Xi's programs and the playlists</source>
             <translation>La libreria dei programmi del JD-Xi e le playlist</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="371" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="372" />
             <source>Program se&amp;ttings</source>
             <translation>Impos&amp;tazioni programma</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="372" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="373" />
             <source>What the program keeps besides its tones: each part's level, pan, effects, pitch, offsets, zones, scale and MIDI</source>
             <translation>Ciò che il programma memorizza oltre ai suoni: livello, pan, effetti, intonazione, offset, zone, scala e MIDI di ogni parte</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="374" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="375" />
             <source>Parts</source>
             <translation>Parti</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="381" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="382" />
             <source>&amp;Effects</source>
             <translation>&amp;Effetti</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="382" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="383" />
             <source>&amp;Vocal FX</source>
             <translation>&amp;Vocal FX</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="384" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="385" />
             <source>A&amp;rpeggio</source>
             <translation>A&amp;rpeggio</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="385" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="386" />
             <source>&amp;Pattern</source>
             <translation>&amp;Pattern</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="388" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="389" />
             <source>Rec&amp;ipes</source>
             <translation>R&amp;icette</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="389" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="390" />
             <source>&amp;Settings</source>
             <translation>Imposta&amp;zioni</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="390" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="391" />
             <source>The JD-Xi's system settings and the editor's settings, files and tools</source>
             <translation>Le impostazioni di sistema del JD-Xi e quelle dell'editor, i file e gli strumenti</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="393" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="394" />
             <source>&amp;JD-Xi</source>
             <translation>&amp;JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="394" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="395" />
             <source>&amp;Save the program…</source>
             <translation>&amp;Salva il programma…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="395" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="396" />
             <source>Keep the current program in a user slot (E–H), with the JD-Xi's WRITE</source>
             <translation>Conserva il programma corrente in una posizione utente (E–H), con il WRITE del JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="397" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="398" />
             <source>Send &amp;all…</source>
             <translation>Invia &amp;tutto…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="398" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="399" />
             <source>Send every value of the open editors to the current program (asks first)</source>
             <translation>Invia tutti i valori degli editor aperti al programma corrente (chiede prima)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="400" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="401" />
             <source>&amp;Read the user programs (E–H)…</source>
             <translation>&amp;Leggi i programmi utente (E–H)…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="402" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="403" />
             <source>Load the 256 user slots one by one and keep their names in the library (asks first)</source>
             <translation>Carica una per una le 256 posizioni utente e ne conserva i nomi nella libreria (chiede prima)</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="404" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="405" />
             <source>&amp;MIDI Configuration…</source>
             <translation>Configurazione &amp;MIDI…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="405" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="406" />
             <source>The MIDI ports the JD-Xi is on</source>
             <translation>Le porte MIDI a cui è collegato il JD-Xi</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="406" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="407" />
             <source>Self-&amp;test…</source>
             <translation>Auto&amp;test…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="420" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="421" />
             <source>&amp;Tools</source>
             <translation>&amp;Strumenti</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="421" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="422" />
             <source>MIDI &amp;Monitor</source>
             <translation>&amp;Monitor MIDI</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="423" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="424" />
             <source>MIDI &amp;SysEx Debugger</source>
             <translation>Debugger &amp;SysEx MIDI</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="425" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="426" />
             <source>&amp;Log Viewer</source>
             <translation>Visualizzatore &amp;log</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="428" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="429" />
             <source>&amp;Help</source>
             <translation>&amp;Aiuto</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="429" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="430" />
             <source>&amp;Documentation</source>
             <translation>&amp;Documentazione</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="432" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="433" />
             <source>&amp;Report a Problem or Contact…</source>
             <translation>&amp;Segnala un problema o contatta…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="433" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="434" />
             <source>Send a problem, a suggestion or a question to the developer, on GitHub or by e-mail</source>
             <translation>Invia allo sviluppatore un problema, un suggerimento o una domanda, su GitHub o per e-mail</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="435" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="436" />
             <source>Check for &amp;Updates…</source>
             <translation>Cerca &amp;aggiornamenti…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="437" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="438" />
             <source>&amp;About</source>
             <translation>&amp;Informazioni</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="348" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="349" />
             <source>&amp;Save</source>
             <translation>&amp;Salva</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="350" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="351" />
             <source>Save &amp;as…</source>
             <translation>Salva &amp;con nome…</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="375" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="376" />
             <source>Digital &amp;1</source>
             <translation>Digital &amp;1</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="376" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="377" />
             <source>Digital &amp;2</source>
             <translation>Digital &amp;2</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="377" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="378" />
             <source>&amp;Analog</source>
             <translation>&amp;Analog</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="378" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="379" />
             <source>&amp;Drums</source>
             <translation>&amp;Drums</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="407" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="408" />
             <source>The app runs typical operations on the JD-Xi and checks the results</source>
             <translation>L'app esegue le operazioni tipiche sul JD-Xi e ne verifica il risultato</translation>
         </message>
         <message>
-            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="431" />
+            <location filename="../../jdxi_editor/ui/windows/jdxi/ui.py" line="432" />
             <source>Show {program} documentation</source>
             <translation>Apri la documentazione di {program}</translation>
         </message>
@@ -9989,6 +10060,10 @@ Il suono sul JD-Xi viene sostituito: se vuoi tenerlo, salvalo prima sul JD-Xi (W
             <location filename="../../jdxi_editor/ui/windows/selftest.py" line="865" />
             <source>report not saved: {error}</source>
             <translation>resoconto non salvato: {error}</translation>
+        </message>
+        <message>
+            <source>Unknown part "{part}": use AN, D1, D2, DR, PROG, EFFETTI, VOCE or ARP.</source>
+            <translation type="vanished">Parte sconosciuta "{part}": usa AN, D1, D2, DR, PROG, EFFETTI, VOCE o ARP.</translation>
         </message>
         <message>
             <source>Reading {current_bank}{db_update_current_program:02d}...</source>

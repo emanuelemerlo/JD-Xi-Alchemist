@@ -59,6 +59,9 @@ TEXT = {
     "Con Depth +5: leggerissimo accento iniziale": "With Depth +5: a very light accent at the start",
     "Se senti ancora un clic, sali a 15": "If you still hear a click, go up to 15",
     "Nota lunga e piena": "Long, full note",
+    "Nessuna variazione d'intonazione all'attacco": "No pitch change at the attack",
+    "Alternativa automatica: Pitch Depth +4 e Fade Time 40": "Automatic alternative: Pitch Depth +4 and Fade Time 40",
+    "Alta rimetterebbe gli acuti tolti dal filtro": "High would bring back the treble the filter removed",
     "Piccola coda, la allungano delay e riverbero": "Short tail: the delay and the reverb lengthen it",
     "Circa 5 Hz: con la mod wheel a metà conta 5 oscillazioni al secondo":
         "About 5 Hz: with the mod wheel halfway, count 5 swings a second",

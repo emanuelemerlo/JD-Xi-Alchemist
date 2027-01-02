@@ -127,3 +127,29 @@ def test_undo_changes_and_save_as(w, monkeypatch, tmp_path):
     assert copy != original and len(library.load(copy).rows) == 5
     assert len(library.load(original).rows) == 4  # the one opened: as it was
     assert not w.editor_has_changes()
+
+
+def test_the_table_speaks_the_interface_language_and_keeps_the_file_words():
+    """The titles and menus were the recipe files' Italian words in every language."""
+    from jdxi_editor import i18n
+    from jdxi_editor.recipes.model import COLUMNS
+    from jdxi_editor.ui.v2 import recipes
+
+    row = Row(1, "S", "EFFETTI", "DELAY", "", "Level", "intervallo", "", "10", "20")
+    titles = {}
+    for language in ("it", "en"):
+        i18n.set_language(language)
+        try:
+            w = recipes.RecipesEditor(editors=lambda key: None)
+            w._set_editor_rows([row], step=None)
+            header = [w.ed_table.horizontalHeaderItem(c).text() for c in range(len(COLUMNS))]
+            titles[language] = header, w.ed_table.cellWidget(0, 2).currentText(), w.ed_table.cellWidget(0, 6).currentText()
+            assert repr(w._editor_rows()[0]) == repr(row)  # what is saved does not change
+            w.ed_table.cellWidget(0, 6).setCurrentIndex(0)
+            assert w._editor_rows()[0].kind == "valore"
+            w.close()
+        finally:
+            i18n.set_language("en")
+    assert titles["it"] == (COLUMNS, "EFFETTI", "intervallo")
+    assert titles["en"] == (["Step", "Step name", "Part", "Group", "Target", "Parameter", "Value type", "Value",
+                             "From", "To", "Note"], "EFFECTS", "range")

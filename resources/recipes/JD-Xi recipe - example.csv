@@ -9,7 +9,7 @@ Step;Step name;Part;Group;Target;Parameter;Value type;Value;From;To;Note
 1;Oscillator;AN;OSC;;Sub OSC;value;OFF;;;
 1;Oscillator;AN;PITCH;;OSC Pitch;value;0;;;
 1;Oscillator;AN;PITCH;;OSC Detune;value;0;;;
-1;Oscillator;AN;PITCH;;Env Depth;value;0;;;Nessuna variazione d'intonazione all'attacco
+1;Oscillator;AN;PITCH;;Env Depth;value;0;;;No pitch change at the attack
 1;Oscillator;AN;COMMON;;Porta Sw;value;ON;;;
 1;Oscillator;AN;COMMON;;Porta Time;range;;15;25;Short portamento for the semitone climbs
 1;Oscillator;AN;COMMON;;Legato Sw;value;ON;;;
@@ -35,7 +35,7 @@ Step;Step name;Part;Group;Target;Parameter;Value type;Value;From;To;Note
 4;Vibrato;AN;LFO;;Rate;by ear;;;;About 5 Hz: with the mod wheel halfway, count 5 swings a second
 4;Vibrato;AN;LFO;;Tempo Sync;value;OFF;;;
 4;Vibrato;AN;LFO;;Key Trigger;value;OFF;;;
-4;Vibrato;AN;LFO;;Fade Time;value;0;;;Alternativa automatica: Pitch Depth +4 e Fade Time 40
+4;Vibrato;AN;LFO;;Fade Time;value;0;;;Automatic alternative: Pitch Depth +4 and Fade Time 40
 4;Vibrato;AN;LFO;;Pitch Depth;value;0;;;
 4;Vibrato;AN;LFO;;Filter Depth;value;0;;;
 4;Vibrato;AN;LFO;;Amp Depth;value;0;;;
@@ -45,7 +45,7 @@ Step;Step name;Part;Group;Target;Parameter;Value type;Value;From;To;Note
 5;Effects;PROG;MAIN;AN;Rev Send Lev;value;40;;;
 5;Effects;EFFECTS;EFFECT1;;Type;value;Distortion;;;
 5;Effects;EFFECTS;EFFECT1;;Drive;range;;10;25;"Just a little warmth; if it buzzes, lower it"
-5;Effects;EFFECTS;EFFECT1;;Presence;range;;0;20;Alta rimetterebbe gli acuti tolti dal filtro
+5;Effects;EFFECTS;EFFECT1;;Presence;range;;0;20;High would bring back the treble the filter removed
 5;Effects;EFFECTS;EFFECT1;;Level;by ear;;;;Same volume with and without the effect
 5;Effects;EFFECTS;EFFECT1;;Output Asgn;value;EFX2;;;In series with Effect 2
 5;Effects;EFFECTS;EFFECT2;;Type;value;Flanger;;;

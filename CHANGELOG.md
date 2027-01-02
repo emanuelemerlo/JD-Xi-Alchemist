@@ -3,6 +3,14 @@
 All notable changes to JD-Xi Alchemist (called JD-Xi Studio up to 1.1.0 and, before 1.0, a fork of
 JDXI-Editor) are documented in this file.
 
+# [Unreleased]
+
+### Fixes
+- **Recipes in English**: the editor's column titles, the value types (value, range, by ear) and the
+  part names EFFECTS and VOCAL were in Italian, as in the recipe files; so were three notes of the
+  example recipe. What is written in the files does not change.
+- **Main window, maximised**: the instrument's body has square corners, as the JD-Xi; they were rounded.
+
 # [1.2.1] - 2027-01-01
 
 Fixes only: the app's list of user programs, which could show a used slot as «probably free» when
